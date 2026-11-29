@@ -1,0 +1,29 @@
+{
+  "schema": "dva-overheal-cleanroom-r10-design/v1",
+  "versionId": "overheal-benefit-cleanroom-sol61-r10",
+  "creatorModelId": "gpt-6.2-sol",
+  "creatorDisplayName": "GPT-6.2-Sol",
+  "creationRoute": "OpenAI Responses API",
+  "creatorResponseId": "resp_0def40f690362278016b0c0b4ed4c887d0b0f710d9c0368aa5",
+  "creatorRequestId": "req_ec8775f9565e480585fc51845f8eb80b",
+  "creatorRequestSha256": "28e043d150872abc1a255aa1e4d2407871920505bb35876be4bb0c5fc64bb762",
+  "apiDesignSha256": "4fa9542ff9ee77b86d45e8da896d295097895a2bc1cae9147319665c421271cc",
+  "parentCommit": "ddda3cc4e9002413f12590b4300f88659cf3182d",
+  "parentVersionId": "overheal-benefit-cleanroom-sol61-r9",
+  "parentEffectSha256": "32244f001ccdfb94aa5e6db715e7451709cbb9752d3c392c58e2353bfa84bc5c",
+  "creativeEdition": 10,
+  "creativeEditionLimit": 10,
+  "additionalCreativeEditionsConsumed": 5,
+  "authority": "General 2026-11-26 grant for pre-existing unadopted effects with a specific unresolved quality failure. R10 is the fifth and final additional edition of the group. The 7ce4d9f public catalog records the R5 display-gamut defect before the grant.",
+  "parentQualityFailure": "R9 kept the face clear and increased early lit area versus R8. Scoped display-area counts shrank at 550 and 820 ms. The rear cue and separate chest/waist accumulation remained weak at H64.",
+  "visual": "R10 — Grazing Clasp. A cool mint shuttle makes one lap from the right flank, across the front waist, around the left flank and behind the torso, then closes on the right. Its sharp profile stays behind the actor on the rear arc. A broader, softer wake follows it; when the current head goes behind the actor, part of that wake budget is redirected into two outward-sloped grazing lobes. The lobes follow the hidden head’s height and favor the closer flank, so the visible spill changes sides without drawing a line through the torso. The result is a stationary jade reserve: two offset waist catches followed by a higher chest catch, with soft light around the same three sites after the shuttle closes. Observer mode redistributes some of that local scatter into a wider halo; it is not required to see the rear cue or the deposit. Apply the two replacements and update only CIRCULATION_MS to the supplied timing. The renderer interface, inherited source helpers, display shoulder, and SFX including its 100 ms offset stay unchanged.",
+  "causalSequence": "Intake hands off to the lap at 125 ms. Three windows on that lap move a fixed share of the luminous shoulder from the wake into stationary catches. Each catch is placed by projecting the bearer’s position at the midpoint of its transfer window inward and upward onto the receiver. The right waist catch appears first, the left waist catch second, and the rear crossing feeds the upper clasp last. The moving and caught shares sum to the same shoulder budget before fade, depth, and receiver masks. The compact profiles are area-normalized before clipping, and each catch splits its share among a seat, a wider material shoulder, and local scatter. The independent pilot and its soft tail are still visible as the final catch seats, then fade by 852 ms. The seated pattern holds through 985 ms and releases in place. Three separately timed sparkles use the inherited tapered approximately 22-degree profile. Reduced motion keeps the same transfer schedule but replaces the orbit with a stationary bilateral feed and a centered reserve.",
+  "display": "Linear HDR transport stays independent of background. A monotonic rational shoulder bounds composed display radiance and preserves channel ratios. Unaffected actor pixels use the prior conversion unchanged.",
+  "timing": "Existing 1250 ms intake, storage, settle and expiry. Procedural SFX signal and the 100 ms start offset are preserved. Main game health, receipt and stock are not connected.",
+  "acceptance": [
+    "Apply the patch and inspect WebGPU compilation diagnostics before playback. Run native-speed H64 playback, then hold 200, 335, 550, and 820 ms on the same crop as R9. Look for the first waist catch, a second separated catch, a developing upper clasp, and broad stationary support after the lap closes. Use the supplied luminance counts only as descriptive context, not as targets.",
+    "Scrub the rear arc, roughly 420–730 ms, with observer off and on. The covered sharp head should disappear, the grazing spill should shift from left to right with the hidden head, and the torso must not acquire a through-body stripe. With the observer on, the retained reserve should have a wider surround, not a second pulse. Check on both light and dark backgrounds.",
+    "Compare the protected strip byte-for-byte with inactive output across fourteen holds, including rear crossing, sparkles, and reserve release. Check both output-format paths, both actor directions, actor hidden, and reduced motion. At native speed verify that the three static sparkle sites read individually and share the same tapered axis.",
+    "Check ages just before zero, at zero, near 1250 ms, and at or after expiry. Independently disable source and main and confirm original-actor output. Verify the existing SFX trigger offset and that the patch does not change resource or pass counts. This is a verification plan; no compilation, playback, or visual acceptance is claimed."
+  ]
+}
