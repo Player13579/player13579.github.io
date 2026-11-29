@@ -1,0 +1,29 @@
+{
+  "schema": "dva-rigid-impact-r6-api-artifact/v1",
+  "versionId": "rigid-item-impact-cleanroom-sol61-r6",
+  "creativeEdition": 6,
+  "additionalCreativeEditionsConsumed": 1,
+  "additionalCreativeEditionsAuthorized": 5,
+  "parentVersionId": "rigid-item-impact-cleanroom-sol61-r5",
+  "parentPublicCommit": "33a1de344e8679bc8a6c64b45b17864de52e9b91",
+  "parentEffectSha256": "827d2b14d8f37c3c19266bdfe32c81041a97f4da0de1beb8dd8c122bcf838d39",
+  "creatorModelId": "gpt-6.2-sol",
+  "creatorDisplayName": "GPT-6.2-Sol",
+  "creationRoute": "OpenAI Responses API",
+  "creatorResponseId": "resp_0c50c0ee50ed4c2a016b0c104fa1ac87d0997c17d986bdf76e",
+  "apiReceiptSha256": "cbacd3da7ff792174b9f42d45d976f1c73bc02f26a49ffabc55bd892852a438b",
+  "apiDesignSha256": "e24b4c49613f8acd8661067ade2e4565b6ca1d2676d23045c28533dcb090803e",
+  "wgslSha256": "83e8f0dfbdffca68e5381f916ec7f8c174c97e623ca00eab9560e72e94fb44d2",
+  "rendererJsSha256": "91d146ae12a5ee86245048e1e4173cba74d362561f3c1e6d68de9c7ab924dfd1",
+  "parentQualityDefect": "The R5 front medium attenuated rear emission. Sprite and surroundings never entered its transmission equation, and both additive effect layers emitted with zero alpha.",
+  "design": "R6 replaces the additive effect with one opaque scene resolve. Set VERSION to 'rigid-item-impact-cleanroom-sol61-r6', use the wgsl field as the complete WGSL export value, and replace only createRenderer with the supplied function. Leave the receipt, clock, state and PCM code unchanged. The host still clears before calling render and owns the original actor texture. The shader reconstructs the stationary fixture from its actual straight-alpha texels, in linear light, within the supplied 134:222 rectangle. All effect geometry is registered to the explicit backing-pixel contact center and radius. The blade section and compression face use display-local axes only; neither encodes an impact normal, trajectory or actor movement.",
+  "causalSequence": "Compression builds on the contact coordinate. The blade excites a narrow section from its center along its length; blunt variants broaden and flatten a single graded face. As the supplied recoil state rises, optical mass and emission shift into two unequal shoulders that initially overlap the face, then separate locally while thinning and losing excitation. The heavy profiles retain a broader section on R5's slower clock. Residual light stays within the remaining material and disappears with the original envelope. In depth order, the rear medium transports the backdrop and its finite receiver light, the actual actor coverage replaces or reveals that result, and the front medium transports the composite. Near-medium light also illuminates the actor from the viewing side; that reflected light travels back through the front medium once. The observer switch removes only the optional receiver spill.",
+  "visualChecks": [
+    "Run WebGPU diagnostics and verify one opaque draw and one uniform write per render, including inactive frames. Verify zero active effect passes in host accounting at idle, with source disabled, and at expiry. No R6 GPU execution or numeric portability run is claimed here.",
+    "At native H64 CSS size, compare R5 and R6 on the same supplied fixture, DPR, contact and timeline. Capture onset, contact peak, release, late residual and expiry for all seven receipts. Look for one advancing narrow section on blade, one finite face on safe-side and blunt, and broader, slower separation on heavy and GBO heavy. Reject equal petals, apparent projectiles and actor motion.",
+    "Compare idle/hold at t=0, active time with source off, and exact expiry against the same R6 baseline. At a fixed active frame, toggle observer only: contextual spill should disappear without changing actor coverage, the primary material silhouette or either optical depth.",
+    "At a registered contact with visible backdrop beside the actor, check that extinction darkens a bounded region and that emission is visible through the material interior. Check that the near medium changes the actor's color and midtones without erasing readable texels or drawing a guessed body mask. Inspect the foot receiver for local falloff and the transparent sprite edge for dark fringes.",
+    "Bind any PNG independently to the exact receipt, gates, contact, dimensions and submitted frame. Queue completion alone is not a PNG timestamp or a visual acceptance result. Normal SFX listening was not performed. Visual, audio and adoption acceptance remain separate, and adoption or integration is the user's decision."
+  ],
+  "limits": "H64 synthetic impact and finite ground fixture with unchanged verified actor texture. No measured collision normal, victim displacement, main-game connection, normal audio listening, adoption or quality acceptance."
+}
