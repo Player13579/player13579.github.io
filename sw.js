@@ -5,8 +5,8 @@
 // v520 adds independent Natural Recovery resources and its persistent marker,
 // fixed Renki rewards, background resume repair, wall-default vector attacks,
 // and evidence-bound enemy Bot corpse investigation.
-const RUNTIME_RELEASE = "dva-station-optional-a02-r3-bab13d142445";
-const CACHE_NAME = "dva-static-station-optional-a02-r3-bab13d142445";
+const RUNTIME_RELEASE = "dva-station-storage-inlay-r2-b8564e252fc4";
+const CACHE_NAME = "dva-static-station-storage-inlay-r2-b8564e252fc4";
 const RUNTIME_RECOVERY_REVISION = "v591-movement-transport-resilience-1";
 // These constructors are required even before the corresponding effect is used.
 const REQUIRED_RENDER_BOOT_ADDITIONS = Object.freeze([
@@ -545,6 +545,7 @@ const STATIC_ASSETS = [
   "/assets/generated/station-archive-r4-world-rectangle-4a2899b3e5f5.webp",
   "/station-optional-map-patch-r3.mjs",
   "/station-optional-map-patch-r4.mjs",
+  "/assets/generated/station-storage-inlay-r2-world-rectangle-b8564e252fc4.webp",
   "/assets/generated/station-a02-r3-world-rectangle-bab13d142445.webp",
   "/assets/generated/station-a01-r2-world-rectangle-00344ad0b457.webp",
   "/assets/generated/effect-footbath-hidden-spring-godray-v359.png",
@@ -991,6 +992,7 @@ const RETAINED_STATION_PATHS = new Set([
   "/assets/generated/station-archive-r4-world-rectangle-4a2899b3e5f5.webp",
   "/station-optional-map-patch-r3.mjs",
   "/station-optional-map-patch-r4.mjs",
+  "/assets/generated/station-storage-inlay-r2-world-rectangle-b8564e252fc4.webp",
   "/assets/generated/station-a02-r3-world-rectangle-bab13d142445.webp",
   "/assets/generated/station-a01-r2-world-rectangle-00344ad0b457.webp",
 ]);
