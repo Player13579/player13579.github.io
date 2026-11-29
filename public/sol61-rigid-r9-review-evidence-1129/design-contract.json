@@ -1,0 +1,30 @@
+{
+  "schema": "dva-rigid-impact-r9-api-artifact/v1",
+  "versionId": "rigid-item-impact-cleanroom-sol61-r9",
+  "creativeEdition": 9,
+  "additionalCreativeEditionsConsumed": 4,
+  "additionalCreativeEditionsAuthorized": 5,
+  "parentVersionId": "rigid-item-impact-cleanroom-sol61-r8",
+  "parentPublicCommit": "1d2c204e90d76857cc36f5673bdd473a5f17cbcb",
+  "parentEffectSha256": "0cbafc4d6ff57d7673e8ebd48f2584b0b95d46cce892f874a8d5bd2c25038d70",
+  "creatorModelId": "gpt-6.2-sol",
+  "creatorDisplayName": "GPT-6.2-Sol",
+  "creationRoute": "OpenAI Responses API",
+  "creatorResponseId": "resp_074fd3d62e962437016b0c1e5225b487d099abf86b05d7aa9e",
+  "apiReceiptSha256": "e508505b708ad4c0d6444181fd8946f458c074d94ee76563d458c16faf55269f",
+  "apiDesignSha256": "6ab86028a4268c3ee7e79966593e11d0f8d9c9882af8c03a37668ac4abd6858b",
+  "wgslSha256": "44b3417d72e0c70a962f5d1f45fadf3c809832e8af870b62ffb7524f3e3c5ae7",
+  "rendererJsSha256": "69005918b52eac1059fbfa45879a9c98e7795edfedbe60af42138369dd2a6ae6",
+  "parentQualityDefect": "R8 improved blade face visibility and GBO mid-phase garment readability, but the 35 ms GBO band covered the torso and the later closed outlines resembled symbols. Firearm and generic rigid remained hard to distinguish.",
+  "design": "R9 is an independent, unadopted edition. Replace only the value of the exported WGSL string in an R9 copy; leave R8, prior editions, and the supplied host code unchanged. Heavy and GBO share one mechanism: a thick contact seat narrows into a crease as pressure transfers into an asymmetric, open sheet. The sheet has a leading face, a filled shoulder immediately inward of that face, and a fading return toward contact. It has no luminous perimeter. GBO increases reach, optical depth, and source radiance separately. Broad pressure starts predominantly behind the fixture; a thin near crest and off-center shoulders provide the visible transfer. The observer-only floor receive is sampled from the same moving sheet, not drawn as a separate outline. Firearm body uses a short squared seat and a shallow offset that damps quickly. Generic rigid starts with a larger asymmetric wedge and releases into two later, more widely spaced planar sections. These are screen-space stress sections, not depictions of equipment or inferred impact geometry. Blade, safe-side, and invention retain the R8 material functions and compositing.",
+  "causalSequence": "The unchanged host supplies the receipt indices, envelope and phase values, registered contact, and stationary fixture rectangle. A positive envelope seats the first section at the exact contact. For heavy and GBO, the open face advances continuously while its unequal shoulders spread and the contact seat thins. The bright part of the moving sheet lies just inward of its leading face; the broader, dimmer support trails it. Near and far optical depths are partitioned from the start, using smooth fixture-relative depth routing, not sampled RGB. Real actor coverage then occludes the rear medium. The observer flag gates secondary background and floor receive only; the local body response stays with the near medium. Composition is linear: receiver base, rear medium, premultiplied actor with local receive, then near medium. Each depth bucket is integrated once. At source OFF, zero envelope, or exact expiry, the shader returns the unchanged R8 baseline.",
+  "visualChecks": [
+    "Verification was not run. Capture R8 GBO, R9 GBO, and R9 ordinary heavy at H64 with the same fixture, explicit contact, radius, pixel alignment, and observer setting. Capture 0, 35, 90, 180, 290, 500, 750, and 980 ms without rescaling individual frames.",
+    "At 0 and 980 ms require baseline identity. At 35 ms inspect the small anchored face and its dark-to-bright relief; compare adjacent garment gradients against idle and R8, not just the size of the changed region. At 90 ms check that the narrowing contact crease leads into off-center pressure without a bright front sheet across the torso.",
+    "At 180 and 290 ms check for filled inward relief and tapered open ends, retained robe detail, and a readable midpoint. At 500 and 750 ms check that both flank fronts have advanced and weakened, with subdued lower receive tracking the sheet rather than holding a fixed mark. Compare ordinary heavy to confirm that GBO is both broader and brighter without introducing a separate halo.",
+    "At matched H64 holds of 35, 90, 180, and 290 ms compare firearm body and generic rigid over the same fixture. Firearm should read as a short squared seat and one shallow, rapidly damped offset; rigid should read as a larger asymmetric seat followed by two more persistent planar sections with unequal spacing. Check the distinction without relying on tint, including where the sections overlap the actor.",
+    "Compare R8 and R9 blade at 16, 35, 75, 90, 180, and 640 ms. Check anchored early strength and the same protected partial-face distribution with identical sampling and settings. Report local and protected-region readbacks separately; do not extrapolate the partial-face result into a full-face guarantee. Spot-check safe-side and invention for unchanged output.",
+    "Review uninterrupted playback at native speed before accepting the visual result. Reject hollow outlines, detached glowing marks, a blank handoff, or late floor light that appears to move independently. Separately run WebGPU compilation and pipeline diagnostics, deterministic replay on both supported target formats, source-OFF and exact-expiry pixel identity, observer-OFF isolation, partial-alpha reconstruction checks, and unchanged host/SFX lifecycle checks."
+  ],
+  "limits": "H64 synthetic impact and finite ground fixture with unchanged verified actor texture. No measured collision normal, victim displacement, main-game connection, normal audio listening, adoption or quality acceptance."
+}
