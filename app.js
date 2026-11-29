@@ -31662,7 +31662,13 @@ async function createDormantWebGPUMainAppDriver({ mainCanvas, expandedCanvas,
           { id: 'reactor-silver-oak', source: './assets/generated/station-reactor-silver-oak-world-rectangle-b34c8a43678a.webp',
             x: 3955, y: 178, width: 199, height: 61 },
           { id: 'a07-oak', source: './assets/generated/station-a07-oak-world-rectangle-68402c47fd0b.webp',
-            x: 3184, y: 1505, width: 103, height: 72 }
+            x: 3184, y: 1505, width: 103, height: 72 },
+          { id: 'a11-ash', source: './assets/generated/station-a11-ash-world-rectangle-0231868810a9.webp',
+            x: 3953, y: 2654, width: 135, height: 43 },
+          { id: 'a17-oak-north', source: './assets/generated/station-a17-oak-north-world-rectangle-53f8c5cb0b32.webp',
+            x: 704, y: 979, width: 549, height: 119 },
+          { id: 'a17-oak-south', source: './assets/generated/station-a17-oak-south-world-rectangle-873d8668bc2e.webp',
+            x: 704, y: 1098, width: 185, height: 113 }
         ],
         apply: (source, placement) => current() &&
           registry.passes.map.applyOptionalStationRectangle(source, placement, current),
