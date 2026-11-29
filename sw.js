@@ -5,8 +5,8 @@
 // v520 adds independent Natural Recovery resources and its persistent marker,
 // fixed Renki rewards, background resume repair, wall-default vector attacks,
 // and evidence-bound enemy Bot corpse investigation.
-const RUNTIME_RELEASE = "dva-station-fabrication-weave-0c19b4688de4";
-const CACHE_NAME = "dva-static-station-fabrication-weave-0c19b4688de4";
+const RUNTIME_RELEASE = "dva-station-power-oak-tight-e4f9f6275d3c";
+const CACHE_NAME = "dva-static-station-power-oak-tight-e4f9f6275d3c";
 const RUNTIME_RECOVERY_REVISION = "v591-movement-transport-resilience-1";
 // These constructors are required even before the corresponding effect is used.
 const REQUIRED_RENDER_BOOT_ADDITIONS = Object.freeze([
@@ -547,6 +547,7 @@ const STATIC_ASSETS = [
   "/station-optional-map-patch-r4.mjs",
   "/assets/generated/station-storage-inlay-r2-world-rectangle-b8564e252fc4.webp",
   "/assets/generated/station-fabrication-weave-world-rectangle-0c19b4688de4.webp",
+  "/assets/generated/station-power-oak-tight-world-rectangle-e4f9f6275d3c.webp",
   "/assets/generated/station-a02-r3-world-rectangle-bab13d142445.webp",
   "/assets/generated/station-a01-r2-world-rectangle-00344ad0b457.webp",
   "/assets/generated/effect-footbath-hidden-spring-godray-v359.png",
@@ -995,6 +996,7 @@ const RETAINED_STATION_PATHS = new Set([
   "/station-optional-map-patch-r4.mjs",
   "/assets/generated/station-storage-inlay-r2-world-rectangle-b8564e252fc4.webp",
   "/assets/generated/station-fabrication-weave-world-rectangle-0c19b4688de4.webp",
+  "/assets/generated/station-power-oak-tight-world-rectangle-e4f9f6275d3c.webp",
   "/assets/generated/station-a02-r3-world-rectangle-bab13d142445.webp",
   "/assets/generated/station-a01-r2-world-rectangle-00344ad0b457.webp",
 ]);
@@ -1098,6 +1100,7 @@ async function matchNavigationShell() {
 
 // Only exact, immutable Station resources may pass between these generations.
 const STATION_RETENTION_PREDECESSORS = [
+  ["dva-static-station-fabrication-weave-0c19b4688de4", "dva-station-fabrication-weave-0c19b4688de4", true],
   ["dva-static-station-immutable-retention-r1", "dva-station-immutable-retention-r1", true],
   ["dva-static-station-storage-inlay-r2-b8564e252fc4", "dva-station-storage-inlay-r2-b8564e252fc4"],
   ["dva-static-station-optional-a02-r3-bab13d142445", "dva-station-optional-a02-r3-bab13d142445"]
@@ -1157,6 +1160,13 @@ const STATION_IMMUTABLE_RETENTION = [
     "sha256": "b8564e252fc4cc2b3b5b40b18851077f11fe7623e775f3df82138be171b853de",
     "mime": "image/webp",
     "storageInlay": true
+  },
+  {
+    "path": "/assets/generated/station-fabrication-weave-world-rectangle-0c19b4688de4.webp",
+    "bytes": 26974,
+    "sha256": "0c19b4688de460caf76cf049f9cbff96353f2e8fa7584d0529efe8cb2c908552",
+    "mime": "image/webp",
+    "fabricationWeave": true
   },
   {
     "path": "/station-optional-map-patch-r4.mjs",
@@ -1222,6 +1232,7 @@ async function retainStationImmutable(cache, signal) {
       if (await cache.match(target) || signal.aborted) continue;
       for (const source of oldCaches) {
         if (signal.aborted) return;
+        if (entry.fabricationWeave && source.release !== "dva-station-fabrication-weave-0c19b4688de4") continue;
         if (entry.storageInlay && source.release === "dva-station-optional-a02-r3-bab13d142445") continue;
         try {
           const response = await source.cache.match(entry.path + "?v=" + source.release);
