@@ -8,6 +8,9 @@
   const roomOverlay = root.DvaWebGPURoomOverlay || (typeof require === 'function' ? require('./webgpu-room-overlay.js') : null);
   const textureUsage = root.GPUTextureUsage || { COPY_DST: 0x02, TEXTURE_BINDING: 0x04, RENDER_ATTACHMENT: 0x10 };
   const finite = value => typeof value === 'number' && Number.isFinite(value);
+  const MAX_OPTIONAL_STATION_RECTANGLES = 3;
+  const overlaps = (rect, other) => rect.x < other.x + other.w && rect.x + rect.w > other.x &&
+    rect.y < other.y + other.h && rect.y + rect.h > other.y;
 
   function validatePatches(patches, map, device) {
     if (patches === undefined) return [];
@@ -78,6 +81,8 @@ struct VertexOut { @builtin(position) position:vec4f, @location(0) uv:vec2f };
     const resources = [];
     const own = resource => { resources.push(resource); return resource; };
     let destroyed = false;
+    const optionalStationRectangles = [];
+    let optionalStationRectangleInFlight = false;
     const onTiming = typeof options.onTiming === 'function' ? options.onTiming : null;
     let lastTiming = -Infinity;
     const timingNow = () => {
@@ -220,6 +225,48 @@ struct VertexOut { @builtin(position) position:vec4f, @location(0) uv:vec2f };
         return { sampler, bind };
       });
       const pass = Object.freeze({
+        applyOptionalStationRectangle(source, rectangle, isCurrent = () => true) {
+          // The already-bound startup image is writable; never add a frame pass,
+          // allocate a second map texture, or wait for the GPU on the draw loop.
+          if (destroyed || owner.state !== 'ready' || map.id !== 'station' ||
+              optionalStationRectangleInFlight ||
+              optionalStationRectangles.length >= MAX_OPTIONAL_STATION_RECTANGLES ||
+              !source || !rectangle || typeof isCurrent !== 'function') return false;
+
+          // Own errors from this optional copy without touching the shared frame
+          // owner's fatal path. True records enqueue, not GPU completion.
+          optionalStationRectangleInFlight = true;
+          let scoped = false;
+          try {
+            const { x, y, width: w, height: h } = rectangle;
+            const rect = { x, y, w, h };
+            if (![x, y, w, h].every(Number.isSafeInteger) ||
+                x < 0 || y < 0 || w < 1 || h < 1 ||
+                x > map.width - w || y > map.height - h ||
+                source.complete === false ||
+                (source.naturalWidth ?? source.width) !== w ||
+                (source.naturalHeight ?? source.height) !== h ||
+                patches.some(patch => overlaps(rect, patch)) ||
+                optionalStationRectangles.some(other => overlaps(rect, other)) ||
+                !isCurrent() || destroyed || owner.state !== 'ready') return false;
+            if (typeof device.pushErrorScope === 'function' && typeof device.popErrorScope === 'function') {
+              device.pushErrorScope('validation');
+              scoped = true;
+            }
+            device.queue.copyExternalImageToTexture({ source }, {
+              texture: material, origin: [x, y, 0], premultipliedAlpha: true, colorSpace: 'srgb'
+            }, [w, h]);
+            optionalStationRectangles.push(rect);
+            return true;
+          } catch (_) {
+            return false;
+          } finally {
+            if (scoped) {
+              try { Promise.resolve(device.popErrorScope()).catch(() => {}); } catch (_) {}
+            }
+            optionalStationRectangleInFlight = false;
+          }
+        },
         enqueue(frame, { target, width, height, pixelWidth = width, pixelHeight = height,
           cameraX, cameraY, zoom } = {}) {
           if (destroyed || owner.state !== 'ready') throw new Error('Shared WebGPU field pass unavailable');

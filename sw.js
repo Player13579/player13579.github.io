@@ -5,8 +5,8 @@
 // v520 adds independent Natural Recovery resources and its persistent marker,
 // fixed Renki rewards, background resume repair, wall-default vector attacks,
 // and evidence-bound enemy Bot corpse investigation.
-const RUNTIME_RELEASE = "dva-zero-stamina-feedback-5b04e4d86e1c-ipad-pwa-root-forward-81e0c5b430d2-4eef26a6-4c548bef-hud-translucency-r1-5afd549c-c16de371-flora-heal-refresh-5f4cd35acfec-2c567af0-shortcut-labels-r1-e928e75c8d7d-idea-anonymous-hud-r1-609c2f959079";
-const CACHE_NAME = "dva-static-zero-stamina-feedback-5b04e4d86e1c-ipad-pwa-root-forward-81e0c5b430d2-4eef26a6-4c548bef-hud-translucency-r1-5afd549c-c16de371-flora-heal-refresh-5f4cd35acfec-2c567af0-shortcut-labels-r1-e928e75c8d7d-idea-anonymous-hud-r1-609c2f959079";
+const RUNTIME_RELEASE = "dva-station-corridors-optional-r2-7d5d66b20853-30f9dbcff77f";
+const CACHE_NAME = "dva-static-station-corridors-optional-r2-7d5d66b20853-30f9dbcff77f";
 const RUNTIME_RECOVERY_REVISION = "v591-movement-transport-resilience-1";
 // These constructors are required even before the corresponding effect is used.
 const REQUIRED_RENDER_BOOT_ADDITIONS = Object.freeze([
@@ -536,6 +536,11 @@ const STATIC_ASSETS = [
   "/assets/generated/effect-transfer-in.webp",
   "/assets/generated/effect-bottle-shards.webp",
   "/assets/generated/field-aurelia-corridor-objects-v318.webp",
+  "/assets/generated/station-a04-r1-world-rectangle-9f06852dab67.webp",
+  "/station-optional-map-patch-r1.mjs",
+  "/assets/generated/station-a12-r2-world-rectangle-7d5d66b20853.webp",
+  "/assets/generated/station-a16-r2-world-rectangle-30f9dbcff77f.webp",
+  "/station-optional-map-patch-r2.mjs",
   "/assets/generated/effect-footbath-hidden-spring-godray-v359.png",
   "/assets/generated/object-effect-stamina-v327.png",
   "/assets/generated/object-effect-credits-v438.png",
@@ -968,8 +973,15 @@ const BOOT_CRITICAL_ASSETS = new Set([
 const PRECACHE_CONCURRENCY = 4;
 // Reserve the same three noncritical cache positions after the new boot entries.
 const RUNTIME_CACHE_MAX_ENTRIES = 128 + REQUIRED_RENDER_BOOT_ADDITIONS.length;
-// One runtime-only reservation for the exact authored Station map, after a successful fetch.
-const RETAINED_STATION_MAP = "/assets/generated/field-aurelia-corridor-objects-v318.webp";
+// Non-blocking runtime reservations; never make optional art install-critical.
+const RETAINED_STATION_PATHS = new Set([
+  "/assets/generated/field-aurelia-corridor-objects-v318.webp",
+  "/assets/generated/station-a04-r1-world-rectangle-9f06852dab67.webp",
+  "/station-optional-map-patch-r1.mjs",
+  "/assets/generated/station-a12-r2-world-rectangle-7d5d66b20853.webp",
+  "/assets/generated/station-a16-r2-world-rectangle-30f9dbcff77f.webp",
+  "/station-optional-map-patch-r2.mjs",
+]);
 let runtimeCacheMutation = Promise.resolve();
 
 function installCacheKey(asset) {
@@ -1025,13 +1037,13 @@ function isBootCriticalCacheRequest(request) {
 
 async function trimRuntimeCache(cache) {
   const keys = await cache.keys();
-  const stationKey = new URL(installCacheKey(RETAINED_STATION_MAP), self.location.origin).href;
-  const retained = keys.find((request) => request.url === stationKey);
-  let overflow = keys.length - RUNTIME_CACHE_MAX_ENTRIES - (retained ? 1 : 0);
+  const stationKeys = new Set(Array.from(RETAINED_STATION_PATHS, (path) => new URL(installCacheKey(path), self.location.origin).href));
+  const reserved = keys.filter((request) => stationKeys.has(request.url)).length;
+  let overflow = keys.length - RUNTIME_CACHE_MAX_ENTRIES - reserved;
   if (overflow <= 0) return;
   for (const request of keys) {
     if (overflow <= 0) break;
-    if (request === retained || isBootCriticalCacheRequest(request)) continue;
+    if (stationKeys.has(request.url) || isBootCriticalCacheRequest(request)) continue;
     if (await cache.delete(request)) overflow -= 1;
   }
 }

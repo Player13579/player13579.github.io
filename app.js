@@ -21346,10 +21346,12 @@ function pumpWebGPUMainAppDriver() {
       rect: Object.freeze({ left: rect.left, top: rect.top,
         width: rect.width, height: rect.height }) });
     clearWebGPUMainUnstableLayoutRetry();
+    const firstVisibleFieldFrame = !webgpuMainApp.visible;
     webgpuMainApp.visible = true;
     recordWebGPUStartupRequest(startupRequestTrace, requestSerial,
       'visible-admitted', { requestId: receipt.diagnosticRequestId ?? null });
     stopWebGPUMainPresentationWatchdog();
+    if (firstVisibleFieldFrame) void webgpuMainApp.driver.kickoffOptionalStationPatch?.();
     const portraitSelectionDrawn = webgpuMainPortraitPreparationLayout() &&
       webgpuMainOperatorDrawAhead(data);
     if (portraitSelectionDrawn) markWebGPUStartupStage('operatorCanvasDrawn');
@@ -31577,10 +31579,56 @@ async function createDormantWebGPUMainAppDriver({ mainCanvas, expandedCanvas,
       delete startupToken.abortColdTextManifest;
   }
   startupPublished = true;
-  return Object.freeze({
+  let optionalStationPatchAttempt = null;
+  function kickoffOptionalStationPatch() {
+    if (map.id !== 'station' || !registry.passes.map?.applyOptionalStationRectangle) return;
+    if (optionalStationPatchAttempt) return optionalStationPatchAttempt;
+    const ownerGeneration = lifecycleGeneration;
+    const current = () => isCurrent() && isAdopted() && ownerGeneration === lifecycleGeneration
+      && !destroyed && runtime.state === 'ready' && !retainedRuntimeFailure;
+    // The first base frame is already visible. Optional loads and copies do
+    // not participate in startup admission, rendering, or draw-loop timing.
+    optionalStationPatchAttempt = Promise.resolve().then(async () => {
+      if (!current()) return 'stale';
+      let moduleTimeout;
+      let module;
+      try {
+        const timeout = new Promise(resolve => {
+          moduleTimeout = window.setTimeout(() => resolve(null), 12000);
+        });
+        module = await Promise.race([
+          import('./station-optional-map-patch-r2.mjs').catch(() => null),
+          timeout
+        ]);
+      } finally {
+        window.clearTimeout(moduleTimeout);
+      }
+      if (!current()) return 'stale';
+      if (!module?.createStationOptionalMapPatchLoader) return 'module-unavailable';
+      const loader = module.createStationOptionalMapPatchLoader();
+      return loader.kickoff({
+        driver,
+        map,
+        patches: [
+          { id: 'a04', source: './assets/generated/station-a04-r1-world-rectangle-9f06852dab67.webp',
+            x: 3000, y: 500, width: 400, height: 180 },
+          { id: 'a12', source: './assets/generated/station-a12-r2-world-rectangle-7d5d66b20853.webp',
+            x: 2400, y: 2250, width: 220, height: 270 },
+          { id: 'a16', source: './assets/generated/station-a16-r2-world-rectangle-30f9dbcff77f.webp',
+            x: 1700, y: 1720, width: 150, height: 190 }
+        ],
+        apply: (source, placement) => current() &&
+          registry.passes.map.applyOptionalStationRectangle(source, placement, current),
+        isCurrent: current
+      });
+    }).catch(() => 'optional-patch-unavailable');
+    return optionalStationPatchAttempt;
+  }
+  const driver = Object.freeze({
     get state() { return destroyed ? 'destroyed' : runtime.state; },
     get retainedRuntimeFailure() { return retainedRuntimeFailure; },
     get device() { return runtime.device; },
+    kickoffOptionalStationPatch,
     retryTraceSnapshot() { return runtime.retryTraceSnapshot?.() ?? null; },
     async draw({ data = state.data, sample, rect, dpr = 1, camera, responsiveMain = false,
       shapeProviders = {}, onTiming, frameDiagnostic = null,
@@ -31869,6 +31917,7 @@ async function createDormantWebGPUMainAppDriver({ mainCanvas, expandedCanvas,
     },
     destroy
   });
+  return driver;
 }
 
 function drawBotWalkSprite(player, data, ghost) {
