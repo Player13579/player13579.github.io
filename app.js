@@ -31660,7 +31660,9 @@ async function createDormantWebGPUMainAppDriver({ mainCanvas, expandedCanvas,
           { id: 'comms-fiber', source: './assets/generated/station-comms-fiber-world-rectangle-894608b22838.webp',
             x: 3905, y: 3040, width: 95, height: 155 },
           { id: 'reactor-silver-oak', source: './assets/generated/station-reactor-silver-oak-world-rectangle-b34c8a43678a.webp',
-            x: 3955, y: 178, width: 199, height: 61 }
+            x: 3955, y: 178, width: 199, height: 61 },
+          { id: 'a07-oak', source: './assets/generated/station-a07-oak-world-rectangle-68402c47fd0b.webp',
+            x: 3184, y: 1505, width: 103, height: 72 }
         ],
         apply: (source, placement) => current() &&
           registry.passes.map.applyOptionalStationRectangle(source, placement, current),
