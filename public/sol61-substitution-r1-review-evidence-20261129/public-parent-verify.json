@@ -1,0 +1,80 @@
+{
+  "schema": "dva-gallery-parent-replay-evidence/v1",
+  "observedAt": "2026-11-29T00:00:11.445Z",
+  "groupId": "assassin-substitution-sol61",
+  "versionId": "substitution-sol61-r1",
+  "creativeAuthor": "GPT-6.1-Sol",
+  "technicalAuthor": "GPT-6-Luna",
+  "package": {
+    "route": "/public/sol61-substitution/r1-gallery-adapter-a1/index.html",
+    "manifestSha256": "a887b642d2d465129b92d80f40d06bbd47e8c9bcf6bda9d7b3fc48b62c95c385",
+    "sealSha256": "b18aaf7717231c4c99d9005397f98ba525ca1b36cda8dd140840a3e461530894",
+    "sourceManifestSha256": "ad191851cbc46f2b07cdf1cf2234da5c99951f4d6a5dcd649eaf66f8d48c3fc0",
+    "parentAdapterSha256": "26aedf1aacb277f62d7e87cb0fcf5ff6bd556b0912449e4aa4f0affca67a4d6c"
+  },
+  "run": {
+    "mode": "verify",
+    "galleryRoute": "https://player13579.github.io/webgpu-e-gallery.html?verify=1&category=effect&filter=unadopted&asset=assassin-substitution-sol61&version=substitution-sol61-r1",
+    "selectedAssetAndVersion": true,
+    "childRoute": "/public/sol61-substitution/r1-gallery-adapter-a1/index.html",
+    "firstFrame": {
+      "submitted": true,
+      "completed": true,
+      "canvasConnected": true,
+      "passes": 1,
+      "submittedAgeMs": 96.2,
+      "completionAgeMs": 103.6
+    },
+    "observedPlaybackMs": 5500,
+    "retirementAck": {
+      "received": true,
+      "schema": "dva-gallery-startup/v1",
+      "type": "dva-effect-retired",
+      "stage": "playing",
+      "status": "cancelled",
+      "action": "retired",
+      "lifecycle": {
+        "retired": true,
+        "closed": true,
+        "creationClosed": true,
+        "initSettled": true,
+        "loopStopped": true,
+        "rafPending": false,
+        "pendingRender": 0,
+        "cleanupErrors": [],
+        "gpu": {
+          "status": "disposed",
+          "serial": 328,
+          "completedSerial": 328,
+          "errors": []
+        },
+        "audio": {
+          "retired": true,
+          "closed": true,
+          "closeSettled": true,
+          "activeVoices": 0,
+          "pending": 0,
+          "verify": true,
+          "errors": [],
+          "cleanupErrors": []
+        }
+      }
+    },
+    "browserErrors": {
+      "console": [],
+      "page": [],
+      "runtime": [],
+      "blocked": []
+    },
+    "pageClosedAfterRun": true,
+    "sourceEventsSha256": "f6271f20c478085f0ac5759d8c4499cf272775142d314d79b4ebffefb4b9f1ac"
+  },
+  "limits": {
+    "visualQuality": "not-reviewed",
+    "normalAudioListening": "not_run",
+    "fullLifetimeQuality": "not_reviewed",
+    "adoption": "unknown",
+    "gameIntegration": "not_connected",
+    "deviceLostSettled": "not_claimed"
+  }
+}
