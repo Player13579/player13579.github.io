@@ -20947,6 +20947,11 @@ async function startWebGPUMainAppDriver(data, image, startupToken = { cancelled:
     ...(prewarmEntry ? { prewarmEntry } : {}),
     startupToken, isCurrent: sameSession,
     isAdopted: () => driverAdopted,
+    ownsOptionalStationPatch: expectedDriver => webgpuMainApp.driver === expectedDriver &&
+      webgpuMainApp.visible && state.screen === 'game' && !document.hidden &&
+      state.roomId === roomId && state.roomSessionGeneration === sessionGeneration &&
+      state.data?.map?.id === map.id && els.webgpuMainCanvas === mainCanvas &&
+      mainCanvas.isConnected && mainCanvas.style.display !== 'none',
     onProgress(stage) { setWebGPUMainPendingDiagnostic(`startup:${stage}`); },
     ...(startupTiming ? { onTiming(mark) {
       if (startupTiming.frozen || webgpuStartupTiming.current !== startupTiming ||
@@ -31309,6 +31314,7 @@ async function createDormantWebGPUMainAppDriver({ mainCanvas, expandedCanvas,
   bloomEncoder, residualRevision, modules, rendererApi,
   textResourceOptions = {}, prewarmEntry = null, startupToken = null,
   isCurrent = () => true, isAdopted = () => false,
+  ownsOptionalStationPatch = () => false,
   onFailure, onProgress, onTiming } = {}) {
   const runtimeApi = window.DvaWebGPUMainRuntime;
   const registryApi = window.DvaWebGPUMainPassRegistry;
@@ -31580,32 +31586,43 @@ async function createDormantWebGPUMainAppDriver({ mainCanvas, expandedCanvas,
   }
   startupPublished = true;
   let optionalStationPatchAttempt = null;
-  function kickoffOptionalStationPatch() {
-    if (map.id !== 'station' || !registry.passes.map?.applyOptionalStationRectangle) return;
-    if (optionalStationPatchAttempt) return optionalStationPatchAttempt;
-    const ownerGeneration = lifecycleGeneration;
-    const current = () => isCurrent() && isAdopted() && ownerGeneration === lifecycleGeneration
-      && !destroyed && runtime.state === 'ready' && !retainedRuntimeFailure;
-    // The first base frame is already visible. Optional loads and copies do
-    // not participate in startup admission, rendering, or draw-loop timing.
-    optionalStationPatchAttempt = Promise.resolve().then(async () => {
-      if (!current()) return 'stale';
+  let optionalStationPatchTerminal = null;
+  let optionalStationPatchLoaderPromise = null;
+  function optionalStationPatchLoader() {
+    return optionalStationPatchLoaderPromise ??= (async () => {
       let moduleTimeout;
-      let module;
       try {
         const timeout = new Promise(resolve => {
           moduleTimeout = window.setTimeout(() => resolve(null), 12000);
         });
-        module = await Promise.race([
-          import('./station-optional-map-patch-r3.mjs').catch(() => null),
+        const module = await Promise.race([
+          import('./station-optional-map-patch-r4.mjs').catch(() => null),
           timeout
         ]);
+        return module?.createStationOptionalMapPatchLoader?.() ?? null;
       } finally {
         window.clearTimeout(moduleTimeout);
       }
+    })().catch(() => null);
+  }
+  function kickoffOptionalStationPatch() {
+    if (map.id !== 'station' || !registry.passes.map?.applyOptionalStationRectangle) return;
+    if (optionalStationPatchTerminal) return optionalStationPatchTerminal;
+    const generation = lifecycleGeneration;
+    if (optionalStationPatchAttempt?.generation === generation) return optionalStationPatchAttempt.promise;
+    const current = () => !destroyed && runtime.state === 'ready' && !retainedRuntimeFailure &&
+      isAdopted() && generation === lifecycleGeneration && ownsOptionalStationPatch(driver);
+    if (!current()) return;
+    // The first admitted base frame, including after tab resume, is already
+    // visible. Settle the older generation before a retry can touch the same
+    // loader entries. Successful patches and failures will not be read again.
+    const prior = optionalStationPatchAttempt?.promise ?? Promise.resolve();
+    const promise = prior.then(async () => {
+      if (optionalStationPatchTerminal) return optionalStationPatchTerminal;
       if (!current()) return 'stale';
-      if (!module?.createStationOptionalMapPatchLoader) return 'module-unavailable';
-      const loader = module.createStationOptionalMapPatchLoader();
+      const loader = await optionalStationPatchLoader();
+      if (!current()) return 'stale';
+      if (!loader) return 'module-unavailable';
       return loader.kickoff({
         driver,
         map,
@@ -31625,8 +31642,14 @@ async function createDormantWebGPUMainAppDriver({ mainCanvas, expandedCanvas,
           registry.passes.map.applyOptionalStationRectangle(source, placement, current),
         isCurrent: current
       });
-    }).catch(() => 'optional-patch-unavailable');
-    return optionalStationPatchAttempt;
+    }).catch(() => current() ? 'optional-patch-unavailable' : 'stale').then(result => {
+      if (result !== 'stale' && (!Array.isArray(result) || !result.includes('stale'))) {
+        optionalStationPatchTerminal ??= promise;
+      }
+      return result;
+    });
+    optionalStationPatchAttempt = { generation, promise };
+    return promise;
   }
   const driver = Object.freeze({
     get state() { return destroyed ? 'destroyed' : runtime.state; },
