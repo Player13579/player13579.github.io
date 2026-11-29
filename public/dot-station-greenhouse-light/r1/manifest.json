@@ -1,0 +1,37 @@
+{
+  "id": "dot-station-greenhouse-light-r1",
+  "author": "dot",
+  "edition": 1,
+  "editionLimit": 5,
+  "scene": {
+    "map": "station",
+    "room": "greenhouse",
+    "worldXYWH": [
+      80,
+      2400,
+      970,
+      900
+    ]
+  },
+  "authority": {
+    "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "files": {
+    "index.html": "23c11c3c20dc1f49e24c3f8ced1ab1a3fdbfaeb5533b6c089661547d6930cee1",
+    "effect.mjs": "23baa854076e042476885d0280e5d748f880943195332cf01b33f7b66753849b"
+  },
+  "fixtureFiles": {
+    "/assets/generated/field-aurelia-corridor-objects-v318.webp": "1d1618121e269801abe037f32ab873eb18394c7b6f4fbcffdb169dec55fec34f",
+    "/assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp": "4020d7d553c1df03eb30a8a344e6b9d598c77b1135be09a0169c1c5daae13ae5"
+  },
+  "design": {
+    "source": "西側のガラス開口3面。既存部屋に登録し、光の筋・床への投影・同じ光で見える空中微粒子を分離。",
+    "time": "連続する換気場。揺れ・微粒子の出入りは位相ずらし。照度 ON/OFF と独立したユーザー起動音。",
+    "boundary": "維持する世界座標、床の受光マスク、窓枠で遮られた位置、手前の設備遮蔽。",
+    "brightness": "窓側からの透過減衰、受光マスク、局所散乱を固定した時間帯・源に結び付ける。投影自体をフレアとして扱わない。",
+    "excludedBranches": "光条記号やカメラフレアを別途起動する現象・指定はない。背景別の発光補正を使わない。",
+    "audio": "任意の換気環境音。ユーザー操作まで無音。"
+  },
+  "gameIntegration": "not-integrated"
+}

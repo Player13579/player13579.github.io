@@ -1,0 +1,165 @@
+export const versionId = 'dot-station-greenhouse-light-r1';
+export const shader = /* wgsl */`
+struct Scene { time: f32, enabled: f32, reduced: f32, unused: f32 };
+@group(0) @binding(0) var<uniform> scene:Scene;
+@vertex fn vertex(@builtin(vertex_index) i:u32) -> @builtin(position) vec4f {
+  let p = array(vec2f(-1,-1),vec2f(3,-1),vec2f(-1,3));
+  return vec4f(p[i],0,1);
+}
+fn h(i:f32)->f32 { return fract(sin(i*127.1+41.73)*43758.5453); }
+fn fade(x:f32,l:f32,r:f32,f:f32)->f32 {
+ return smoothstep(l,l+f,x)*(1.0-smoothstep(r-f,r,x));
+}
+fn gauss(x:f32)->f32 {return exp(-x*x);}
+fn rect(p:vec2f, a:vec2f,b:vec2f)->f32 {
+ return fade(p.x,a.x,b.x,11)*fade(p.y,a.y,b.y,11);
+}
+fn projectedLight(p:vec2f, origin:vec2f, axis:vec2f, pane:f32, t:f32)->vec3f {
+ let d = p-origin;
+ let u = dot(d,axis);
+ let v = dot(d,vec2f(-axis.y,axis.x));
+ let extent = fade(u,-4,475,42);
+ let width = pane + 0.043*max(u,0);
+ let footprint=1.0-smoothstep(width*.65,width,abs(v));
+ let mullion=1.0-.78*gauss((v-width*.13)/mix(2.0,7.0,clamp(u/470,0,1)));
+ let leafD = 0.51+0.23*sin(v*.048+u*.014+sin(t*.47)*1.23)+0.17*sin(v*.112-u*.017+sin(t*.33+1.1)*.88);
+ let humidity = max(.0,.48 + .13*sin(u*.021+t*.74+v*.029)+.07*cos(u*.034-t*.68-v*.054));
+ // Along a beam, split scattering in the room from illumination received on the aisle.
+ let transmissivity = exp(-max(0.0,u)*.0024);
+ let sky = extent*footprint*mullion*transmissivity;
+ let floorMask = rect(p,vec2f(104,341),vec2f(891,470)) + rect(p,vec2f(407,125),vec2f(498,800));
+ let fixtureOcclusion = 1.0-max(rect(p,vec2f(111,449),vec2f(404,591)),rect(p,vec2f(491,361),vec2f(876,492)));
+ let reflected = sky*min(1.0,floorMask)*fixtureOcclusion*(.45+.55*leafD);
+ return vec3f(sky*humidity*(.46+.54*leafD),reflected,sky);
+}
+@fragment fn fragment(@builtin(position) f:vec4f)->@location(0) vec4f {
+ if(scene.enabled<.5){return vec4f(0);}
+ let p=f.xy;
+ let t=select(scene.time,2.7,scene.reduced>.5);
+ let A=normalize(vec2f(.90,.40));
+ let a=projectedLight(p,vec2f(43,288),A,33,t);
+ let b=projectedLight(p,vec2f(36,375),A,38,t+.9);
+ let c=projectedLight(p,vec2f(41,463),A,32,t+2.3);
+ let V=a+b+c;
+ var mote=0.0;
+ if (V.z>.012) {
+  for(var i=0u;i<31u;i++){
+   let j=f32(i)+1.0;
+   let lane=f32(i%3u);
+   let life=fract(t*(.057+h(j*2.41)*.037)+h(j));
+   let dist=40+life*(325.0+h(j*3.1)*52.0);
+   let cross=(h(j*4.31)-.5)*53.0 + sin(t*.39+j*1.73)*5.0;
+   let center=vec2f(41,288+lane*87.5)+A*dist+vec2f(-A.y,A.x)*cross;
+   let dp=p-center;
+   let fadeIn=smoothstep(0,.13,life)*(1.0-smoothstep(.80,1,life));
+   let size=1.15+1.9*h(j*11.4);
+   let coverage=1.0-smoothstep(size*.25,size,sqrt(dot(dp,dp)));
+   mote+=coverage*fadeIn*(.52+.48*h(j*2.9));
+  }
+ }
+ let volume = V.x*.36;
+ let floor = V.y*.25;
+ let peak = min(1.0,mote)*.65;
+ let alpha=clamp(volume+floor+peak,0,.8);
+ // Fixed warm aperture radiance; no screen-background conditional exposure.
+ let rgba=vec3f(1,.88,.58)*volume+vec3f(1,.92,.70)*floor+vec3f(1,.98,.79)*peak;
+ return vec4f(min(rgba,vec3f(alpha)),alpha);
+}
+`;
+
+const ui=typeof document==='undefined'?null:{
+ canvas:document.querySelector('canvas'),status:document.getElementById('status'),
+ toggle:document.getElementById('toggle'),sound:document.getElementById('sound')
+};
+if(ui){start().catch(e=>{ ui.status.textContent='描画エラー: '+e.message; window.__greenhouseError=e.message;});}
+async function start(){
+ const q=new URLSearchParams(location.search); const token=q.get('galleryStartupToken');
+ const epoch=Number(q.get('galleryAttemptEpoch'));
+ const id=q.get('galleryVersionId'); let seq=0,dead=false,metadata=null;
+ const identity=token&&id===versionId&&Number.isSafeInteger(epoch)&&epoch>0&&parent!==window;
+ const message=(status,stage,extra={})=>{
+  const data={schema:'dva-gallery-startup/v1',token,attemptEpoch:epoch,versionId,sequence:++seq,status,stage,...extra};
+  metadata=data; if(identity)parent.postMessage(data,location.origin);
+ };
+ window.__dvaGalleryStartupSnapshot=()=>metadata;
+ let raf=0,s=0,device=null, ctx=null, audio=null, source=null, gain=null, effect=q.get('effect')!=='off';
+ const safeTime=()=>{const x=Number(q.get('hold'));return q.has('hold')&&Number.isFinite(x)?Math.max(0,Math.min(120,x)):null;};
+ const quiet=q.has('verify')||q.get('mute')==='1';
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const soundGain=(value)=>{if(gain&&audio){gain.gain.setTargetAtTime(value,audio.currentTime,.25);}};
+ const cleanup=()=>{
+  if(dead)return;dead=true;cancelAnimationFrame(raf);soundGain(0);
+  if(source){source.stop();source.disconnect();}
+  audio?.close().catch(()=>{});device?.destroy();
+ };
+ addEventListener('pagehide',cleanup,{once:true});
+ window.addEventListener('message',event=>{
+  const data=event.data;
+  if(!identity||event.source!==parent||event.origin!==location.origin||data?.schema!=='dva-gallery-startup/v1'||data.token!==token||data.versionId!==versionId||data.attemptEpoch!==epoch||data.action!=='retire')return;
+  cleanup();message('cancelled','playing',{action:'retired'});
+ });
+ try{
+  message('pending','adapter');
+  if(!navigator.gpu)throw Error('WebGPU を利用できません');
+  const adapter=await navigator.gpu.requestAdapter();
+  if(!adapter||dead)throw Error('WebGPU アダプターがありません');
+  message('pending','device');device=await adapter.requestDevice();if(dead){device.destroy();return;}
+  device.lost.then(info=>{if(!dead){dead=true;cancelAnimationFrame(raf);soundGain(0);message('error','playing',{code:'DEVICE_LOST',message:info.message});ui.status.textContent='描画を停止しました';}});
+  message('pending','pipelines');
+  const format=navigator.gpu.getPreferredCanvasFormat();
+  ctx=ui.canvas.getContext('webgpu');if(!ctx)throw Error('WebGPUキャンバスを開けません');
+  ctx.configure({device,format,alphaMode:'premultiplied'});
+  const module=device.createShaderModule({code:shader});
+  const bad=(await module.getCompilationInfo()).messages.filter(m=>m.type==='error');
+  if(bad.length)throw Error(bad.map(m=>m.message).join(' / '));
+  const pipeline=await device.createRenderPipelineAsync({layout:'auto',vertex:{module,entryPoint:'vertex'},
+   fragment:{module,entryPoint:'fragment',targets:[{format}]},primitive:{topology:'triangle-list'}});
+  const input=device.createBuffer({size:16,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
+  const bind=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:input}}]});
+  const fixture=[...document.querySelectorAll('#scene img')];
+  await Promise.all(fixture.map(i=>i.decode()));
+  if(fixture[0].naturalWidth!==4800||fixture[0].naturalHeight!==3400||fixture[1].naturalWidth!==372||fixture[1].naturalHeight!==647)throw Error('温室マップ寸法が一致しません');
+  if(dead)return;
+  const t0=performance.now(), u=new Float32Array(4);
+  const draw=(now)=>{
+   const t=safeTime()??Math.max(0,(now-t0)/1000);
+   u.set([t,effect?1:0,motion.matches?1:0,0]);device.queue.writeBuffer(input,0,u);
+   const enc=device.createCommandEncoder();
+   const pass=enc.beginRenderPass({colorAttachments:[{view:ctx.getCurrentTexture().createView(),loadOp:'clear',storeOp:'store',clearValue:[0,0,0,0]}]});
+   pass.setPipeline(pipeline);pass.setBindGroup(0,bind);pass.draw(3);pass.end();device.queue.submit([enc.finish()]);
+   return {t,submissionId:++s};
+  };
+  message('pending','first-frame');
+  device.pushErrorScope('validation');
+  const proof=draw(performance.now());
+  await device.queue.onSubmittedWorkDone();
+  const drawError=await device.popErrorScope();if(drawError)throw Error(drawError.message);
+  if(dead)return;
+  const firstFrame={recorded:true,submitted:true,completed:true,validationCompleted:true,canvasConnected:ui.canvas.isConnected,passes:1,width:ui.canvas.width,height:ui.canvas.height,submissionId:proof.submissionId,ageMsAtSubmission:proof.t*1000};
+  window.__greenhouseReady={versionId,firstFrame,adapter:adapter.info?.description||null};
+  message('ready','playing',{firstFrame});
+  ui.status.textContent='WebGPU 描画中 · 木漏れ日と浮遊する微粒子';
+  const visibleFrame=(now)=>{if(dead||document.hidden)return;draw(now);if(safeTime()===null&&!motion.matches)raf=requestAnimationFrame(visibleFrame);};
+  const restart=()=>{cancelAnimationFrame(raf);if(!dead&&!document.hidden)raf=requestAnimationFrame(visibleFrame);};
+  restart();motion.addEventListener('change',restart);
+  document.addEventListener('visibilitychange',()=>{restart();soundGain(document.hidden||!effect?0:.035);});
+  ui.toggle.addEventListener('click',()=>{effect=!effect;ui.toggle.textContent=effect?'環境E オン':'環境E オフ';ui.toggle.setAttribute('aria-pressed',String(effect));soundGain(effect?.035:0);restart();});
+  ui.sound.addEventListener('click',async()=>{
+   if(quiet)return;
+   try{
+    if(!audio){
+     audio=new AudioContext();const rate=audio.sampleRate;const n=rate*8;const buf=audio.createBuffer(1,n,rate);const ch=buf.getChannelData(0);
+     let rng=0xa23153,low=0; for(let i=0;i<n;i++){rng=(Math.imul(rng,1664525)+1013904223)>>>0;low=low*.91+((rng/4294967296)*2-1)*.09;ch[i]=low*(.79+.15*Math.sin(2*Math.PI*i/n))*(.8+.2*Math.sin(Math.PI*i/n)**2);}
+     for(let i=0;i<192;i++){const w=i/192;ch[n-192+i]=ch[n-192+i]*(1-w)+ch[0]*w;}
+     source=audio.createBufferSource();source.buffer=buf;source.loop=true;
+     const air=audio.createBiquadFilter();air.type='bandpass';air.frequency.value=510;air.Q.value=.37;
+     gain=audio.createGain();gain.gain.value=0;source.connect(air).connect(gain).connect(audio.destination);source.start();
+    }
+    const on=ui.sound.getAttribute('aria-pressed')!=='true';
+    if(on)await audio.resume();else await audio.suspend();
+    soundGain(on&&effect?.035:0);ui.sound.setAttribute('aria-pressed',String(on));ui.sound.textContent=on?'環境音 オン':'環境音 オフ';
+   }catch(e){ui.sound.textContent='環境音を開始できません';}
+  });
+  if(quiet)ui.sound.disabled=true;
+ }catch(e){if(!dead){message('error','pipelines',{code:'START_FAILED',message:e.message});cleanup();}throw e;}
+}
