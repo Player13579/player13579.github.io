@@ -1,0 +1,31 @@
+{
+  "schema": "dva-rigid-impact-r10-api-artifact/v1",
+  "versionId": "rigid-item-impact-cleanroom-sol61-r10",
+  "creativeEdition": 10,
+  "additionalCreativeEditionsConsumed": 5,
+  "additionalCreativeEditionsAuthorized": 5,
+  "parentVersionId": "rigid-item-impact-cleanroom-sol61-r9",
+  "parentPublicCommit": "485a7c5fdcd8ceda8186f4dba9c5cda9d1a6f4ff",
+  "parentEffectSha256": "a466f0dcc74d3dcbed57c7beac90ba73e0ce2bda25d44c6d8850cc6857822ce1",
+  "creatorModelId": "gpt-6.2-sol",
+  "creatorDisplayName": "GPT-6.2-Sol",
+  "creationRoute": "OpenAI Responses API",
+  "creatorResponseId": "resp_0fe23c0bc27f1e42016b0c22fc21f487d09ac147ac9eefd374",
+  "apiReceiptSha256": "ef54083dbb9559bd1bc9920e773c878cef4d15f134e612e5ff40d81983ee83a9",
+  "apiDesignSha256": "155edb56aec249bc5371320e4c6ed1042127f43b322e01af2596b7f76b5b521a",
+  "wgslSha256": "4380168711a6241843538ada45c8d540cad98a8fb1fcfdaf76ead78da592c72c",
+  "rendererJsSha256": "69005918b52eac1059fbfa45879a9c98e7795edfedbe60af42138369dd2a6ae6",
+  "parentQualityDefect": "R9 improved early GBO face and torso visibility but left a band over the torso and a dominant detached-looking U of light at the feet. Firearm was short and faint, and blade matched R8 in the measured region.",
+  "design": "Replace only the value of `export const WGSL` with the decoded `wgsl` string below. Leave the JavaScript kernel, VERSION, bindings, fixture registration, receipts, clocks, and PCM unchanged. R10 replaces the heavy sheet with a compact seated face, two unequal tapered far-side volumes, and a filled connecting shoulder that stretches and thins. Only the seated crest occupies the near layer. The wings light the garment through a separate, bounded albedo-scaled receiver term; the sampled actor alpha still occludes the far layer. Each wing supplies its own weaker, soft floor projection near the registered support. GBO uses the same geometry and routing as heavy at greater width and radiance. Firearm uses a squared face with paired bevel relief and a centered, short-lived rebound step; rigid uses a filled chamfered volume and a slower, wider, overlapping stress shoulder. These are synthetic profile cues, not identification of an actual material, direction, or collision normal. Blade, safe-side, and invention keep their R9 material paths.",
+  "causalSequence": "The host envelope starts at the registered point and raises the seated compression face. As the seat releases, the far-side shoulder and thick flank sections gain weight with overlapping timing; the real uncovered margins reveal them while the same sections lift garment midtones without laying a bright horizontal front across the torso. The flanks spread slightly downward, then narrow and dim as the shoulder loses density. Their secondary floor footprints follow the flank positions and attenuate with distance to the support; they do not become a new primary shape. Firearm releases quickly into its centered residual, while rigid retains a filled, attached shoulder. The observer switch removes only floor/background spill. When the host envelope is zero, the fragment returns the original baseline directly.",
+  "visualChecks": [
+    "Not run. Compile through the unchanged diagnostics and pipeline path on both supported non-sRGB output formats. Capture all seven native variants at their registered contact points: blade, safe-side, firearm, invention, heavy, rigid, and GBO heavy.",
+    "At H64, capture matched GBO R9/R10 frames at 0/35/90/180/290/500/750/980 ms with the same backing resolution, actor, and contact. At 35/90 ms compare face and garment ROIs against idle, including adjacent encoded-luma gradients and RGB-delta maps. Inspect the seated crest and visible uncovered margins rather than targeting a particular changed-pixel count.",
+    "Review GBO frame-by-frame and at normal playback speed. From 180 through 750 ms look for connected flank relief near the contact band, modest downward spread, and softer floor light tied to each flank. Reject a floor-dominant U, a detached crescent, a sharp isolated tip, an empty handoff, or a static late hold. Compare ordinary heavy and GBO through the same sequence.",
+    "Capture matched firearm and rigid R9/R10 at 0/35/90/180/290/500/750/980 ms if available, plus exact firearm expiry at 740 ms and rigid expiry at 820 ms. Compare in color and grayscale at native H64 and normal speed: look for a readable few-pixel square-face bevel and short centered rebound versus a filled chamfer and a slower attached shoulder.",
+    "Capture matched blade at 0/35/90/180/300/500/640 ms. Check anchor, face cutoff, early relief, and fine details; compare pixels against R9. Also regression-check safe-side and invention.",
+    "For all seven receipts, byte-compare exact idle, exact receipt expiry, and source/main OFF against the old baseline with both observer settings. In live frames toggle observer independently: the primary material and garment response must remain, with only background/floor contributions changing. Inspect partially covered silhouette pixels for correct alpha routing.",
+    "Normal-sound listening and main-game validation are separate and were not run."
+  ],
+  "limits": "H64 synthetic impact and finite ground fixture with unchanged verified actor texture. No measured collision normal, victim displacement, main-game connection, normal audio listening, adoption or quality acceptance."
+}
