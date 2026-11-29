@@ -31636,7 +31636,9 @@ async function createDormantWebGPUMainAppDriver({ mainCanvas, expandedCanvas,
           { id: 'archive', source: './assets/generated/station-archive-r4-world-rectangle-4a2899b3e5f5.webp',
             x: 80, y: 180, width: 1100, height: 660 },
           { id: 'a08', source: './assets/generated/station-a08-r3-world-rectangle-f75adfe562df.webp',
-            x: 3150, y: 1960, width: 200, height: 180 }
+            x: 3150, y: 1960, width: 200, height: 180 },
+          { id: 'a01', source: './assets/generated/station-a01-r2-world-rectangle-00344ad0b457.webp',
+            x: 1180, y: 650, width: 200, height: 180 }
         ],
         apply: (source, placement) => current() &&
           registry.passes.map.applyOptionalStationRectangle(source, placement, current),

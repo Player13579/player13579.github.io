@@ -8,7 +8,7 @@
   const roomOverlay = root.DvaWebGPURoomOverlay || (typeof require === 'function' ? require('./webgpu-room-overlay.js') : null);
   const textureUsage = root.GPUTextureUsage || { COPY_DST: 0x02, TEXTURE_BINDING: 0x04, RENDER_ATTACHMENT: 0x10 };
   const finite = value => typeof value === 'number' && Number.isFinite(value);
-  const MAX_OPTIONAL_STATION_RECTANGLES = 5;
+  const MAX_OPTIONAL_STATION_RECTANGLES = 6;
   const overlaps = (rect, other) => rect.x < other.x + other.w && rect.x + rect.w > other.x &&
     rect.y < other.y + other.h && rect.y + rect.h > other.y;
 
