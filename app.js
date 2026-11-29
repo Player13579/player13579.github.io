@@ -31646,7 +31646,9 @@ async function createDormantWebGPUMainAppDriver({ mainCanvas, expandedCanvas,
           { id: 'fabrication-weave', source: './assets/generated/station-fabrication-weave-world-rectangle-0c19b4688de4.webp',
             x: 4086, y: 2240, width: 84, height: 260 },
           { id: 'power-oak', source: './assets/generated/station-power-oak-tight-world-rectangle-e4f9f6275d3c.webp',
-            x: 223, y: 1583, width: 211, height: 122 }
+            x: 223, y: 1583, width: 211, height: 122 },
+          { id: 'greenhouse-fossil-leaf', source: './assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp',
+            x: 225, y: 2547, width: 372, height: 647 }
         ],
         apply: (source, placement) => current() &&
           registry.passes.map.applyOptionalStationRectangle(source, placement, current),
