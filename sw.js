@@ -5,8 +5,8 @@
 // v520 adds independent Natural Recovery resources and its persistent marker,
 // fixed Renki rewards, background resume repair, wall-default vector attacks,
 // and evidence-bound enemy Bot corpse investigation.
-const RUNTIME_RELEASE = "dva-station-atrium-woven-stone-2a97165c47c6";
-const CACHE_NAME = "dva-static-station-atrium-woven-stone-2a97165c47c6";
+const RUNTIME_RELEASE = "dva-station-observatory-brass-820ac9fac34d";
+const CACHE_NAME = "dva-static-station-observatory-brass-820ac9fac34d";
 const RUNTIME_RECOVERY_REVISION = "v591-movement-transport-resilience-1";
 // These constructors are required even before the corresponding effect is used.
 const REQUIRED_RENDER_BOOT_ADDITIONS = Object.freeze([
@@ -550,6 +550,7 @@ const STATIC_ASSETS = [
   "/assets/generated/station-power-oak-tight-world-rectangle-e4f9f6275d3c.webp",
   "/assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp",
   "/assets/generated/station-atrium-woven-stone-world-rectangle-2a97165c47c6.webp",
+  "/assets/generated/station-observatory-brass-world-rectangle-820ac9fac34d.webp",
   "/assets/generated/station-a02-r3-world-rectangle-bab13d142445.webp",
   "/assets/generated/station-a01-r2-world-rectangle-00344ad0b457.webp",
   "/assets/generated/effect-footbath-hidden-spring-godray-v359.png",
@@ -1001,6 +1002,7 @@ const RETAINED_STATION_PATHS = new Set([
   "/assets/generated/station-power-oak-tight-world-rectangle-e4f9f6275d3c.webp",
   "/assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp",
   "/assets/generated/station-atrium-woven-stone-world-rectangle-2a97165c47c6.webp",
+  "/assets/generated/station-observatory-brass-world-rectangle-820ac9fac34d.webp",
   "/assets/generated/station-a02-r3-world-rectangle-bab13d142445.webp",
   "/assets/generated/station-a01-r2-world-rectangle-00344ad0b457.webp",
 ]);
@@ -1104,6 +1106,7 @@ async function matchNavigationShell() {
 
 // Only exact, immutable Station resources may pass between these generations.
 const STATION_RETENTION_PREDECESSORS = [
+  ["dva-static-station-atrium-woven-stone-2a97165c47c6", "dva-station-atrium-woven-stone-2a97165c47c6", true],
   ["dva-static-station-greenhouse-fossil-leaf-4020d7d553c1", "dva-station-greenhouse-fossil-leaf-4020d7d553c1", true],
   ["dva-static-station-power-oak-tight-e4f9f6275d3c", "dva-station-power-oak-tight-e4f9f6275d3c", true],
   ["dva-static-station-fabrication-weave-0c19b4688de4", "dva-station-fabrication-weave-0c19b4688de4", true],
@@ -1189,6 +1192,13 @@ const STATION_IMMUTABLE_RETENTION = [
     "greenhouseFossil": true
   },
   {
+    "path": "/assets/generated/station-atrium-woven-stone-world-rectangle-2a97165c47c6.webp",
+    "bytes": 32712,
+    "sha256": "2a97165c47c6a3f63481dd8b01668ef51a25eb09e32ec2ad24bf00f6035a2a59",
+    "mime": "image/webp",
+    "atriumWoven": true
+  },
+  {
     "path": "/station-optional-map-patch-r4.mjs",
     "bytes": 5136,
     "sha256": "7d67ee9a5bdd22ffb3f843a6ebe4ad94865ff146e99fbafadde8723c7a172b86",
@@ -1252,9 +1262,10 @@ async function retainStationImmutable(cache, signal) {
       if (await cache.match(target) || signal.aborted) continue;
       for (const source of oldCaches) {
         if (signal.aborted) return;
-        if (entry.greenhouseFossil && source.release !== "dva-station-greenhouse-fossil-leaf-4020d7d553c1") continue;
-        if (entry.powerOak && source.release !== "dva-station-power-oak-tight-e4f9f6275d3c" && source.release !== "dva-station-greenhouse-fossil-leaf-4020d7d553c1") continue;
-        if (entry.fabricationWeave && source.release !== "dva-station-fabrication-weave-0c19b4688de4" && source.release !== "dva-station-power-oak-tight-e4f9f6275d3c" && source.release !== "dva-station-greenhouse-fossil-leaf-4020d7d553c1") continue;
+        if (entry.atriumWoven && source.release !== "dva-station-atrium-woven-stone-2a97165c47c6") continue;
+        if (entry.greenhouseFossil && source.release !== "dva-station-greenhouse-fossil-leaf-4020d7d553c1" && source.release !== "dva-station-atrium-woven-stone-2a97165c47c6") continue;
+        if (entry.powerOak && source.release !== "dva-station-power-oak-tight-e4f9f6275d3c" && source.release !== "dva-station-greenhouse-fossil-leaf-4020d7d553c1" && source.release !== "dva-station-atrium-woven-stone-2a97165c47c6") continue;
+        if (entry.fabricationWeave && source.release !== "dva-station-fabrication-weave-0c19b4688de4" && source.release !== "dva-station-power-oak-tight-e4f9f6275d3c" && source.release !== "dva-station-greenhouse-fossil-leaf-4020d7d553c1" && source.release !== "dva-station-atrium-woven-stone-2a97165c47c6") continue;
         if (entry.storageInlay && source.release === "dva-station-optional-a02-r3-bab13d142445") continue;
         try {
           const response = await source.cache.match(entry.path + "?v=" + source.release);
