@@ -5,8 +5,8 @@
 // v520 adds independent Natural Recovery resources and its persistent marker,
 // fixed Renki rewards, background resume repair, wall-default vector attacks,
 // and evidence-bound enemy Bot corpse investigation.
-const RUNTIME_RELEASE = "dva-station-immutable-retention-r1";
-const CACHE_NAME = "dva-static-station-immutable-retention-r1";
+const RUNTIME_RELEASE = "dva-station-fabrication-weave-0c19b4688de4";
+const CACHE_NAME = "dva-static-station-fabrication-weave-0c19b4688de4";
 const RUNTIME_RECOVERY_REVISION = "v591-movement-transport-resilience-1";
 // These constructors are required even before the corresponding effect is used.
 const REQUIRED_RENDER_BOOT_ADDITIONS = Object.freeze([
@@ -546,6 +546,7 @@ const STATIC_ASSETS = [
   "/station-optional-map-patch-r3.mjs",
   "/station-optional-map-patch-r4.mjs",
   "/assets/generated/station-storage-inlay-r2-world-rectangle-b8564e252fc4.webp",
+  "/assets/generated/station-fabrication-weave-world-rectangle-0c19b4688de4.webp",
   "/assets/generated/station-a02-r3-world-rectangle-bab13d142445.webp",
   "/assets/generated/station-a01-r2-world-rectangle-00344ad0b457.webp",
   "/assets/generated/effect-footbath-hidden-spring-godray-v359.png",
@@ -993,6 +994,7 @@ const RETAINED_STATION_PATHS = new Set([
   "/station-optional-map-patch-r3.mjs",
   "/station-optional-map-patch-r4.mjs",
   "/assets/generated/station-storage-inlay-r2-world-rectangle-b8564e252fc4.webp",
+  "/assets/generated/station-fabrication-weave-world-rectangle-0c19b4688de4.webp",
   "/assets/generated/station-a02-r3-world-rectangle-bab13d142445.webp",
   "/assets/generated/station-a01-r2-world-rectangle-00344ad0b457.webp",
 ]);
@@ -1096,6 +1098,7 @@ async function matchNavigationShell() {
 
 // Only exact, immutable Station resources may pass between these generations.
 const STATION_RETENTION_PREDECESSORS = [
+  ["dva-static-station-immutable-retention-r1", "dva-station-immutable-retention-r1", true],
   ["dva-static-station-storage-inlay-r2-b8564e252fc4", "dva-station-storage-inlay-r2-b8564e252fc4"],
   ["dva-static-station-optional-a02-r3-bab13d142445", "dva-station-optional-a02-r3-bab13d142445"]
 ];
@@ -1163,13 +1166,15 @@ const STATION_IMMUTABLE_RETENTION = [
   }
 ];
 
-async function stationRetainedBody(response, entry, signal) {
-  if (!response || response.type !== "basic" || response.status !== 200 ||
-      response.redirected || !response.url || !response.body ||
-      response.headers.has("content-range")) return null;
-  const url = new URL(response.url);
-  if (url.origin !== self.location.origin || url.pathname !== entry.path ||
-      url.username || url.password || url.hash) return null;
+async function stationRetainedBody(response, entry, signal, allowNormalized = false) {
+  if (!response || response.status !== 200 || response.redirected ||
+      !response.body || response.headers.has("content-range")) return null;
+  if (response.type === "basic" && response.url) {
+    const url = new URL(response.url);
+    if (url.origin !== self.location.origin || url.pathname !== entry.path ||
+        url.username || url.password || url.hash) return null;
+  } else if (!(allowNormalized && response.type === "default" && response.url === "" &&
+      Array.from(response.headers.keys()).every(key => key === "content-type"))) return null;
   const mime = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
   if (mime !== entry.mime && !(entry.mime === "text/javascript" && mime === "application/javascript"))
     return null;
@@ -1203,11 +1208,11 @@ async function stationRetainedBody(response, entry, signal) {
 async function retainStationImmutable(cache, signal) {
   if (!self.crypto?.subtle || signal.aborted) return;
   const oldCaches = [];
-  for (const [name, release] of STATION_RETENTION_PREDECESSORS) {
+  for (const [name, release, allowNormalized] of STATION_RETENTION_PREDECESSORS) {
     if (signal.aborted) return;
     try {
       if (await caches.has(name) && !signal.aborted)
-        oldCaches.push({ release, cache: await caches.open(name) });
+        oldCaches.push({ release, cache: await caches.open(name), allowNormalized });
     } catch {}
   }
   for (const entry of STATION_IMMUTABLE_RETENTION) {
@@ -1217,11 +1222,11 @@ async function retainStationImmutable(cache, signal) {
       if (await cache.match(target) || signal.aborted) continue;
       for (const source of oldCaches) {
         if (signal.aborted) return;
-        if (entry.storageInlay && source.release !== STATION_RETENTION_PREDECESSORS[0][1]) continue;
+        if (entry.storageInlay && source.release === "dva-station-optional-a02-r3-bab13d142445") continue;
         try {
           const response = await source.cache.match(entry.path + "?v=" + source.release);
           if (signal.aborted) return;
-          const bytes = await stationRetainedBody(response, entry, signal);
+          const bytes = await stationRetainedBody(response, entry, signal, source.allowNormalized);
           if (signal.aborted) return;
           if (!bytes) continue;
           if (await cache.match(target) || signal.aborted) break;
