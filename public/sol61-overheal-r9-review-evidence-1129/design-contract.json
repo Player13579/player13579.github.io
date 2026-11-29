@@ -1,0 +1,30 @@
+{
+  "schema": "dva-overheal-cleanroom-r9-design/v1",
+  "versionId": "overheal-benefit-cleanroom-sol61-r9",
+  "creatorModelId": "gpt-6.2-sol",
+  "creatorDisplayName": "GPT-6.2-Sol",
+  "creationRoute": "OpenAI Responses API",
+  "creatorResponseId": "resp_06aa306e0f476ef8016b0c082e98d087d0ab08e0c9e785d744",
+  "creatorRequestId": "req_dae94fa4eae24039a088e875e73ddad3",
+  "creatorRequestSha256": "f3fe02d3cdfbba4df6d5c6422443bbb0191dec8981dfc886f787fe709717f610",
+  "apiDesignSha256": "1d255bcc09020c046f52b81b98225db6a00b2e4e77aec0fe3389bede22853898",
+  "parentCommit": "5312012d9f65cd5fbadc144bc0278e23b329b5f1",
+  "parentVersionId": "overheal-benefit-cleanroom-sol61-r8",
+  "parentEffectSha256": "5042c361f7ad98cb8af082076ddb0401b1717f36ce45f49e2b66401ef57de9d6",
+  "creativeEdition": 9,
+  "creativeEditionLimit": 10,
+  "additionalCreativeEditionsConsumed": 4,
+  "authority": "General 2026-11-26 grant for pre-existing unadopted effects with a specific unresolved quality failure. R9 is the fourth additional edition of the group. The 7ce4d9f public catalog records the R5 display-gamut defect before the grant.",
+  "parentQualityFailure": "At H64, R8 head disappeared during some far-side views, its total lit area was smaller than R7, and reserve could read as light on the lower clothing.",
+  "visual": "R9 — Circuit Clasp. A narrow mint-white shuttle makes one tilted lap. A broader, softer wake lights the surrounding air and washes across the upper torso, without inheriting the shuttle’s sharp edge. On the far side, the actor occludes the sharp shuttle; a soft, low-gain transmitted spot follows its bearing across the receiver, with direct light still visible in clear air. The result is a stationary yellow-green clasp: two upper-chest pockets and a diffuse center that extends toward the waist. It is bound to the actor’s material, not drawn as an additive band over the skirt. The three tapered sparkles use the inherited 22-degree axis. Reduced motion replaces the travelling shapes with two stationary, lower-intensity glows while retaining the same lap-driven fill and release.",
+  "causalSequence": "The source establishes the intake before the shuttle enters at 144 ms. A single clamped lap coordinate drives the shuttle, its delayed wake, three capture windows, and three nearby sparkles. The capture windows fill the right pocket, left pocket, and central receiver in succession; each contribution persists instead of pulsing back down. The far-side crossing trades the sharp head for a diffuse cue and restores the sharp head as it comes forward. At lap closure, 740 ms, the clasp is full and the shuttle fades in place without starting a second lap. The clasp holds until 965 ms and then releases smoothly to the original actor at 1250 ms. The existing controls, renderer, display shoulder, and SFX with its 100 ms offset are unchanged.",
+  "display": "Linear HDR transport stays independent of background. A monotonic rational shoulder bounds composed display radiance and preserves channel ratios. Unaffected actor pixels use the prior conversion unchanged.",
+  "timing": "Existing 1250 ms intake, storage, settle and expiry. Procedural SFX signal and the 100 ms start offset are preserved. Main game health, receipt and stock are not connected.",
+  "acceptance": [
+    "Splice only the two shader regions and replace the CIRCULATION_MS values. Check WebGPU compilation diagnostics and run the same synthetic actor at H64, DPR 1 and 2, in native and recorded playback. Keep framing, exposure, and display settings fixed against R8.",
+    "Scrub 144–815 ms and inspect the far-side midpoint near 550 ms. Verify one continuous bearing: sharp in clear air, soft and substantially dimmer over the occluding actor, sharp again on emergence. Reject a hard line or opaque ribbon across the torso, and reject a second lap after closure.",
+    "Compare the moving-phase footprint at matched lap fractions, using the same linear-light difference threshold against each revision’s actor-only frame. Check for a broader wake and torso wash in R9 without a wider sharp head. At 820, 965, and 1100 ms, verify that the residual stays on chest/waist material, respects the silhouette, and fades without migrating down the skirt. With the actor hidden, the clasp should disappear.",
+    "Compare the H64 face ROI pixel-for-pixel with the inactive actor across the lifetime, including with observer enabled. The shader hard-protects the upper 35% of actor height; verify the synthetic face lies inside that guard. Inspect all three sparkle peaks at native scale for a common diagonal axis and clear gaps from the face, shuttle and receiver.",
+    "Check reduced motion for stationary glows and the same sequential fill. Check source-off, main-off, negative age, and 1250 ms for the original actor; sample just before expiry for a smooth approach. Compare playback on light and dark backgrounds without changing shader settings. These checks are proposed, not executed."
+  ]
+}
