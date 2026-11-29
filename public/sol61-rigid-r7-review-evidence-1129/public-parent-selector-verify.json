@@ -1,0 +1,745 @@
+{
+  "schema": "dva-gallery-public-version-selector-evidence/v1",
+  "status": "pass-limited-public-parent-verify-first-frame-retirement-ack",
+  "observedAt": "2026-11-29T12:15:43.296Z",
+  "verificationModelDisplayName": "GPT-6.1 Terra",
+  "groupId": "rigid-item-impact-cleanroom-sol61",
+  "mode": "verify",
+  "publicGalleryRoute": "https://player13579.github.io/webgpu-e-gallery.html?verify=1&category=effect&filter=unadopted&asset=rigid-item-impact-cleanroom-sol61&version=rigid-item-impact-cleanroom-sol61-r7",
+  "verifiedParent": {
+    "commit": "32a560c26b85bef3135c452c422b1ad6f7c0dab1",
+    "catalogGitBlob": "0f5912128c9dc6b19b267576944a5d8e9991eaa6",
+    "catalogSha256": "d084d343ab5fa78654b8565cbdf7887961043cd8e2753d474a3684e347a52afc"
+  },
+  "versionOptions": [
+    {
+      "value": "0",
+      "text": "Rigid Impact · GPT-6.2-Sol R7 — 技術再生確認済み（限定範囲） · 品質未確認 · 採用状態不明 · 本編未接続"
+    },
+    {
+      "value": "1",
+      "text": "Rigid Impact · GPT-6.2-Sol R6 — 技術再生確認済み（限定範囲） · 品質未達（改善中） · 採用状態不明 · 本編未接続"
+    },
+    {
+      "value": "2",
+      "text": "Rigid Impact · GPT-6.1-Sol R5 — 技術再生確認済み（限定範囲） · 品質確認中 · 採用状態不明 · 本編未接続"
+    },
+    {
+      "value": "3",
+      "text": "Rigid Impact · GPT-6.1-Sol R4 — 技術再生確認済み（限定範囲） · 品質確認中 · 採用状態不明 · 本編未接続"
+    },
+    {
+      "value": "4",
+      "text": "Rigid Impact · GPT-6.1-Sol R3 — 技術再生状況不明 · 品質確認状況不明 · 採用状態不明 · 本編未接続"
+    },
+    {
+      "value": "5",
+      "text": "Rigid Impact · GPT-6.1-Sol R2 — 技術再生確認済み（限定範囲） · 品質確認中 · 採用状態不明 · 本編未接続"
+    },
+    {
+      "value": "6",
+      "text": "Rigid Impact · GPT-6.1-Sol R1 — 技術再生確認済み（限定範囲） · 品質確認中 · 採用状態不明 · 本編未接続"
+    }
+  ],
+  "selectionOrder": [
+    "rigid-item-impact-cleanroom-sol61-r7",
+    "rigid-item-impact-cleanroom-sol61-r6",
+    "rigid-item-impact-cleanroom-sol61-r7"
+  ],
+  "gpuAttempts": [
+    {
+      "versionId": "rigid-item-impact-cleanroom-sol61-r7",
+      "attemptEpoch": 1,
+      "package": {
+        "route": "/public/sol61-rigid-impact/cleanroom-r7/index.html",
+        "packageSchema": "dva-rigid-impact-cleanroom-gallery/v7",
+        "packageManifestSha256": "d2d86b960de6eed0815cabb43ad7d67df1748053ed6ebefee091cf639f00e35d",
+        "packageSealSha256": "92984a777ba0661cacfdf28ed9c51e387845e2ce2bfc36aeeb7d52500abd816c",
+        "sourceManifestSha256": "756d942aa264d047fcd3a6c105f4222337f41a7d85ae233f4e5cc896c4d09975",
+        "runtimeSourceSha256": "354b1018314a43aaa7cd14f03455199f7df7299a51cb608bc976076be1961653"
+      },
+      "firstFrame": {
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "submissionId": 2,
+        "causeId": "rigid-item-impact-cleanroom-sol61-r7:synthetic-rigid-impact-contact-0-sword:blade:2.00:0.00",
+        "loop": 0,
+        "variantIndex": 0,
+        "variant": "sword:blade:2.00:0.00",
+        "durationMs": 640,
+        "sfxOffsetMs": 0,
+        "sfxOnsetWindowMs": 45,
+        "ageMs": 17.599999964237213,
+        "phase": "compression",
+        "active": true,
+        "sourceOn": true,
+        "mainOn": true,
+        "observerOn": true,
+        "kind": "sword",
+        "contactKind": "blade",
+        "damage": 2,
+        "luck": 0,
+        "gbo": false,
+        "incomingDirection": null,
+        "surfaceNormal": null,
+        "victimDisplacement": 0,
+        "contactFixture": {
+          "source": "synthetic-preview-center",
+          "x": 490,
+          "y": 310,
+          "radius": 42.24
+        },
+        "clearPasses": 1,
+        "actorPasses": 1,
+        "effectPasses": 1,
+        "scenePasses": 1,
+        "passes": 2,
+        "viewportWidth": 980,
+        "viewportHeight": 620,
+        "dpr": 1,
+        "cssWidth": 980,
+        "cssHeight": 620,
+        "canvasConnected": true,
+        "generation": 0,
+        "sourcePositive": true,
+        "fixtureKind": "synthetic-rigid-impact-contact-preview",
+        "completedAt": 2071.599999964237,
+        "ageMsAtCompletion": 24.899999916553497,
+        "viewport": {
+          "width": 980,
+          "height": 620,
+          "dpr": 1
+        },
+        "effectPassCompleted": true
+      },
+      "retirementAck": {
+        "sequence": 8,
+        "sameStartupIdentityAsFirstFrame": true,
+        "lifecycle": {
+          "disposeSettled": true,
+          "teardown": "disposed",
+          "deviceLifecycle": "destroyed-loss-settled",
+          "device": {
+            "status": "destroyed-loss-settled",
+            "drained": true,
+            "destroyCalled": true,
+            "lostReason": "destroyed"
+          },
+          "contextUnconfigured": true,
+          "canvasConnected": true,
+          "audio": {
+            "contextState": "absent",
+            "activeVoices": 0,
+            "disposeSettled": true
+          },
+          "rendererResources": {
+            "actorFixture": {
+              "textureOwned": true,
+              "scenePasses": 74
+            }
+          },
+          "rendererDisposeInfo": null,
+          "pendingWork": 0,
+          "submitted": 75,
+          "completed": 75,
+          "retirementErrors": []
+        }
+      }
+    },
+    {
+      "versionId": "rigid-item-impact-cleanroom-sol61-r6",
+      "attemptEpoch": 3,
+      "package": {
+        "route": "/public/sol61-rigid-impact/cleanroom-r6/index.html",
+        "packageSchema": "dva-rigid-impact-cleanroom-gallery/v6",
+        "packageManifestSha256": "ea3fad2c539f4e595610f415dee64440c6ddf918b9fbf7986136b050476fa880",
+        "packageSealSha256": "b82c83eb7ee3b3566497a2acfe2d385b9d14abb5d9a5ca146a41defe8a6a6b59",
+        "sourceManifestSha256": "7b050ef6e6d714ea936372c6ffa263e41d574797d1a0f0c832b90ebe53c12348",
+        "runtimeSourceSha256": "e408ce12983407da165f213ce02e6ff3cc8bb6f69d391accfb2a64634c46e5fe"
+      },
+      "firstFrame": {
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "submissionId": 2,
+        "causeId": "rigid-item-impact-cleanroom-sol61-r6:synthetic-rigid-impact-contact-0-sword:blade:2.00:0.00",
+        "loop": 0,
+        "variantIndex": 0,
+        "variant": "sword:blade:2.00:0.00",
+        "durationMs": 640,
+        "sfxOffsetMs": 0,
+        "sfxOnsetWindowMs": 45,
+        "ageMs": 17.30000001192093,
+        "phase": "compression",
+        "active": true,
+        "sourceOn": true,
+        "mainOn": true,
+        "observerOn": true,
+        "kind": "sword",
+        "contactKind": "blade",
+        "damage": 2,
+        "luck": 0,
+        "gbo": false,
+        "incomingDirection": null,
+        "surfaceNormal": null,
+        "victimDisplacement": 0,
+        "contactFixture": {
+          "source": "synthetic-preview-center",
+          "x": 490,
+          "y": 310,
+          "radius": 42.24
+        },
+        "clearPasses": 1,
+        "actorPasses": 1,
+        "effectPasses": 1,
+        "scenePasses": 1,
+        "passes": 2,
+        "viewportWidth": 980,
+        "viewportHeight": 620,
+        "dpr": 1,
+        "cssWidth": 980,
+        "cssHeight": 620,
+        "canvasConnected": true,
+        "generation": 0,
+        "sourcePositive": true,
+        "fixtureKind": "synthetic-rigid-impact-contact-preview",
+        "completedAt": 1294.8999999761581,
+        "ageMsAtCompletion": 20.80000001192093,
+        "viewport": {
+          "width": 980,
+          "height": 620,
+          "dpr": 1
+        },
+        "effectPassCompleted": true
+      },
+      "retirementAck": {
+        "sequence": 8,
+        "sameStartupIdentityAsFirstFrame": true,
+        "lifecycle": {
+          "disposeSettled": true,
+          "teardown": "disposed",
+          "deviceLifecycle": "destroyed-loss-settled",
+          "device": {
+            "status": "destroyed-loss-settled",
+            "drained": true,
+            "destroyCalled": true,
+            "lostReason": "destroyed"
+          },
+          "contextUnconfigured": true,
+          "canvasConnected": true,
+          "audio": {
+            "contextState": "absent",
+            "activeVoices": 0,
+            "disposeSettled": true
+          },
+          "rendererResources": {
+            "actorFixture": {
+              "textureOwned": true,
+              "scenePasses": 146
+            }
+          },
+          "rendererDisposeInfo": null,
+          "pendingWork": 0,
+          "submitted": 147,
+          "completed": 147,
+          "retirementErrors": []
+        }
+      }
+    },
+    {
+      "versionId": "rigid-item-impact-cleanroom-sol61-r7",
+      "attemptEpoch": 5,
+      "package": {
+        "route": "/public/sol61-rigid-impact/cleanroom-r7/index.html",
+        "packageSchema": "dva-rigid-impact-cleanroom-gallery/v7",
+        "packageManifestSha256": "d2d86b960de6eed0815cabb43ad7d67df1748053ed6ebefee091cf639f00e35d",
+        "packageSealSha256": "92984a777ba0661cacfdf28ed9c51e387845e2ce2bfc36aeeb7d52500abd816c",
+        "sourceManifestSha256": "756d942aa264d047fcd3a6c105f4222337f41a7d85ae233f4e5cc896c4d09975",
+        "runtimeSourceSha256": "354b1018314a43aaa7cd14f03455199f7df7299a51cb608bc976076be1961653"
+      },
+      "firstFrame": {
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "submissionId": 2,
+        "causeId": "rigid-item-impact-cleanroom-sol61-r7:synthetic-rigid-impact-contact-0-sword:blade:2.00:0.00",
+        "loop": 0,
+        "variantIndex": 0,
+        "variant": "sword:blade:2.00:0.00",
+        "durationMs": 640,
+        "sfxOffsetMs": 0,
+        "sfxOnsetWindowMs": 45,
+        "ageMs": 18.399999976158142,
+        "phase": "compression",
+        "active": true,
+        "sourceOn": true,
+        "mainOn": true,
+        "observerOn": true,
+        "kind": "sword",
+        "contactKind": "blade",
+        "damage": 2,
+        "luck": 0,
+        "gbo": false,
+        "incomingDirection": null,
+        "surfaceNormal": null,
+        "victimDisplacement": 0,
+        "contactFixture": {
+          "source": "synthetic-preview-center",
+          "x": 490,
+          "y": 310,
+          "radius": 42.24
+        },
+        "clearPasses": 1,
+        "actorPasses": 1,
+        "effectPasses": 1,
+        "scenePasses": 1,
+        "passes": 2,
+        "viewportWidth": 980,
+        "viewportHeight": 620,
+        "dpr": 1,
+        "cssWidth": 980,
+        "cssHeight": 620,
+        "canvasConnected": true,
+        "generation": 0,
+        "sourcePositive": true,
+        "fixtureKind": "synthetic-rigid-impact-contact-preview",
+        "completedAt": 396.19999998807907,
+        "ageMsAtCompletion": 27.399999976158142,
+        "viewport": {
+          "width": 980,
+          "height": 620,
+          "dpr": 1
+        },
+        "effectPassCompleted": true
+      },
+      "retirementAck": {
+        "sequence": 8,
+        "sameStartupIdentityAsFirstFrame": true,
+        "lifecycle": {
+          "disposeSettled": true,
+          "teardown": "disposed",
+          "deviceLifecycle": "destroyed-loss-settled",
+          "device": {
+            "status": "destroyed-loss-settled",
+            "drained": true,
+            "destroyCalled": true,
+            "lostReason": "destroyed"
+          },
+          "contextUnconfigured": true,
+          "canvasConnected": true,
+          "audio": {
+            "contextState": "absent",
+            "activeVoices": 0,
+            "disposeSettled": true
+          },
+          "rendererResources": {
+            "actorFixture": {
+              "textureOwned": true,
+              "scenePasses": 141
+            }
+          },
+          "rendererDisposeInfo": null,
+          "pendingWork": 0,
+          "submitted": 142,
+          "completed": 142,
+          "retirementErrors": []
+        }
+      }
+    }
+  ],
+  "verifiedResponses": [
+    {
+      "path": "/asset-gallery.js",
+      "status": 200,
+      "sha": "d084d343ab5fa78654b8565cbdf7887961043cd8e2753d474a3684e347a52afc",
+      "bytes": 3250474
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r7/effect.mjs",
+      "status": 200,
+      "sha": "354b1018314a43aaa7cd14f03455199f7df7299a51cb608bc976076be1961653",
+      "bytes": 19946
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r7/effect.mjs",
+      "status": 200,
+      "sha": "354b1018314a43aaa7cd14f03455199f7df7299a51cb608bc976076be1961653",
+      "bytes": 19946
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r7/package-manifest.json",
+      "status": 200,
+      "sha": "d2d86b960de6eed0815cabb43ad7d67df1748053ed6ebefee091cf639f00e35d",
+      "bytes": 1275
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r7/package-seal.json",
+      "status": 200,
+      "sha": "92984a777ba0661cacfdf28ed9c51e387845e2ce2bfc36aeeb7d52500abd816c",
+      "bytes": 1243
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r7/source-manifest.json",
+      "status": 200,
+      "sha": "756d942aa264d047fcd3a6c105f4222337f41a7d85ae233f4e5cc896c4d09975",
+      "bytes": 1148
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r6/effect.mjs",
+      "status": 200,
+      "sha": "e408ce12983407da165f213ce02e6ff3cc8bb6f69d391accfb2a64634c46e5fe",
+      "bytes": 18469
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r6/effect.mjs",
+      "status": 200,
+      "sha": "e408ce12983407da165f213ce02e6ff3cc8bb6f69d391accfb2a64634c46e5fe",
+      "bytes": 18469
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r6/package-manifest.json",
+      "status": 200,
+      "sha": "ea3fad2c539f4e595610f415dee64440c6ddf918b9fbf7986136b050476fa880",
+      "bytes": 1275
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r6/source-manifest.json",
+      "status": 200,
+      "sha": "7b050ef6e6d714ea936372c6ffa263e41d574797d1a0f0c832b90ebe53c12348",
+      "bytes": 1148
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r6/package-seal.json",
+      "status": 200,
+      "sha": "b82c83eb7ee3b3566497a2acfe2d385b9d14abb5d9a5ca146a41defe8a6a6b59",
+      "bytes": 1243
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r7/effect.mjs",
+      "status": 200,
+      "sha": "354b1018314a43aaa7cd14f03455199f7df7299a51cb608bc976076be1961653",
+      "bytes": 19946
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r7/effect.mjs",
+      "status": 200,
+      "sha": "354b1018314a43aaa7cd14f03455199f7df7299a51cb608bc976076be1961653",
+      "bytes": 19946
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r7/source-manifest.json",
+      "status": 200,
+      "sha": "756d942aa264d047fcd3a6c105f4222337f41a7d85ae233f4e5cc896c4d09975",
+      "bytes": 1148
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r7/package-seal.json",
+      "status": 200,
+      "sha": "92984a777ba0661cacfdf28ed9c51e387845e2ce2bfc36aeeb7d52500abd816c",
+      "bytes": 1243
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r7/package-manifest.json",
+      "status": 200,
+      "sha": "d2d86b960de6eed0815cabb43ad7d67df1748053ed6ebefee091cf639f00e35d",
+      "bytes": 1275
+    }
+  ],
+  "iframesAfterMapSwitch": [],
+  "browserErrors": [],
+  "blockedRequests": [],
+  "sourceEventsSha256": "e2e9ff959143a97acecfe57504c14127428b9bd464c8d4106f9e514f1c3aa9e7",
+  "matchedBladeHolds": {
+    "coordinateBoxesXYXY": {
+      "impact": [
+        438,
+        365,
+        578,
+        495
+      ],
+      "facePart": [
+        499,
+        392,
+        516,
+        405
+      ],
+      "floor": [
+        477,
+        447,
+        539,
+        466
+      ]
+    },
+    "capturePx": [
+      1280,
+      1000
+    ],
+    "canvasPx": [
+      980,
+      620
+    ],
+    "actorHeightCssPx": 64,
+    "dpr": 1,
+    "matchingIdleImpactBox": true,
+    "recordings": [
+      {
+        "version": "R6",
+        "frames": [
+          {
+            "ageMs": 0,
+            "pngSha256": "8393b2bfefd73b6f88f4b0b94205f4e7bb276173809ad7a99b83c87a6a36b930",
+            "impact": {
+              "maxChannelDelta": 0,
+              "numberAtLeast8": 0
+            },
+            "facePart": {
+              "maxChannelDelta": 0,
+              "numberAtLeast8": 0,
+              "channelsAtLeast245Pixels": 0
+            },
+            "floor": {
+              "maxChannelDelta": 0,
+              "numberAtLeast8": 0
+            }
+          },
+          {
+            "ageMs": 35,
+            "pngSha256": "b55c53cde334af5da0cef16ebb20b4c1dee01b47a96812b75fcce5160df12434",
+            "impact": {
+              "maxChannelDelta": 32,
+              "numberAtLeast8": 88
+            },
+            "facePart": {
+              "maxChannelDelta": 1,
+              "numberAtLeast8": 0,
+              "channelsAtLeast245Pixels": 0
+            },
+            "floor": {
+              "maxChannelDelta": 1,
+              "numberAtLeast8": 0
+            }
+          },
+          {
+            "ageMs": 90,
+            "pngSha256": "be567e69a5184dc17dc8c957c2f6cc751711a785c76ff9eb44af9436521de734",
+            "impact": {
+              "maxChannelDelta": 36,
+              "numberAtLeast8": 311
+            },
+            "facePart": {
+              "maxChannelDelta": 36,
+              "numberAtLeast8": 35,
+              "channelsAtLeast245Pixels": 0
+            },
+            "floor": {
+              "maxChannelDelta": 6,
+              "numberAtLeast8": 0
+            }
+          },
+          {
+            "ageMs": 180,
+            "pngSha256": "75a7becc8e1f940ec70e32d2ddd5805d57e3012815418ebfaf0b15df6da29e8c",
+            "impact": {
+              "maxChannelDelta": 49,
+              "numberAtLeast8": 586
+            },
+            "facePart": {
+              "maxChannelDelta": 47,
+              "numberAtLeast8": 78,
+              "channelsAtLeast245Pixels": 0
+            },
+            "floor": {
+              "maxChannelDelta": 6,
+              "numberAtLeast8": 0
+            }
+          },
+          {
+            "ageMs": 300,
+            "pngSha256": "900ad9b73642c67f567a29570bfd1ab99116013d018eb994dc0f37580b4ca0a1",
+            "impact": {
+              "maxChannelDelta": 17,
+              "numberAtLeast8": 126
+            },
+            "facePart": {
+              "maxChannelDelta": 16,
+              "numberAtLeast8": 11,
+              "channelsAtLeast245Pixels": 0
+            },
+            "floor": {
+              "maxChannelDelta": 1,
+              "numberAtLeast8": 0
+            }
+          },
+          {
+            "ageMs": 500,
+            "pngSha256": "b7457c94d979a6a2b0cf1283e2a827b4ea137e5b2efc71da77a29da272a8abc4",
+            "impact": {
+              "maxChannelDelta": 15,
+              "numberAtLeast8": 3
+            },
+            "facePart": {
+              "maxChannelDelta": 12,
+              "numberAtLeast8": 1,
+              "channelsAtLeast245Pixels": 0
+            },
+            "floor": {
+              "maxChannelDelta": 1,
+              "numberAtLeast8": 0
+            }
+          },
+          {
+            "ageMs": 640,
+            "pngSha256": "8393b2bfefd73b6f88f4b0b94205f4e7bb276173809ad7a99b83c87a6a36b930",
+            "impact": {
+              "maxChannelDelta": 0,
+              "numberAtLeast8": 0
+            },
+            "facePart": {
+              "maxChannelDelta": 0,
+              "numberAtLeast8": 0,
+              "channelsAtLeast245Pixels": 0
+            },
+            "floor": {
+              "maxChannelDelta": 0,
+              "numberAtLeast8": 0
+            }
+          }
+        ]
+      },
+      {
+        "version": "R7",
+        "frames": [
+          {
+            "ageMs": 0,
+            "pngSha256": "c59546285ff905793b840201309ac38b2f9ad8862405d531b45e7724bf94278f",
+            "impact": {
+              "maxChannelDelta": 0,
+              "numberAtLeast8": 0
+            },
+            "facePart": {
+              "maxChannelDelta": 0,
+              "numberAtLeast8": 0,
+              "channelsAtLeast245Pixels": 0
+            },
+            "floor": {
+              "maxChannelDelta": 0,
+              "numberAtLeast8": 0
+            }
+          },
+          {
+            "ageMs": 35,
+            "pngSha256": "417a9d30cfa51df4ffc2055d03b19475cebb4c289e8b34e077c5ad1016c71268",
+            "impact": {
+              "maxChannelDelta": 92,
+              "numberAtLeast8": 530
+            },
+            "facePart": {
+              "maxChannelDelta": 23,
+              "numberAtLeast8": 24,
+              "channelsAtLeast245Pixels": 0
+            },
+            "floor": {
+              "maxChannelDelta": 6,
+              "numberAtLeast8": 0
+            }
+          },
+          {
+            "ageMs": 90,
+            "pngSha256": "c565dd1c637ce2c99184a51d84178eea445152586b9d13546e2442b31f762da7",
+            "impact": {
+              "maxChannelDelta": 89,
+              "numberAtLeast8": 1330
+            },
+            "facePart": {
+              "maxChannelDelta": 84,
+              "numberAtLeast8": 69,
+              "channelsAtLeast245Pixels": 0
+            },
+            "floor": {
+              "maxChannelDelta": 12,
+              "numberAtLeast8": 169
+            }
+          },
+          {
+            "ageMs": 180,
+            "pngSha256": "447456ce4f3d3190dd47a4b4a2fd59fddd8dd34ab9810b1aaf8ba7a25ad2c0c6",
+            "impact": {
+              "maxChannelDelta": 83,
+              "numberAtLeast8": 814
+            },
+            "facePart": {
+              "maxChannelDelta": 64,
+              "numberAtLeast8": 63,
+              "channelsAtLeast245Pixels": 0
+            },
+            "floor": {
+              "maxChannelDelta": 8,
+              "numberAtLeast8": 16
+            }
+          },
+          {
+            "ageMs": 300,
+            "pngSha256": "9badd216c08727ec1f0e0e03195dc96d5aab3b5db4b130236376dd58fdedda2c",
+            "impact": {
+              "maxChannelDelta": 83,
+              "numberAtLeast8": 89
+            },
+            "facePart": {
+              "maxChannelDelta": 28,
+              "numberAtLeast8": 17,
+              "channelsAtLeast245Pixels": 0
+            },
+            "floor": {
+              "maxChannelDelta": 2,
+              "numberAtLeast8": 0
+            }
+          },
+          {
+            "ageMs": 500,
+            "pngSha256": "041cb8ff79d507f0ff2fb54eb765d76fc999c57ba13b8d5af4d14781610b3bda",
+            "impact": {
+              "maxChannelDelta": 30,
+              "numberAtLeast8": 29
+            },
+            "facePart": {
+              "maxChannelDelta": 2,
+              "numberAtLeast8": 0,
+              "channelsAtLeast245Pixels": 0
+            },
+            "floor": {
+              "maxChannelDelta": 1,
+              "numberAtLeast8": 0
+            }
+          },
+          {
+            "ageMs": 640,
+            "pngSha256": "c59546285ff905793b840201309ac38b2f9ad8862405d531b45e7724bf94278f",
+            "impact": {
+              "maxChannelDelta": 0,
+              "numberAtLeast8": 0
+            },
+            "facePart": {
+              "maxChannelDelta": 0,
+              "numberAtLeast8": 0,
+              "channelsAtLeast245Pixels": 0
+            },
+            "floor": {
+              "maxChannelDelta": 0,
+              "numberAtLeast8": 0
+            }
+          }
+        ]
+      }
+    ],
+    "priorMatchedEventsSha256": "ea2abbd9143c0c324256bd69a7719d2ca8a55273004d59a9e95741017e2e73e0",
+    "limits": "Same-server H64 held frames with numerical RGB deltas against idle. The face rectangle is partial. No per-variant inference or strict PNG-to-GPU-receipt assignment."
+  },
+  "qualityObservation": {
+    "scope": "Standalone H64 DPR 1 R7 video across seven synthetic receipt variants and held blade captures.",
+    "observation": "The blade onset is easier to see than R6 and extends near the face at H64. Blade shape and direction remain hard to identify. In the observed natural GBO section, a broad oval band tends to cover more of the torso and garment. Visual quality remains unaccepted.",
+    "qualityAccepted": false,
+    "limits": "Quality notes refer to independent standalone review. GBO matched stills and per-gate comparisons were outside that review. Neither the selector trial nor the held images establish actual world contact or a strict PNG-to-GPU receipt binding."
+  },
+  "limits": "Verify-mode selection, completed first frame and device retirement only. No ordinary audio, full-lifetime visual quality, adoption, Safari/iPad or main-game testing."
+}
