@@ -1,0 +1,206 @@
+{
+  "schema": "dva-gallery-parent-replay-evidence/v1",
+  "status": "pass-limited-public-parent-verify-first-frame-retirement-ack",
+  "observedAt": "2026-11-29T09:50:20.282Z",
+  "groupId": "bottle-shards-cleanroom-sol61",
+  "versionId": "bottle-shards-cleanroom-sol61-r9",
+  "creativeAuthor": "GPT-6.2-Sol",
+  "verificationModelDisplayName": "GPT-6.1 Terra",
+  "verifiedParent": {
+    "commit": "b79d6bb7e4a064150d831945bce119289696f604",
+    "catalogGitBlob": "d1ad7c0eb68634e78339a8139a0316d2ecb81cd7",
+    "catalogSha256": "fd1b9a06c63f26bcda95d67f5bb8850d4c0ba3df28b6262f01e6e8749293be15"
+  },
+  "package": {
+    "route": "/public/sol61-bottle-shards/cleanroom-r9/index.html",
+    "packageSchema": "dva-bottle-shards-cleanroom-gallery/v9",
+    "packageManifestSha256": "f116abf1056e9ea2d57b6f14ef71a8c0c8dca3b83f6f5c95273c112b186331d5",
+    "packageSealSha256": "9d27ea2e6569ca295cd33de58d0fc706a065a5c63607890351742d4941f75936",
+    "sourceManifestSha256": "c85f115630c20fef418a49a62299d44d6b85e4995cd735fd309bd6eeeca5fc50",
+    "runtimeSourceSha256": "6a33e98a878fef4dd5763cab6df951ca3c5ce5f682f433333e667e42cfe93883"
+  },
+  "run": {
+    "mode": "verify",
+    "galleryRoute": "https://player13579.github.io/webgpu-e-gallery.html?verify=1&category=effect&filter=unadopted&asset=bottle-shards-cleanroom-sol61&version=bottle-shards-cleanroom-sol61-r9",
+    "selectedAssetAndVersion": true,
+    "versionSelectorValue": "0",
+    "adapter": {
+      "vendor": "intel",
+      "architecture": "gen-12lp",
+      "device": ""
+    },
+    "verifiedResponses": [
+      {
+        "path": "/asset-gallery.js",
+        "status": 200,
+        "sha": "fd1b9a06c63f26bcda95d67f5bb8850d4c0ba3df28b6262f01e6e8749293be15",
+        "bytes": 3177973
+      },
+      {
+        "path": "/public/sol61-bottle-shards/cleanroom-r9/effect.mjs",
+        "status": 200,
+        "sha": "6a33e98a878fef4dd5763cab6df951ca3c5ce5f682f433333e667e42cfe93883",
+        "bytes": 28519
+      },
+      {
+        "path": "/public/sol61-bottle-shards/cleanroom-r9/effect.mjs",
+        "status": 200,
+        "sha": "6a33e98a878fef4dd5763cab6df951ca3c5ce5f682f433333e667e42cfe93883",
+        "bytes": 28519
+      },
+      {
+        "path": "/public/sol61-bottle-shards/cleanroom-r9/package-manifest.json",
+        "status": 200,
+        "sha": "f116abf1056e9ea2d57b6f14ef71a8c0c8dca3b83f6f5c95273c112b186331d5",
+        "bytes": 1331
+      },
+      {
+        "path": "/public/sol61-bottle-shards/cleanroom-r9/package-seal.json",
+        "status": 200,
+        "sha": "9d27ea2e6569ca295cd33de58d0fc706a065a5c63607890351742d4941f75936",
+        "bytes": 1304
+      },
+      {
+        "path": "/public/sol61-bottle-shards/cleanroom-r9/source-manifest.json",
+        "status": 200,
+        "sha": "c85f115630c20fef418a49a62299d44d6b85e4995cd735fd309bd6eeeca5fc50",
+        "bytes": 1205
+      }
+    ],
+    "closure": {
+      "status": "PACKAGE_CLOSURE_VERIFIED",
+      "versionId": "bottle-shards-cleanroom-sol61-r9",
+      "packageSchema": "dva-bottle-shards-cleanroom-gallery/v9",
+      "packageManifestSha256": "f116abf1056e9ea2d57b6f14ef71a8c0c8dca3b83f6f5c95273c112b186331d5",
+      "packageSealSha256": "9d27ea2e6569ca295cd33de58d0fc706a065a5c63607890351742d4941f75936",
+      "sourceManifestSha256": "c85f115630c20fef418a49a62299d44d6b85e4995cd735fd309bd6eeeca5fc50",
+      "files": [
+        {
+          "path": "index.html",
+          "bytes": 2968,
+          "sha256": "647a040bb27016cfd8ac050b3f0ceaf4e7c574c2a03897b3acf0cc12bd73e419"
+        },
+        {
+          "path": "gallery-adapter.mjs",
+          "bytes": 36183,
+          "sha256": "d3389a5a37516cf295d0a1e43df2fdb75fcb9759f4653759e66bd7423233778c"
+        },
+        {
+          "path": "effect.mjs",
+          "bytes": 28519,
+          "sha256": "6a33e98a878fef4dd5763cab6df951ca3c5ce5f682f433333e667e42cfe93883"
+        },
+        {
+          "path": "body.png",
+          "bytes": 243081,
+          "sha256": "cf3df51d88129ad51e175dd894ef2c269626a2d60fec912289789e099d8fcb8f"
+        },
+        {
+          "path": "host-core.mjs",
+          "bytes": 13466,
+          "sha256": "14d85e39b82d5956618675e942411a0f895e21cd54f723f4258d6aa59888b539"
+        }
+      ]
+    },
+    "firstFrame": {
+      "recorded": true,
+      "submitted": true,
+      "completed": true,
+      "sourceVersionId": "bottle-shards-cleanroom-sol61-r9",
+      "submissionId": 1,
+      "causeId": "bottle-shards-cleanroom-sol61-r9:synthetic-status-preview-0-0",
+      "sourceOriginMs": 1824,
+      "loop": 0,
+      "variantIndex": 0,
+      "durationMs": 1700,
+      "ageMs": 0,
+      "phase": "fracture",
+      "active": true,
+      "sourceOn": true,
+      "mainOn": true,
+      "observerOn": true,
+      "showActor": true,
+      "reducedMotion": false,
+      "direction": 1,
+      "clearPasses": 1,
+      "effectPasses": 1,
+      "passes": 2,
+      "viewportWidth": 980,
+      "viewportHeight": 620,
+      "dpr": 1,
+      "cssWidth": 980,
+      "cssHeight": 620,
+      "canvasConnected": true,
+      "generation": 0,
+      "sourcePositive": true,
+      "fixtureKind": "synthetic-bottle-shard-impact-preview",
+      "completedAt": 1835.5,
+      "completedAtMs": 1835.5,
+      "submittedAtMs": 1826,
+      "sourceDurationMs": 1700,
+      "ageMsAtCompletion": 11.5,
+      "viewport": {
+        "width": 980,
+        "height": 620,
+        "dpr": 1
+      },
+      "effectPassCompleted": true
+    },
+    "rendererDiagnostics": {
+      "status": "COMPILATION_INFO_RECEIVED",
+      "messages": [],
+      "error": null
+    },
+    "observedIntervalFromReadyToRetirementAckMs": 4336,
+    "retirementAck": {
+      "schema": "dva-gallery-startup/v1",
+      "status": "cancelled",
+      "stage": "playing",
+      "action": "retired",
+      "attemptEpoch": 1,
+      "sequence": 8,
+      "sameStartupIdentityAsFirstFrame": true,
+      "lifecycle": {
+        "disposeSettled": true,
+        "teardown": "disposed",
+        "deviceLifecycle": "destroyed-loss-settled",
+        "device": {
+          "status": "destroyed-loss-settled",
+          "drained": true,
+          "destroyCalled": true,
+          "lostReason": "destroyed"
+        },
+        "contextUnconfigured": true,
+        "canvasConnected": true,
+        "audio": {
+          "contextState": "absent",
+          "activeVoices": 0,
+          "disposeSettled": true
+        },
+        "rendererResources": {},
+        "rendererDisposeInfo": {
+          "disposed": true,
+          "ownedBuffersDestroyed": 1,
+          "hostTextureDestroyed": false
+        },
+        "pendingWork": 0,
+        "submitted": 241,
+        "completed": 241,
+        "retirementErrors": []
+      }
+    },
+    "iframesAfterMapSwitch": [],
+    "browserErrors": [],
+    "blockedRequests": [],
+    "verifyHardMuted": true,
+    "sourceEventsSha256": "01b6dc2d9d146b2909d6d3ae2bda44a4c86ecd8e42b29a12bc6fb228c5735835"
+  },
+  "limits": {
+    "visualQuality": "not-reviewed-by-this-run",
+    "normalAudioListening": "not_run",
+    "fullLifetimeQuality": "not_reviewed",
+    "safariReplayStatus": "unverified",
+    "adoption": "unknown",
+    "gameIntegration": "not_connected"
+  }
+}
