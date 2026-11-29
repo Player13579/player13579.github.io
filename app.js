@@ -31597,7 +31597,7 @@ async function createDormantWebGPUMainAppDriver({ mainCanvas, expandedCanvas,
           moduleTimeout = window.setTimeout(() => resolve(null), 12000);
         });
         module = await Promise.race([
-          import('./station-optional-map-patch-r2.mjs').catch(() => null),
+          import('./station-optional-map-patch-r3.mjs').catch(() => null),
           timeout
         ]);
       } finally {
@@ -31615,7 +31615,11 @@ async function createDormantWebGPUMainAppDriver({ mainCanvas, expandedCanvas,
           { id: 'a12', source: './assets/generated/station-a12-r2-world-rectangle-7d5d66b20853.webp',
             x: 2400, y: 2250, width: 220, height: 270 },
           { id: 'a16', source: './assets/generated/station-a16-r2-world-rectangle-30f9dbcff77f.webp',
-            x: 1700, y: 1720, width: 150, height: 190 }
+            x: 1700, y: 1720, width: 150, height: 190 },
+          { id: 'archive', source: './assets/generated/station-archive-r4-world-rectangle-4a2899b3e5f5.webp',
+            x: 80, y: 180, width: 1100, height: 660 },
+          { id: 'a08', source: './assets/generated/station-a08-r3-world-rectangle-f75adfe562df.webp',
+            x: 3150, y: 1960, width: 200, height: 180 }
         ],
         apply: (source, placement) => current() &&
           registry.passes.map.applyOptionalStationRectangle(source, placement, current),

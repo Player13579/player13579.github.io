@@ -5,8 +5,8 @@
 // v520 adds independent Natural Recovery resources and its persistent marker,
 // fixed Renki rewards, background resume repair, wall-default vector attacks,
 // and evidence-bound enemy Bot corpse investigation.
-const RUNTIME_RELEASE = "dva-station-corridors-optional-r2-7d5d66b20853-30f9dbcff77f";
-const CACHE_NAME = "dva-static-station-corridors-optional-r2-7d5d66b20853-30f9dbcff77f";
+const RUNTIME_RELEASE = "dva-station-corridors-optional-r3-f75adfe562df-4a2899b3e5f5";
+const CACHE_NAME = "dva-static-station-corridors-optional-r3-f75adfe562df-4a2899b3e5f5";
 const RUNTIME_RECOVERY_REVISION = "v591-movement-transport-resilience-1";
 // These constructors are required even before the corresponding effect is used.
 const REQUIRED_RENDER_BOOT_ADDITIONS = Object.freeze([
@@ -541,6 +541,9 @@ const STATIC_ASSETS = [
   "/assets/generated/station-a12-r2-world-rectangle-7d5d66b20853.webp",
   "/assets/generated/station-a16-r2-world-rectangle-30f9dbcff77f.webp",
   "/station-optional-map-patch-r2.mjs",
+  "/assets/generated/station-a08-r3-world-rectangle-f75adfe562df.webp",
+  "/assets/generated/station-archive-r4-world-rectangle-4a2899b3e5f5.webp",
+  "/station-optional-map-patch-r3.mjs",
   "/assets/generated/effect-footbath-hidden-spring-godray-v359.png",
   "/assets/generated/object-effect-stamina-v327.png",
   "/assets/generated/object-effect-credits-v438.png",
@@ -981,6 +984,9 @@ const RETAINED_STATION_PATHS = new Set([
   "/assets/generated/station-a12-r2-world-rectangle-7d5d66b20853.webp",
   "/assets/generated/station-a16-r2-world-rectangle-30f9dbcff77f.webp",
   "/station-optional-map-patch-r2.mjs",
+  "/assets/generated/station-a08-r3-world-rectangle-f75adfe562df.webp",
+  "/assets/generated/station-archive-r4-world-rectangle-4a2899b3e5f5.webp",
+  "/station-optional-map-patch-r3.mjs",
 ]);
 let runtimeCacheMutation = Promise.resolve();
 
