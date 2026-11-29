@@ -5,8 +5,8 @@
 // v520 adds independent Natural Recovery resources and its persistent marker,
 // fixed Renki rewards, background resume repair, wall-default vector attacks,
 // and evidence-bound enemy Bot corpse investigation.
-const RUNTIME_RELEASE = "dva-station-storage-inlay-r2-b8564e252fc4";
-const CACHE_NAME = "dva-static-station-storage-inlay-r2-b8564e252fc4";
+const RUNTIME_RELEASE = "dva-station-immutable-retention-r1";
+const CACHE_NAME = "dva-static-station-immutable-retention-r1";
 const RUNTIME_RECOVERY_REVISION = "v591-movement-transport-resilience-1";
 // These constructors are required even before the corresponding effect is used.
 const REQUIRED_RENDER_BOOT_ADDITIONS = Object.freeze([
@@ -1094,9 +1094,170 @@ async function matchNavigationShell() {
   }
 }
 
+// Only exact, immutable Station resources may pass between these generations.
+const STATION_RETENTION_PREDECESSORS = [
+  ["dva-static-station-storage-inlay-r2-b8564e252fc4", "dva-station-storage-inlay-r2-b8564e252fc4"],
+  ["dva-static-station-optional-a02-r3-bab13d142445", "dva-station-optional-a02-r3-bab13d142445"]
+];
+const STATION_IMMUTABLE_RETENTION = [
+  {
+    "path": "/assets/generated/field-aurelia-corridor-objects-v318.webp",
+    "bytes": 4082206,
+    "sha256": "1d1618121e269801abe037f32ab873eb18394c7b6f4fbcffdb169dec55fec34f",
+    "mime": "image/webp"
+  },
+  {
+    "path": "/assets/generated/station-a04-r1-world-rectangle-9f06852dab67.webp",
+    "bytes": 65644,
+    "sha256": "9f06852dab67fb6b21929978398e5b8730c4f6db079d3cdbddda04fb62f1331c",
+    "mime": "image/webp"
+  },
+  {
+    "path": "/assets/generated/station-a08-r3-world-rectangle-f75adfe562df.webp",
+    "bytes": 34448,
+    "sha256": "f75adfe562df022276b734a0c1f9d2209224d1f207a72b3241100144b21b28df",
+    "mime": "image/webp"
+  },
+  {
+    "path": "/assets/generated/station-a12-r2-world-rectangle-7d5d66b20853.webp",
+    "bytes": 56848,
+    "sha256": "7d5d66b208532cd90faa1380a00ac7249f1c22f23680ed79c65f662783fdd7f4",
+    "mime": "image/webp"
+  },
+  {
+    "path": "/assets/generated/station-a16-r2-world-rectangle-30f9dbcff77f.webp",
+    "bytes": 28582,
+    "sha256": "30f9dbcff77fd81fc537ccf245b2574c065c6ee2bfca6f1adb80bd08615c7b1e",
+    "mime": "image/webp"
+  },
+  {
+    "path": "/assets/generated/station-archive-r4-world-rectangle-4a2899b3e5f5.webp",
+    "bytes": 701446,
+    "sha256": "4a2899b3e5f525a810dfd2db76a58ed0a07b4117164e6074e95b7c57e12a5f4c",
+    "mime": "image/webp"
+  },
+  {
+    "path": "/assets/generated/station-a01-r2-world-rectangle-00344ad0b457.webp",
+    "bytes": 32442,
+    "sha256": "00344ad0b457a84dc7ffd48ad8f75b75c15428da556313301848e0aaa541e3f6",
+    "mime": "image/webp"
+  },
+  {
+    "path": "/assets/generated/station-a02-r3-world-rectangle-bab13d142445.webp",
+    "bytes": 69466,
+    "sha256": "bab13d142445b667e7d580855e9bd3def610ac7a4d2b365f62d7b4a5980393ae",
+    "mime": "image/webp"
+  },
+  {
+    "path": "/assets/generated/station-storage-inlay-r2-world-rectangle-b8564e252fc4.webp",
+    "bytes": 72626,
+    "sha256": "b8564e252fc4cc2b3b5b40b18851077f11fe7623e775f3df82138be171b853de",
+    "mime": "image/webp",
+    "storageInlay": true
+  },
+  {
+    "path": "/station-optional-map-patch-r4.mjs",
+    "bytes": 5136,
+    "sha256": "7d67ee9a5bdd22ffb3f843a6ebe4ad94865ff146e99fbafadde8723c7a172b86",
+    "mime": "text/javascript"
+  }
+];
+
+async function stationRetainedBody(response, entry, signal) {
+  if (!response || response.type !== "basic" || response.status !== 200 ||
+      response.redirected || !response.url || !response.body ||
+      response.headers.has("content-range")) return null;
+  const url = new URL(response.url);
+  if (url.origin !== self.location.origin || url.pathname !== entry.path ||
+      url.username || url.password || url.hash) return null;
+  const mime = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  if (mime !== entry.mime && !(entry.mime === "text/javascript" && mime === "application/javascript"))
+    return null;
+  const vary = (response.headers.get("vary") || "").trim().toLowerCase();
+  if (vary && vary !== "accept-encoding") return null;
+  const reader = response.body.getReader();
+  const bytes = new Uint8Array(entry.bytes);
+  let offset = 0, complete = false;
+  const cancel = () => { void reader.cancel().catch(() => {}); };
+  signal.addEventListener("abort", cancel, { once: true });
+  try {
+    while (!signal.aborted) {
+      const { done, value } = await reader.read();
+      if (signal.aborted) return null;
+      if (done) { complete = true; break; }
+      if (offset + value.byteLength > entry.bytes) return null;
+      bytes.set(value, offset);
+      offset += value.byteLength;
+    }
+    if (!complete || offset !== entry.bytes) return null;
+    const digest = await self.crypto.subtle.digest("SHA-256", bytes);
+    const hex = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
+    return !signal.aborted && hex === entry.sha256 ? bytes : null;
+  } finally {
+    signal.removeEventListener("abort", cancel);
+    if (!complete) cancel();
+    try { reader.releaseLock(); } catch {}
+  }
+}
+
+async function retainStationImmutable(cache, signal) {
+  if (!self.crypto?.subtle || signal.aborted) return;
+  const oldCaches = [];
+  for (const [name, release] of STATION_RETENTION_PREDECESSORS) {
+    if (signal.aborted) return;
+    try {
+      if (await caches.has(name) && !signal.aborted)
+        oldCaches.push({ release, cache: await caches.open(name) });
+    } catch {}
+  }
+  for (const entry of STATION_IMMUTABLE_RETENTION) {
+    if (signal.aborted) return;
+    const target = installCacheKey(entry.path);
+    try {
+      if (await cache.match(target) || signal.aborted) continue;
+      for (const source of oldCaches) {
+        if (signal.aborted) return;
+        if (entry.storageInlay && source.release !== STATION_RETENTION_PREDECESSORS[0][1]) continue;
+        try {
+          const response = await source.cache.match(entry.path + "?v=" + source.release);
+          if (signal.aborted) return;
+          const bytes = await stationRetainedBody(response, entry, signal);
+          if (signal.aborted) return;
+          if (!bytes) continue;
+          if (await cache.match(target) || signal.aborted) break;
+          // Decoded bytes: do not replay old URL/transport/Vary metadata.
+          await cache.put(target, new Response(bytes, {
+            status: 200, headers: { "Content-Type": entry.mime }
+          }));
+          break;
+        } catch {}
+      }
+    } catch {}
+  }
+}
+
+async function retainStationImmutableBestEffort(cache) {
+  const controller = new AbortController();
+  let timer;
+  try {
+    await Promise.race([
+      retainStationImmutable(cache, controller.signal).catch(() => {}),
+      new Promise(resolve => {
+        timer = setTimeout(() => { controller.abort(); resolve(); }, 2000);
+      })
+    ]);
+  } finally {
+    clearTimeout(timer);
+    controller.abort();
+  }
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cacheBootCriticalAssets).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cacheBootCriticalAssets(cache);
+      try { await retainStationImmutableBestEffort(cache); } catch {}
+    }).then(() => self.skipWaiting())
   );
 });
 
