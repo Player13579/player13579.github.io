@@ -1,0 +1,29 @@
+{
+  "schema": "dva-rigid-impact-r8-api-artifact/v1",
+  "versionId": "rigid-item-impact-cleanroom-sol61-r8",
+  "creativeEdition": 8,
+  "additionalCreativeEditionsConsumed": 3,
+  "additionalCreativeEditionsAuthorized": 5,
+  "parentVersionId": "rigid-item-impact-cleanroom-sol61-r7",
+  "parentPublicCommit": "4a88beeb1665b223732dc6259b2492c6a9fe9866",
+  "parentEffectSha256": "354b1018314a43aaa7cd14f03455199f7df7299a51cb608bc976076be1961653",
+  "creatorModelId": "gpt-6.2-sol",
+  "creatorDisplayName": "GPT-6.2-Sol",
+  "creationRoute": "OpenAI Responses API",
+  "creatorResponseId": "resp_0497f6e0ed46ece6016b0c1a03cc5887d086aa4d9effe7abc5",
+  "apiReceiptSha256": "121cc3992a01c57f6e1bd46e631d14427aa2bb4351e8ae0d48cf1a370fcde4d9",
+  "apiDesignSha256": "c07552d4c964d64ab37954e00ac5e65710e5206a7dc17c9a8812b70187f996ff",
+  "wgslSha256": "8c6c1fd444b7b266caefc68aa65dba798efbac3a51252b60e29713b2d0ac56c5",
+  "rendererJsSha256": "69005918b52eac1059fbfa45879a9c98e7795edfedbe60af42138369dd2a6ae6",
+  "parentQualityDefect": "R7 strengthened blade onset with light near the face. GBO showed a broad torso-band tendency. Firearm and generic rigid remained hard to distinguish at H64.",
+  "design": "R8 replaces only the WGSL string. It keeps the renderer interface, actor sampling, idle expression, clocks, receipt semantics, SFX, and single render pass unchanged. Each response uses at most four analytic sections with a bright interior, darker shoulder, and finite chord. The blade seats a small crest at the exact contact point. Its upper section shortens and bends sideways, and its viewing-side chord becomes shallower near the registered head zone. This changes the excited volume and its optical depth before compositing; it does not darken the finished image. Heavy and GBO share a center-to-shoulders-to-lower-facet structure. GBO has wider, brighter shoulders and a larger lower facet; as they open, the central torso column becomes predominantly rear medium, where actor alpha can occlude it. Firearm starts as a squared seat and releases two narrow parallel edges. Generic rigid starts as a canted, chamfered face and releases unequal bevels at different times. Invention develops a shell around its interior. These are presentation sections, not reconstructions of a weapon, material, collision, or world-space motion.",
+  "causalSequence": "The first positive frames build a locally thick pressure face at the registered point, with its shoulder and receiver response driven by the same chord. The blade crest weakens as two daughter sections separate from that point along unequal screen-space paths. Heavy opens opposed shoulders while the centered glare recedes; GBO transfers more of the visible response into the flanks and the lower facet, with floor illumination driven by those same sections. Later, both shoulder strength and the lower response decline under the existing envelope. At each pixel, rear medium transfers once against the local scene, the premultiplied actor occludes the result with its actual alpha, and front medium transfers once against that composite. Observer-off removes only background and floor spill. Source-off and zero envelope take the exact R7 baseline path.",
+  "visualChecks": [
+    "Not run. Feed the WGSL string to the unchanged createRenderer, await diagnosticsReady, and check native pipeline creation on both supported non-sRGB targets. Replay all seven fixture receipts; verify the unchanged SFX onset, mute, and one-shot behavior through the existing harness.",
+    "Byte-compare pre-onset, zero, exact expiry, post-expiry, and source-off RGB against R7 idle with both observer settings. At live phase holds, compare observer-on/off: differences should come only from background and floor spill transmitted through the same composite, not from changes to the silhouette or its front response.",
+    "At H64, capture the first three completed positive frames and 35, 90, and 180 ms. For blade, mark the true contact point in the analysis overlay only. Check that the bright crest seats there, that the bright plane retains a darker shoulder, and that two traces visibly leave the crest on release. Reuse the R7 face and whole-effect ROIs and the same ≥8 channel-delta metric: look for less face coverage without giving back the early anchored support. Check face detail in normal-speed replay as well as at phase holds; near-white counts alone do not measure this defect.",
+    "Hold heavy and GBO at matched times, including roughly 35, 90, 180, and 350 ms, with both observer settings. Look for centered glare first, then two widening shoulders, then sustained lower and side light with readable floor depth. Compare garment texture contrast against idle and R7, and compare total changed area and luminance against ordinary heavy. GBO should read broader and louder without a persistent bright oval through the dress or disconnected specks.",
+    "Compare firearm and rigid in grayscale and at normal speed: firearm should read as a squared seat releasing parallel edges, rigid as a canted face releasing unequal bevels asynchronously. Check invention for a coupled interior and shell, not a fixed ring. Sweep viewport scale and authored radius for smooth support and finite output. Very small radii can be subpixel, and a true head-zone contact may still light the head locally; neither should be corrected by moving the origin, inventing a larger radius, or masking the finished actor."
+  ],
+  "limits": "H64 synthetic impact and finite ground fixture with unchanged verified actor texture. No measured collision normal, victim displacement, main-game connection, normal audio listening, adoption or quality acceptance."
+}

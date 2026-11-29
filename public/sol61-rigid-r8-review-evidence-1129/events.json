@@ -1,0 +1,835 @@
+{
+  "schema": "dva-rigid-r8-native-observation/v1",
+  "status": "pass-limited-exact-pin-native-seven-variant-replay",
+  "pins": {
+    "versionId": "rigid-item-impact-cleanroom-sol61-r8",
+    "packageSchema": "dva-rigid-impact-cleanroom-gallery/v8",
+    "packageManifestSha256": "04b4cbfbe2cf37e43907be51357d57b4ef2903901d607345e30a4073bf0ca46e",
+    "packageSealSha256": "36410c5b70fef5dc12bfe2ac27d3ddb972f849383ed854198d46171bfd90d324",
+    "sourceManifestSha256": "06956c39f1461600928fecfe372f38faccf4e7b02ddc054bfdb571c82aaf704f",
+    "runtimeSourceSha256": "0cbafc4d6ff57d7673e8ebd48f2584b0b95d46cce892f874a8d5bd2c25038d70"
+  },
+  "route": "/public/sol61-rigid-impact/cleanroom-r8/index.html",
+  "mode": {
+    "verify": true,
+    "heightCssPx": 64,
+    "canvasPx": [
+      980,
+      620
+    ],
+    "screenPngPx": [
+      1280,
+      1000
+    ],
+    "dpr": 1
+  },
+  "adapter": {
+    "vendor": "intel",
+    "architecture": "gen-12lp",
+    "device": "",
+    "description": ""
+  },
+  "responses": [
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r8/effect.mjs",
+      "status": 200,
+      "bytes": 23606,
+      "sha": "0cbafc4d6ff57d7673e8ebd48f2584b0b95d46cce892f874a8d5bd2c25038d70"
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r8/package-manifest.json",
+      "status": 200,
+      "bytes": 1275,
+      "sha": "04b4cbfbe2cf37e43907be51357d57b4ef2903901d607345e30a4073bf0ca46e"
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r8/source-manifest.json",
+      "status": 200,
+      "bytes": 1148,
+      "sha": "06956c39f1461600928fecfe372f38faccf4e7b02ddc054bfdb571c82aaf704f"
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r8/package-seal.json",
+      "status": 200,
+      "bytes": 1243,
+      "sha": "36410c5b70fef5dc12bfe2ac27d3ddb972f849383ed854198d46171bfd90d324"
+    },
+    {
+      "path": "/public/sol61-rigid-impact/cleanroom-r8/effect.mjs",
+      "status": 200,
+      "bytes": 23606,
+      "sha": "0cbafc4d6ff57d7673e8ebd48f2584b0b95d46cce892f874a8d5bd2c25038d70"
+    }
+  ],
+  "browserErrors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "browserErrorScope": "The matching owned HTTP log identifies the lone failed request as /favicon.ico.",
+  "start": {
+    "firstFrame": null,
+    "failure": null,
+    "variants": [
+      "sword:blade:2.00:0.00",
+      "sword:safe-side:0.30:0.00",
+      "firearm:body:0.20:0.00",
+      "invention:body:0.30:0.00",
+      "heavy:body:0.40:0.00",
+      "rigid:body:0.30:0.00",
+      "gbo:heavy:body:4.00:0.00"
+    ],
+    "closure": {
+      "status": "PACKAGE_CLOSURE_VERIFIED",
+      "versionId": "rigid-item-impact-cleanroom-sol61-r8",
+      "packageSchema": "dva-rigid-impact-cleanroom-gallery/v8",
+      "packageManifestSha256": "04b4cbfbe2cf37e43907be51357d57b4ef2903901d607345e30a4073bf0ca46e",
+      "packageSealSha256": "36410c5b70fef5dc12bfe2ac27d3ddb972f849383ed854198d46171bfd90d324",
+      "sourceManifestSha256": "06956c39f1461600928fecfe372f38faccf4e7b02ddc054bfdb571c82aaf704f",
+      "files": [
+        {
+          "path": "index.html",
+          "bytes": 2558,
+          "sha256": "1bb873588f11aca02e96f725769ca002127cd8fc3431939b8e0620a52dc6fe74"
+        },
+        {
+          "path": "gallery-adapter.mjs",
+          "bytes": 36204,
+          "sha256": "ab12ad08c4ceabce35fabc21f61bb4d4b8cd77f26430b134616d1ab0144a8d35"
+        },
+        {
+          "path": "effect.mjs",
+          "bytes": 23606,
+          "sha256": "0cbafc4d6ff57d7673e8ebd48f2584b0b95d46cce892f874a8d5bd2c25038d70"
+        },
+        {
+          "path": "body.png",
+          "bytes": 243081,
+          "sha256": "cf3df51d88129ad51e175dd894ef2c269626a2d60fec912289789e099d8fcb8f"
+        },
+        {
+          "path": "host-core.mjs",
+          "bytes": 11764,
+          "sha256": "162440e42d185bcab756b11b67b824e93fee0cfbb8332849469b19e73e5a9e84"
+        }
+      ]
+    },
+    "resources": {
+      "deviceOwned": true,
+      "rendererOwned": true,
+      "actorTextureOwned": true,
+      "actorCompositedInScene": true,
+      "pendingWork": 1,
+      "submissions": 2,
+      "completions": 1,
+      "clearPassCount": 2,
+      "actorPassCount": 2,
+      "effectPassCount": 1
+    },
+    "audio": {
+      "verify": true,
+      "hardMuted": true,
+      "seenCauseCount": 0,
+      "activeVoices": 0,
+      "lastSkip": null,
+      "onsetWindowMs": 45,
+      "lastVoiceOnsetDelayMs": null,
+      "disposed": false,
+      "contextState": "absent"
+    }
+  },
+  "final": {
+    "loop": 7,
+    "variant": 0,
+    "resources": {
+      "deviceOwned": true,
+      "rendererOwned": true,
+      "actorTextureOwned": true,
+      "actorCompositedInScene": true,
+      "pendingWork": 0,
+      "submissions": 526,
+      "completions": 526,
+      "clearPassCount": 526,
+      "actorPassCount": 526,
+      "effectPassCount": 300
+    },
+    "failure": null,
+    "audio": {
+      "verify": true,
+      "hardMuted": true,
+      "seenCauseCount": 8,
+      "activeVoices": 0,
+      "lastSkip": {
+        "causeId": "rigid-item-impact-cleanroom-sol61-r8:synthetic-rigid-impact-contact-7-sword:blade:2.00:0.00",
+        "variantIndex": 0,
+        "reason": "verification-hard-muted"
+      },
+      "onsetWindowMs": 45,
+      "lastVoiceOnsetDelayMs": null,
+      "disposed": false,
+      "contextState": "absent"
+    }
+  },
+  "naturalVariantEvidence": [
+    {
+      "variantIndex": 0,
+      "variant": "sword:blade:2.00:0.00",
+      "retainedActiveQueueReceipts": 1,
+      "minAgeMs": 53.40000003576279,
+      "maxAgeMs": 53.40000003576279,
+      "durationMs": 640
+    },
+    {
+      "variantIndex": 1,
+      "variant": "sword:safe-side:0.30:0.00",
+      "retainedActiveQueueReceipts": 8,
+      "minAgeMs": 138.10000002384186,
+      "maxAgeMs": 809.6999999880791,
+      "durationMs": 820
+    },
+    {
+      "variantIndex": 2,
+      "variant": "firearm:body:0.20:0.00",
+      "retainedActiveQueueReceipts": 8,
+      "minAgeMs": 34.60000002384186,
+      "maxAgeMs": 719.6999999880791,
+      "durationMs": 740
+    },
+    {
+      "variantIndex": 3,
+      "variant": "invention:body:0.30:0.00",
+      "retainedActiveQueueReceipts": 8,
+      "minAgeMs": 90.19999998807907,
+      "maxAgeMs": 814.1999999880791,
+      "durationMs": 820
+    },
+    {
+      "variantIndex": 4,
+      "variant": "heavy:body:0.40:0.00",
+      "retainedActiveQueueReceipts": 10,
+      "minAgeMs": 62.19999998807907,
+      "maxAgeMs": 967.3000000119209,
+      "durationMs": 980
+    },
+    {
+      "variantIndex": 5,
+      "variant": "rigid:body:0.30:0.00",
+      "retainedActiveQueueReceipts": 9,
+      "minAgeMs": 25.30000001192093,
+      "maxAgeMs": 802.1000000238419,
+      "durationMs": 820
+    },
+    {
+      "variantIndex": 6,
+      "variant": "gbo:heavy:body:4.00:0.00",
+      "retainedActiveQueueReceipts": 10,
+      "minAgeMs": 16.69999998807907,
+      "maxAgeMs": 972.3000000119209,
+      "durationMs": 980
+    }
+  ],
+  "holds": [
+    {
+      "age": 0,
+      "receipt": {
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "submissionId": 5,
+        "causeId": "rigid-item-impact-cleanroom-sol61-r8:synthetic-rigid-impact-contact-0-sword:blade:2.00:0.00",
+        "loop": 0,
+        "variantIndex": 0,
+        "variant": "sword:blade:2.00:0.00",
+        "durationMs": 640,
+        "sfxOffsetMs": 0,
+        "sfxOnsetWindowMs": 45,
+        "ageMs": 0,
+        "phase": "idle",
+        "active": false,
+        "sourceOn": true,
+        "mainOn": true,
+        "observerOn": true,
+        "kind": "sword",
+        "contactKind": "blade",
+        "damage": 2,
+        "luck": 0,
+        "gbo": false,
+        "incomingDirection": null,
+        "surfaceNormal": null,
+        "victimDisplacement": 0,
+        "contactFixture": {
+          "source": "synthetic-preview-center",
+          "x": 490,
+          "y": 310,
+          "radius": 42.24
+        },
+        "clearPasses": 1,
+        "actorPasses": 1,
+        "effectPasses": 0,
+        "scenePasses": 1,
+        "passes": 2,
+        "viewportWidth": 980,
+        "viewportHeight": 620,
+        "dpr": 1,
+        "cssWidth": 980,
+        "cssHeight": 620,
+        "canvasConnected": true,
+        "generation": 1,
+        "sourcePositive": true,
+        "fixtureKind": "synthetic-rigid-impact-contact-preview",
+        "completedAt": 3378.100000023842,
+        "ageMsAtCompletion": 0,
+        "lifecycleEpoch": 1,
+        "sourceClock": {
+          "elapsedMs": 0,
+          "loop": 0,
+          "variantIndex": 0,
+          "durationMs": 640,
+          "inGap": false,
+          "gapElapsedMs": 0,
+          "held": true
+        },
+        "queueCompletionObserved": true,
+        "hardMuted": true,
+        "submittedAt": 3373.800000011921,
+        "targetPreservedOnResize": true
+      },
+      "file": "blade-0.png",
+      "sha256": "2d3de5342a7324ed50aeb9ab96a8c898deeb444cdfa36658eee4e4db02e4d95b"
+    },
+    {
+      "age": 35,
+      "receipt": {
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "submissionId": 6,
+        "causeId": "rigid-item-impact-cleanroom-sol61-r8:synthetic-rigid-impact-contact-0-sword:blade:2.00:0.00",
+        "loop": 0,
+        "variantIndex": 0,
+        "variant": "sword:blade:2.00:0.00",
+        "durationMs": 640,
+        "sfxOffsetMs": 0,
+        "sfxOnsetWindowMs": 45,
+        "ageMs": 35,
+        "phase": "compression",
+        "active": true,
+        "sourceOn": true,
+        "mainOn": true,
+        "observerOn": true,
+        "kind": "sword",
+        "contactKind": "blade",
+        "damage": 2,
+        "luck": 0,
+        "gbo": false,
+        "incomingDirection": null,
+        "surfaceNormal": null,
+        "victimDisplacement": 0,
+        "contactFixture": {
+          "source": "synthetic-preview-center",
+          "x": 490,
+          "y": 310,
+          "radius": 42.24
+        },
+        "clearPasses": 1,
+        "actorPasses": 1,
+        "effectPasses": 1,
+        "scenePasses": 1,
+        "passes": 2,
+        "viewportWidth": 980,
+        "viewportHeight": 620,
+        "dpr": 1,
+        "cssWidth": 980,
+        "cssHeight": 620,
+        "canvasConnected": true,
+        "generation": 2,
+        "sourcePositive": true,
+        "fixtureKind": "synthetic-rigid-impact-contact-preview",
+        "completedAt": 3517.5,
+        "ageMsAtCompletion": 35,
+        "lifecycleEpoch": 2,
+        "sourceClock": {
+          "elapsedMs": 35,
+          "loop": 0,
+          "variantIndex": 0,
+          "durationMs": 640,
+          "inGap": false,
+          "gapElapsedMs": 0,
+          "held": true
+        },
+        "queueCompletionObserved": true,
+        "hardMuted": true,
+        "submittedAt": 3504.800000011921,
+        "targetPreservedOnResize": true
+      },
+      "file": "blade-35.png",
+      "sha256": "035f43f531427915ecb260584faaff4782b03e2673233a21764f6c4381c96814"
+    },
+    {
+      "age": 90,
+      "receipt": {
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "submissionId": 7,
+        "causeId": "rigid-item-impact-cleanroom-sol61-r8:synthetic-rigid-impact-contact-0-sword:blade:2.00:0.00",
+        "loop": 0,
+        "variantIndex": 0,
+        "variant": "sword:blade:2.00:0.00",
+        "durationMs": 640,
+        "sfxOffsetMs": 0,
+        "sfxOnsetWindowMs": 45,
+        "ageMs": 90,
+        "phase": "recoil",
+        "active": true,
+        "sourceOn": true,
+        "mainOn": true,
+        "observerOn": true,
+        "kind": "sword",
+        "contactKind": "blade",
+        "damage": 2,
+        "luck": 0,
+        "gbo": false,
+        "incomingDirection": null,
+        "surfaceNormal": null,
+        "victimDisplacement": 0,
+        "contactFixture": {
+          "source": "synthetic-preview-center",
+          "x": 490,
+          "y": 310,
+          "radius": 42.24
+        },
+        "clearPasses": 1,
+        "actorPasses": 1,
+        "effectPasses": 1,
+        "scenePasses": 1,
+        "passes": 2,
+        "viewportWidth": 980,
+        "viewportHeight": 620,
+        "dpr": 1,
+        "cssWidth": 980,
+        "cssHeight": 620,
+        "canvasConnected": true,
+        "generation": 3,
+        "sourcePositive": true,
+        "fixtureKind": "synthetic-rigid-impact-contact-preview",
+        "completedAt": 3614.699999988079,
+        "ageMsAtCompletion": 90,
+        "lifecycleEpoch": 3,
+        "sourceClock": {
+          "elapsedMs": 90,
+          "loop": 0,
+          "variantIndex": 0,
+          "durationMs": 640,
+          "inGap": false,
+          "gapElapsedMs": 0,
+          "held": true
+        },
+        "queueCompletionObserved": true,
+        "hardMuted": true,
+        "submittedAt": 3603.300000011921,
+        "targetPreservedOnResize": true
+      },
+      "file": "blade-90.png",
+      "sha256": "37b959241aa6e0c6d2e62d6f9222c48e15a631ab7ee66b13179fcc5da77fad48"
+    },
+    {
+      "age": 180,
+      "receipt": {
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "submissionId": 8,
+        "causeId": "rigid-item-impact-cleanroom-sol61-r8:synthetic-rigid-impact-contact-0-sword:blade:2.00:0.00",
+        "loop": 0,
+        "variantIndex": 0,
+        "variant": "sword:blade:2.00:0.00",
+        "durationMs": 640,
+        "sfxOffsetMs": 0,
+        "sfxOnsetWindowMs": 45,
+        "ageMs": 180,
+        "phase": "recoil",
+        "active": true,
+        "sourceOn": true,
+        "mainOn": true,
+        "observerOn": true,
+        "kind": "sword",
+        "contactKind": "blade",
+        "damage": 2,
+        "luck": 0,
+        "gbo": false,
+        "incomingDirection": null,
+        "surfaceNormal": null,
+        "victimDisplacement": 0,
+        "contactFixture": {
+          "source": "synthetic-preview-center",
+          "x": 490,
+          "y": 310,
+          "radius": 42.24
+        },
+        "clearPasses": 1,
+        "actorPasses": 1,
+        "effectPasses": 1,
+        "scenePasses": 1,
+        "passes": 2,
+        "viewportWidth": 980,
+        "viewportHeight": 620,
+        "dpr": 1,
+        "cssWidth": 980,
+        "cssHeight": 620,
+        "canvasConnected": true,
+        "generation": 4,
+        "sourcePositive": true,
+        "fixtureKind": "synthetic-rigid-impact-contact-preview",
+        "completedAt": 3709,
+        "ageMsAtCompletion": 180,
+        "lifecycleEpoch": 4,
+        "sourceClock": {
+          "elapsedMs": 180,
+          "loop": 0,
+          "variantIndex": 0,
+          "durationMs": 640,
+          "inGap": false,
+          "gapElapsedMs": 0,
+          "held": true
+        },
+        "queueCompletionObserved": true,
+        "hardMuted": true,
+        "submittedAt": 3702.899999976158,
+        "targetPreservedOnResize": true
+      },
+      "file": "blade-180.png",
+      "sha256": "1971b84be74a49e39d72d894676162a0160ea54f68ba19b9a36aca686c15d457"
+    },
+    {
+      "age": 300,
+      "receipt": {
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "submissionId": 9,
+        "causeId": "rigid-item-impact-cleanroom-sol61-r8:synthetic-rigid-impact-contact-0-sword:blade:2.00:0.00",
+        "loop": 0,
+        "variantIndex": 0,
+        "variant": "sword:blade:2.00:0.00",
+        "durationMs": 640,
+        "sfxOffsetMs": 0,
+        "sfxOnsetWindowMs": 45,
+        "ageMs": 300,
+        "phase": "dissipation",
+        "active": true,
+        "sourceOn": true,
+        "mainOn": true,
+        "observerOn": true,
+        "kind": "sword",
+        "contactKind": "blade",
+        "damage": 2,
+        "luck": 0,
+        "gbo": false,
+        "incomingDirection": null,
+        "surfaceNormal": null,
+        "victimDisplacement": 0,
+        "contactFixture": {
+          "source": "synthetic-preview-center",
+          "x": 490,
+          "y": 310,
+          "radius": 42.24
+        },
+        "clearPasses": 1,
+        "actorPasses": 1,
+        "effectPasses": 1,
+        "scenePasses": 1,
+        "passes": 2,
+        "viewportWidth": 980,
+        "viewportHeight": 620,
+        "dpr": 1,
+        "cssWidth": 980,
+        "cssHeight": 620,
+        "canvasConnected": true,
+        "generation": 5,
+        "sourcePositive": true,
+        "fixtureKind": "synthetic-rigid-impact-contact-preview",
+        "completedAt": 3795.399999976158,
+        "ageMsAtCompletion": 300,
+        "lifecycleEpoch": 5,
+        "sourceClock": {
+          "elapsedMs": 300,
+          "loop": 0,
+          "variantIndex": 0,
+          "durationMs": 640,
+          "inGap": false,
+          "gapElapsedMs": 0,
+          "held": true
+        },
+        "queueCompletionObserved": true,
+        "hardMuted": true,
+        "submittedAt": 3791,
+        "targetPreservedOnResize": true
+      },
+      "file": "blade-300.png",
+      "sha256": "d6f14a09365c77e5b42ab32a29928aba81122282f8e0a4dd69ff5aad871e548b"
+    },
+    {
+      "age": 500,
+      "receipt": {
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "submissionId": 10,
+        "causeId": "rigid-item-impact-cleanroom-sol61-r8:synthetic-rigid-impact-contact-0-sword:blade:2.00:0.00",
+        "loop": 0,
+        "variantIndex": 0,
+        "variant": "sword:blade:2.00:0.00",
+        "durationMs": 640,
+        "sfxOffsetMs": 0,
+        "sfxOnsetWindowMs": 45,
+        "ageMs": 500,
+        "phase": "dissipation",
+        "active": true,
+        "sourceOn": true,
+        "mainOn": true,
+        "observerOn": true,
+        "kind": "sword",
+        "contactKind": "blade",
+        "damage": 2,
+        "luck": 0,
+        "gbo": false,
+        "incomingDirection": null,
+        "surfaceNormal": null,
+        "victimDisplacement": 0,
+        "contactFixture": {
+          "source": "synthetic-preview-center",
+          "x": 490,
+          "y": 310,
+          "radius": 42.24
+        },
+        "clearPasses": 1,
+        "actorPasses": 1,
+        "effectPasses": 1,
+        "scenePasses": 1,
+        "passes": 2,
+        "viewportWidth": 980,
+        "viewportHeight": 620,
+        "dpr": 1,
+        "cssWidth": 980,
+        "cssHeight": 620,
+        "canvasConnected": true,
+        "generation": 6,
+        "sourcePositive": true,
+        "fixtureKind": "synthetic-rigid-impact-contact-preview",
+        "completedAt": 3883.699999988079,
+        "ageMsAtCompletion": 500,
+        "lifecycleEpoch": 6,
+        "sourceClock": {
+          "elapsedMs": 500,
+          "loop": 0,
+          "variantIndex": 0,
+          "durationMs": 640,
+          "inGap": false,
+          "gapElapsedMs": 0,
+          "held": true
+        },
+        "queueCompletionObserved": true,
+        "hardMuted": true,
+        "submittedAt": 3877.899999976158,
+        "targetPreservedOnResize": true
+      },
+      "file": "blade-500.png",
+      "sha256": "9badf05bb16a7ab4e46d52b3f9a86624271922ae4872dffddb66ae5cf1ec20ad"
+    },
+    {
+      "age": 640,
+      "receipt": {
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "submissionId": 11,
+        "causeId": "rigid-item-impact-cleanroom-sol61-r8:synthetic-rigid-impact-contact-0-sword:blade:2.00:0.00",
+        "loop": 0,
+        "variantIndex": 0,
+        "variant": "sword:blade:2.00:0.00",
+        "durationMs": 640,
+        "sfxOffsetMs": 0,
+        "sfxOnsetWindowMs": 45,
+        "ageMs": 640,
+        "phase": "ended",
+        "active": false,
+        "sourceOn": false,
+        "mainOn": false,
+        "observerOn": true,
+        "kind": "sword",
+        "contactKind": "blade",
+        "damage": 2,
+        "luck": 0,
+        "gbo": false,
+        "incomingDirection": null,
+        "surfaceNormal": null,
+        "victimDisplacement": 0,
+        "contactFixture": {
+          "source": "synthetic-preview-center",
+          "x": 490,
+          "y": 310,
+          "radius": 42.24
+        },
+        "clearPasses": 1,
+        "actorPasses": 1,
+        "effectPasses": 0,
+        "scenePasses": 1,
+        "passes": 2,
+        "viewportWidth": 980,
+        "viewportHeight": 620,
+        "dpr": 1,
+        "cssWidth": 980,
+        "cssHeight": 620,
+        "canvasConnected": true,
+        "generation": 7,
+        "sourcePositive": true,
+        "fixtureKind": "synthetic-rigid-impact-contact-preview",
+        "completedAt": 3970.5,
+        "ageMsAtCompletion": 640,
+        "lifecycleEpoch": 7,
+        "sourceClock": {
+          "elapsedMs": 640,
+          "loop": 0,
+          "variantIndex": 0,
+          "durationMs": 640,
+          "inGap": true,
+          "gapElapsedMs": 0,
+          "held": true
+        },
+        "queueCompletionObserved": true,
+        "hardMuted": true,
+        "submittedAt": 3965.899999976158,
+        "targetPreservedOnResize": true
+      },
+      "file": "blade-640.png",
+      "sha256": "2d3de5342a7324ed50aeb9ab96a8c898deeb444cdfa36658eee4e4db02e4d95b"
+    }
+  ],
+  "heldIdleEqualsExpiryRgb": true,
+  "rawEventsSha256": "d7c68acadfd56f28ed46646c7354ca9ce335e033f1e133bbe9d203326a8f3da2",
+  "creation": {
+    "design": {
+      "file": "api-design.json",
+      "sha256": "c07552d4c964d64ab37954e00ac5e65710e5206a7dc17c9a8812b70187f996ff"
+    },
+    "receipt": {
+      "file": "api-receipt.json",
+      "sha256": "121cc3992a01c57f6e1bd46e631d14427aa2bb4351e8ae0d48cf1a370fcde4d9"
+    },
+    "contract": {
+      "file": "design-contract.json",
+      "sha256": "40be4d2de5c57ecb57bfe0f4396e928e82669e8fe580b46c9aa726fb4b338ac5"
+    },
+    "responseId": "resp_0497f6e0ed46ece6016b0c1a03cc5887d086aa4d9effe7abc5"
+  },
+  "previous": {
+    "versionId": "rigid-item-impact-cleanroom-sol61-r7",
+    "publicEffectSha256": "354b1018314a43aaa7cd14f03455199f7df7299a51cb608bc976076be1961653",
+    "comparativeCapture": "paired standalone blade holds across prior independently recorded sessions"
+  },
+  "bladeDisplayDifference": {
+    "cropXYXY": [
+      438,
+      365,
+      578,
+      495
+    ],
+    "thresholdMaxRgbChannelDelta": 8,
+    "r7": {
+      "neutralPngSha256": "c59546285ff905793b840201309ac38b2f9ad8862405d531b45e7724bf94278f",
+      "samples": [
+        {
+          "ageMs": 35,
+          "pixelsAtOrAboveThreshold": 530,
+          "largestChannelDelta": 92,
+          "pngSha256": "417a9d30cfa51df4ffc2055d03b19475cebb4c289e8b34e077c5ad1016c71268"
+        },
+        {
+          "ageMs": 90,
+          "pixelsAtOrAboveThreshold": 1330,
+          "largestChannelDelta": 89,
+          "pngSha256": "c565dd1c637ce2c99184a51d84178eea445152586b9d13546e2442b31f762da7"
+        },
+        {
+          "ageMs": 180,
+          "pixelsAtOrAboveThreshold": 814,
+          "largestChannelDelta": 83,
+          "pngSha256": "447456ce4f3d3190dd47a4b4a2fd59fddd8dd34ab9810b1aaf8ba7a25ad2c0c6"
+        },
+        {
+          "ageMs": 300,
+          "pixelsAtOrAboveThreshold": 89,
+          "largestChannelDelta": 83,
+          "pngSha256": "9badd216c08727ec1f0e0e03195dc96d5aab3b5db4b130236376dd58fdedda2c"
+        },
+        {
+          "ageMs": 500,
+          "pixelsAtOrAboveThreshold": 29,
+          "largestChannelDelta": 30,
+          "pngSha256": "041cb8ff79d507f0ff2fb54eb765d76fc999c57ba13b8d5af4d14781610b3bda"
+        },
+        {
+          "ageMs": 640,
+          "pixelsAtOrAboveThreshold": 0,
+          "largestChannelDelta": 0,
+          "pngSha256": "c59546285ff905793b840201309ac38b2f9ad8862405d531b45e7724bf94278f"
+        }
+      ]
+    },
+    "r8": {
+      "neutralPngSha256": "2d3de5342a7324ed50aeb9ab96a8c898deeb444cdfa36658eee4e4db02e4d95b",
+      "samples": [
+        {
+          "ageMs": 35,
+          "pixelsAtOrAboveThreshold": 1413,
+          "largestChannelDelta": 108,
+          "pngSha256": "035f43f531427915ecb260584faaff4782b03e2673233a21764f6c4381c96814"
+        },
+        {
+          "ageMs": 90,
+          "pixelsAtOrAboveThreshold": 1389,
+          "largestChannelDelta": 101,
+          "pngSha256": "37b959241aa6e0c6d2e62d6f9222c48e15a631ab7ee66b13179fcc5da77fad48"
+        },
+        {
+          "ageMs": 180,
+          "pixelsAtOrAboveThreshold": 1449,
+          "largestChannelDelta": 131,
+          "pngSha256": "1971b84be74a49e39d72d894676162a0160ea54f68ba19b9a36aca686c15d457"
+        },
+        {
+          "ageMs": 300,
+          "pixelsAtOrAboveThreshold": 616,
+          "largestChannelDelta": 92,
+          "pngSha256": "d6f14a09365c77e5b42ab32a29928aba81122282f8e0a4dd69ff5aad871e548b"
+        },
+        {
+          "ageMs": 500,
+          "pixelsAtOrAboveThreshold": 113,
+          "largestChannelDelta": 36,
+          "pngSha256": "9badf05bb16a7ab4e46d52b3f9a86624271922ae4872dffddb66ae5cf1ec20ad"
+        },
+        {
+          "ageMs": 640,
+          "pixelsAtOrAboveThreshold": 0,
+          "largestChannelDelta": 0,
+          "pngSha256": "2d3de5342a7324ed50aeb9ab96a8c898deeb444cdfa36658eee4e4db02e4d95b"
+        }
+      ]
+    },
+    "r7Record": "/public/sol61-rigid-r7-review-evidence-1129/events.json",
+    "r7RecordSha256": "81f4cbc186191eafb6e57605b9643e0b520af5d35a3dfef5f0ecf2e72474f9c1",
+    "limits": "Descriptive screen RGB differences against each version's own held idle PNG. This metric cannot identify material, a collision, or a GPU submission for an individual PNG."
+  },
+  "technicalScope": "Exact-pin standalone Chrome verify. All seven variants were sampled in natural order, with active queue receipts and seven controlled blade holds at H64.",
+  "technicalLimits": "Active-final equal submitted/completed and pending 0 describes the sampled renderer. Parent retirement and a pixel-locked GPU receipt were outside this run.",
+  "quality": {
+    "reviewStatus": "not-reviewed",
+    "scope": "Standalone default H64 blade holds and spot observations. R7 matching replay and input-gate observations are recorded separately when available.",
+    "observation": "R8 depicts a centered contact, a release of stressed regions, and a return to idle. Held RGB counts are descriptive. Per-profile visual identity, GBO garment readability, and whole-lifetime quality remain outside the technical acceptance.",
+    "accepted": false,
+    "ordinaryAudio": "not_run",
+    "adoption": "not_adopted",
+    "mainGame": "not_connected",
+    "safariIpad": "not_run"
+  }
+}
