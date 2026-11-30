@@ -3311,6 +3311,7 @@ function init() {
       getComputedStyle(document.documentElement).getPropertyValue("--dva-full-canvas-ui-ready").trim() === "1") {
     window.DvaFullCanvasUi?.init({ openMap: openExpandedMapFromMinimap, openMatchUi: () => {
       if (state.enhanceHold.inputSource === "weapon-shortcut") cancelEnhanceAction("use");
+      scheduleActiveEffectsLayout();
     }, closeMatchUi: () => {
       // Only release gestures started in the optional panels. Gameplay HUD
       // controls, branch tray and movement still own their original input.
@@ -18435,7 +18436,12 @@ function layoutActiveEffectsPanel() {
   const callbacks = activeEffectsLayoutCallbacks;
   activeEffectsLayoutCallbacks = [];
   const panel = els.activeEffectsPanel;
-  if (!panel || panel.hidden) {
+  // Full-canvas play hides these ancestors via CSS without setting the
+  // descendants' hidden attributes. Their zero-size measurements are not
+  // the panel's open size and must not overwrite the stored layout.
+  const closedCanvasOwner = panel?.closest("#gameApp :is(#sidePanel, #fieldLowerRow)") &&
+    document.body.matches("body.game-open.dva-full-canvas:not(.dva-match-ui-open)");
+  if (!panel || panel.hidden || closedCanvasOwner) {
     callbacks.forEach((callback) => callback());
     return;
   }
