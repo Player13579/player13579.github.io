@@ -22845,6 +22845,25 @@ function powerCabinetOutsideViewport(spec, passType, camera, zoom, viewport) {
 // its actor disappears; an originally unbound world effect keeps its fallback.
 // Recognize the two known IDs before interpreting their type or kind. Invalid
 // metadata must reach strict validation before any other provider/suppression.
+function isPendingStationObservationVisual(effect, map) {
+  if (map?.id !== 'station' ||
+      effect?.type !== 'object-cameraTripod' ||
+      effect.objectId !== 'v302-security-cameraTripod-2' ||
+      effect.effectKind !== 'luckBoost' || effect.x !== 1802 || effect.y !== 691 ||
+      effect.radius !== 100 || effect.duration !== 2200 || effect.durationMs !== 0 ||
+      !Number.isFinite(effect.startedAt) || !Number.isFinite(effect.at) || effect.at <= 0 ||
+      !/^magic_[0-9a-f]{12}$/.test(effect.id || '') ||
+      !/^(?:p|bot)_[0-9a-f]{12}$/.test(effect.playerId || '') ||
+      !/^map-object:v302-security-cameraTripod-2:object_use_[0-9a-f]{12}$/.test(effect.objectCausalId || '') ||
+      effect.markerCount !== 1 ||
+      ![effect.targetId, effect.viewerId, effect.variant, effect.mode, effect.completionKind].every(value => value === '') ||
+      effect.targetX !== null || effect.targetY !== null) return false;
+  const object = map.objects?.find(entry => entry.id === effect.objectId);
+  return Boolean(object?.type === 'cameraTripod' && object.room === 'security' &&
+    object.effectKind === 'luckBoost' && object.x === 1802 && object.y === 691 &&
+    object.visualWidth === 110 && object.visualHeight === 76 && object.interactive === true);
+}
+
 function webgpuLegacyHydrationTargetIdentity(effect) {
   return !!effect &&
     (effect.objectId === 'v302-cafeteria-hydration-2' || effect.objectId === 'v302-atrium-hydration-2');
@@ -24600,6 +24619,12 @@ function captureWebGPUMainAppLateMagicScene(data = state.data, viewport, camera,
       // Pickup updates remain in the actor, ground-item and inventory paths;
       // there is no separate authored late-magic draw for this source.
       omitted.push({ effectId: effect.id, reason: "owned-or-suppressed-field-visual" });
+      continue;
+    }
+    if (isPendingStationObservationVisual(effect, data.map)) {
+      // This registered use is live; its specific object visual has no MAIN
+      // port yet. Leave it pending without blocking base or claiming a draw.
+      deferredVisible.push({ effectId: effect.id, reason: 'no-complete-webgpu-effect-port' });
       continue;
     }
     unsupported.push({ index, type, id: effect.id, reason: "no-complete-webgpu-effect-port" });
