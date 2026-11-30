@@ -274,6 +274,9 @@ function create({frameOwner}={}){
    frame.stage(`world:legacy-teleport:${planned.effectId}:${layer.layer}`);
    frame.addEncoder({label:`DVA legacy teleport ${planned.effectId}/${layer.layer}`,reads:[],writes:[target],encode(encoder,info){
     if(info.device!==device||info.format!==format||info.size(target).width!==bounds.width||info.size(target).height!==bounds.height)throw new Error('Legacy teleport stale target');
+    // No main texel can receive this layer. The next visible layer clears
+    // each shared scratch target before reading it, so no clear is needed here.
+    if(!finalClip[2]||!finalClip[3])return;
     const draw=(pipeline,group,attachments,label,clip=null)=>{const pass=encoder.beginRenderPass({label,colorAttachments:attachments});try{pass.setPipeline(pipeline);pass.setBindGroup(0,group);if(clip)pass.setScissorRect(...clip);pass.draw(3);}finally{pass.end();}};
     const clear=view=>({view,loadOp:'clear',storeOp:'store',clearValue:{r:0,g:0,b:0,a:0}});
     draw(rawPipe,rawGroup,[clear(tex[0]),clear(tex[1])],'Legacy teleport source + glyph',rawClip);
