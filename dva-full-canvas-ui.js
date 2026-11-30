@@ -73,7 +73,8 @@
   function modalOwnsInput() {
     return modalIds.some(id => document.getElementById(id)?.hidden === false);
   }
-  const panelToolIds = ['fullscreenButton', 'titleHomeButton', 'debugForceEndButton',
+  // Keep the existing embed fallback beside its triggering control.
+  const panelToolIds = ['fullscreenButton', 'fullscreenBrowserLink', 'titleHomeButton', 'debugForceEndButton',
     'leaveRoomButton', 'operatorReselectButton', 'gameMuteButton', 'gameTacticsButton',
     'tabletButton', 'analyticsToggleButton', 'keybindButton'];
   const panelHomes = new Map();

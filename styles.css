@@ -13603,6 +13603,19 @@ body.game-open.dva-full-canvas.dva-unified-panel-active #matchPanelToolbar > but
   flex: 0 0 auto;
   padding: 0 !important;
 }
+body.game-open.dva-full-canvas.dva-unified-panel-active #matchPanelToolbar > #fullscreenBrowserLink:not([hidden]) {
+  display: inline-flex;
+  min-height: 44px;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  align-items: center;
+  border: 1px solid #78909f;
+  border-radius: 8px;
+}
+body.game-open.dva-full-canvas.dva-unified-panel-active #matchPanelToolbar > #fullscreenBrowserLink:focus-visible {
+  outline: 2px solid #0c6377;
+  outline-offset: 2px;
+}
 body.game-open.dva-full-canvas.dva-unified-panel-active #matchPanelToolbar > #analyticsToggleButton:not([hidden]) {
   width: auto !important;
   padding-inline: 9px !important;
