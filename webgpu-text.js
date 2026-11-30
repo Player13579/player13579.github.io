@@ -148,9 +148,14 @@
           // At most one retry per page load, including in the network-error path.
           response = await fetcher(url, { cache: 'reload' });
         }
+        if (destroyed) throw new Error('Text atlas has been destroyed');
         if (!response?.ok) throw new Error(`Atlas page failed: ${page}`);
-        const bitmap = await decode(await response.blob());
+        const blob = await response.blob();
+        if (destroyed) throw new Error('Text atlas has been destroyed');
+        const bitmap = await decode(blob);
         try {
+          // A decode can finish after the renderer has retired this atlas.
+          if (destroyed) throw new Error('Text atlas has been destroyed');
           if (bitmap.width !== manifest.pageSize || bitmap.height !== manifest.pageSize) throw new Error('Atlas page size mismatch');
           const texture = device.createTexture({ label: `DVA text ${page}`,
             size: [bitmap.width, bitmap.height], format: 'rgba8unorm', usage: 0x04 | 0x02 | 0x10 });
