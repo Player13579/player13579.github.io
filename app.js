@@ -18723,10 +18723,6 @@ function vendingCardAvailability(button, data) {
 }
 
 function renderVending(data) {
-  ensureDynamicVendingChoices();
-  els.vendingPanel.querySelectorAll("[data-drink]").forEach((button) => {
-    applyGeneratedItemTexture(button, button.dataset.vendingAsset || button.dataset.drink);
-  });
   const available = Boolean(data.phase === "playing" && data.self.alive && !data.self.ejected && !data.self.inVent);
   if (!available) {
     state.vendingOpen = false;
@@ -18750,6 +18746,10 @@ function renderVending(data) {
     scheduleActiveEffectsLayout();
     return;
   }
+  ensureDynamicVendingChoices();
+  els.vendingPanel.querySelectorAll("[data-drink]").forEach((button) => {
+    applyGeneratedItemTexture(button, button.dataset.vendingAsset || button.dataset.drink);
+  });
   const buttons = vendingProductButtons();
   const categories = availableVendingCategories();
   const category = categories.find((entry) => entry.id === state.vendingCategoryId) || categories[0] || shopCategories[0];
