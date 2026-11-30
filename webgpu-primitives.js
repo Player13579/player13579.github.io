@@ -38,16 +38,23 @@ struct Vertex { @builtin(position) position: vec4f, @location(0) uv: vec2f,
   let color = draws[input.index].tint;
   return vec4f(color.rgb * color.a, color.a);
 }
-@fragment fn textured(input: Vertex) -> @location(0) vec4f {
+fn spriteSample(input: Vertex) -> vec4f {
   let draw = draws[input.index];
   let halfTexel = vec2f(0.5) / vec2f(textureDimensions(image));
   let uvMin = min(draw.uv.xy, draw.uv.xy + draw.uv.zw);
   let uvMax = max(draw.uv.xy, draw.uv.xy + draw.uv.zw);
   let center = (uvMin + uvMax) * 0.5;
   let clampedUV = clamp(input.uv, min(uvMin + halfTexel, center), max(uvMax - halfTexel, center));
-  let sample = textureSample(image, imageSampler, clampedUV);
-  let tint = draw.tint;
+  return textureSample(image, imageSampler, clampedUV);
+}
+fn tintSprite(sample: vec4f, tint: vec4f) -> vec4f {
   return vec4f(sample.rgb * tint.rgb * tint.a, sample.a * tint.a);
+}
+@fragment fn textured(input: Vertex) -> @location(0) vec4f {
+  return tintSprite(spriteSample(input), draws[input.index].tint);
+}
+@fragment fn textCoverage(input: Vertex) -> @location(0) vec4f {
+  return tintSprite(vec4f(spriteSample(input).r), draws[input.index].tint);
 }`;
   const finite = value => typeof value === 'number' && Number.isFinite(value);
   function positive(value, name) {
@@ -106,6 +113,12 @@ struct Vertex { @builtin(position) position: vec4f, @location(0) uv: vec2f,
       alpha: { srcFactor: 'one', dstFactor: mode === 'additive' ? 'one' : 'one-minus-src-alpha', operation: 'add' }
     };
   }
+  const glyphCoverageTextures = new WeakSet();
+  function registerGlyphCoverageTexture(texture) {
+    if (texture?.format !== 'r8unorm' || typeof texture.createView !== 'function')
+      throw new TypeError('R8 glyph coverage texture required');
+    glyphCoverageTextures.add(texture);
+  }
   function create({ device, format, maxDraws = 16384 } = {}) {
     if (!device || typeof device.createShaderModule !== 'function') throw new TypeError('WebGPU device required');
     if (typeof format !== 'string' || !format) throw new TypeError('Target format required');
@@ -136,12 +149,12 @@ struct Vertex { @builtin(position) position: vec4f, @location(0) uv: vec2f,
       return group;
     }
     let destroyed = false;
-    function pipeline(kind, mode) {
-      const key = `${kind}:${mode}`;
+    function pipeline(kind, mode, coverage) {
+      const key = coverage ? `glyph-coverage:${mode}` : `${kind}:${mode}`;
       if (!pipelines.has(key)) pipelines.set(key, device.createRenderPipeline({
         label: `DVA ${key}`,
         layout: 'auto', vertex: { module, entryPoint: 'vs' },
-        fragment: { module, entryPoint: kind === 'rect' ? 'solid' : 'textured', targets: [{ format, blend: blend(mode), writeMask: 0xf }] },
+        fragment: { module, entryPoint: kind === 'rect' ? 'solid' : coverage ? 'textCoverage' : 'textured', targets: [{ format, blend: blend(mode), writeMask: 0xf }] },
         primitive: { topology: 'triangle-list' }
       }));
       return pipelines.get(key);
@@ -251,7 +264,7 @@ struct Vertex { @builtin(position) position: vec4f, @location(0) uv: vec2f,
           let lastSpriteGroup = null, lastMaterial = null;
           for (let index = 0; index < ordered.length;) {
             const command = ordered[index];
-            const material = pipeline(command.kind, command.mode);
+            const material = pipeline(command.kind, command.mode, glyphCoverageTextures.has(command.texture));
             // Only a material transition needs a new pipeline and a group-0
             // bind. Draw order and per-texture bindings still follow commands.
             if (material !== lastMaterial) {
@@ -336,7 +349,7 @@ struct Vertex { @builtin(position) position: vec4f, @location(0) uv: vec2f,
       ownedTextureViews = new WeakMap();
     } });
   }
-  const api = Object.freeze({ create, shader });
+  const api = Object.freeze({ create, shader, registerGlyphCoverageTexture });
   root.DvaWebGPUPrimitives = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : window);

@@ -3,6 +3,46 @@
  * 2D APIs or browser font rasterization are used. */
 (function (root) {
   'use strict';
+  const exactIndexedPages = Object.freeze({
+    'atlas-00.png': [604614, '2975afe9c0de6f52a227a82cd2ffa38c6333d52212778fdc6acdf1673f2141ea'],
+    'atlas-01.png': [801154, '7b32b7fb44e20f168af47a2b2dbbc62856fb972e86a4478e30879eb6f20dd790'],
+    'atlas-02.png': [915521, 'b6b7227bf251ece1e3179cb863a514a9c973ef3c1f3e8db7c78d7c01ee637272'],
+    'atlas-03.png': [810453, 'f3dc0ed6a2101b14cfe8f7a73e7ed06e242ff762dca0cff88b7e8877043a2539'],
+    'atlas-04.png': [428801, 'cf662e2b5733d871572f727ba14f4127efa9929b49e820c2d9cd6b9c639ab21e'],
+  });
+  // Only the five digest-verified payloads have index n equal to white with alpha n.
+  // Same URL with any older/unexpected valid PNG still uses createImageBitmap.
+  async function extractIndexedCoverage(blob, page, size) {
+    const expected = Object.hasOwn(exactIndexedPages, page) && exactIndexedPages[page];
+    if (!expected || size !== 2048 || blob.size !== expected[0] ||
+        typeof root.DecompressionStream !== 'function' || !root.crypto?.subtle) return null;
+    const raw = await blob.arrayBuffer();
+    const signature = new Uint8Array(await root.crypto.subtle.digest('SHA-256', raw));
+    if (Array.from(signature, n => n.toString(16).padStart(2, '0')).join('') !== expected[1]) return null;
+    const png = new Uint8Array(raw);
+    const view = new DataView(raw);
+    const compressed = [];
+    let offset = 8;
+    while (offset + 12 <= png.length) {
+      const length = view.getUint32(offset);
+      const type = view.getUint32(offset + 4);
+      const next = offset + 12 + length;
+      if (next > png.length) return null;
+      if (type === 0x49444154) compressed.push(png.subarray(offset + 8, offset + 8 + length));
+      offset = next;
+    }
+    if (!compressed.length || offset !== png.length) return null;
+    const rows = new Uint8Array(await new Response(new Blob(compressed).stream()
+      .pipeThrough(new root.DecompressionStream('deflate'))).arrayBuffer());
+    if (rows.length !== (size + 1) * size) return null;
+    const pixels = new Uint8Array(size * size);
+    for (let y = 0; y < size; y++) {
+      const at = y * (size + 1);
+      if (rows[at] !== 0) return null;
+      pixels.set(rows.subarray(at + 1, at + 1 + size), y * size);
+    }
+    return pixels;
+  }
   const finite = n => typeof n === 'number' && Number.isFinite(n);
 
   function clusters(value) {
@@ -115,7 +155,8 @@
   }
 
   async function upload({ device, manifest, baseUrl = root.location?.href, fetcher = root.fetch,
-    decode = root.createImageBitmap, eager = false } = {}) {
+    decode = root.createImageBitmap, eager = false,
+    registerCoverage = root.DvaWebGPUPrimitives?.registerGlyphCoverageTexture } = {}) {
     if (!device || typeof device.createTexture !== 'function' || !device.queue?.copyExternalImageToTexture ||
         typeof fetcher !== 'function' || typeof decode !== 'function' ||
         !manifest || manifest.schema !== 'dva-webgpu-text-atlas-v1' ||
@@ -152,6 +193,22 @@
         if (!response?.ok) throw new Error(`Atlas page failed: ${page}`);
         const blob = await response.blob();
         if (destroyed) throw new Error('Text atlas has been destroyed');
+        if (typeof registerCoverage === 'function' && typeof device.queue.writeTexture === 'function') {
+          const coverage = await extractIndexedCoverage(blob, page, manifest.pageSize).catch(() => null);
+          if (destroyed) throw new Error('Text atlas has been destroyed');
+          if (coverage) {
+            let texture;
+            try {
+              const size = manifest.pageSize;
+              texture = device.createTexture({ label: `DVA indexed glyph coverage ${page}`,
+                size: [size, size], format: 'r8unorm', usage: 0x04 | 0x02 });
+              device.queue.writeTexture({ texture }, coverage, { bytesPerRow: size }, [size, size]);
+              registerCoverage(texture);
+              textures[index] = texture;
+              return;
+            } catch (_) { texture?.destroy(); }
+          }
+        }
         const bitmap = await decode(blob);
         try {
           // A decode can finish after the renderer has retired this atlas.
