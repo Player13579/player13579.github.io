@@ -29395,9 +29395,20 @@ function buildWebGPUManaFocusActionCommand(player, data, view, action) {
       !Number.isFinite(action.progress) || action.progress < 0 || action.progress >= 1) return null;
   const identity = authoredCharacterIdentity(player, data);
   const sheet = WEBGPU_MANA_FOCUS_SHEETS[identity];
-  const image = state.textures?.manaFocusWebGPUMotions?.[identity];
-  if (!sheet || !image?.complete || image.naturalWidth !== sheet.width ||
-      image.naturalHeight !== sheet.height) return null;
+  const textures = state.textures;
+  const image = textures?.manaFocusWebGPUMotions?.[identity];
+  if (!sheet || !image) return null;
+  if (!image.complete || image.naturalWidth !== sheet.width ||
+      image.naturalHeight !== sheet.height) {
+    // A visible exact focus action can precede the optional asset batch.
+    // Use the existing authoritative queue entry once, like gunner aim does.
+    if (data === state.data && state.screen === 'game' && !document.hidden &&
+        textures.gameplayLoaded && !image.src && !textures.gameplayLoadStarted?.has(image)) {
+      const queued = textures.gameplayLoadQueue?.find(([entry]) => entry === image);
+      if (queued) startGameplayOptionalTexture(textures, image, queued[1]);
+    }
+    return null;
+  }
   const dynamics = accelerationReadyMotionDynamics(player, 'focus', 'action-mana');
   const phase = 1 + (physicalActionFramePosition('focus', action.progress, 'action-mana') - 1) * dynamics.poseTravel;
   const frameIndex = Math.min(2, Math.max(0, Math.round(phase)));
