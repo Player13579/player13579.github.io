@@ -23077,7 +23077,7 @@ function captureWebGPUMainAppLateMagicScene(data = state.data, viewport, camera,
         effect.duration !== 900 || effect.durationMs !== 900) return true;
       return now < effect.startedAt || now - effect.startedAt < 900;
     }
-    if (effect?.type === 'action-teleport') {
+    if (effect?.type === 'action-teleport' || effect?.type === 'action-rational-free') {
       if (![effect.x, effect.y, effect.startedAt, effect.duration].every(Number.isFinite) ||
           effect.duration <= 0) return true;
       return now < effect.startedAt || now - effect.startedAt < effect.duration;
@@ -23172,6 +23172,28 @@ function captureWebGPUMainAppLateMagicScene(data = state.data, viewport, camera,
     const type = String(effect.type || "");
     if (webgpuLegacyHydrationTargetIdentity(effect) && !webgpuLegacyHydrationTargetMatches(effect)) {
       unsupported.push({ index, type, id: effect.id, reason: 'legacy-hydration-origin-unavailable' }); continue;
+    }
+    if (type === 'action-rational-free') {
+      const api=window.DvaWebGPULegacyRationalE;
+      const actor=data.players?.find(row=>row.id===effect.playerId);
+      let planned;
+      try {
+        if(!api) throw new Error('Rational E module missing');
+        planned=api.plan({effect,actor,now,wallNow,camera,zoom,viewport,reducedMotion});
+      } catch (_) { unsupported.push({index,type,id:effect.id,reason:'legacy-rational-source-invalid'});continue; }
+      if(!planned){
+        omitted.push({effectId:effect.id,reason:now<effect.startedAt?'not-started':'expired'});
+        continue;
+      }
+      const source=state.textures.alchemyEffectTextures?.[2];
+      if(planned.work&&!api.matchesImage(source)) {
+        unsupported.push({index,type,id:effect.id,reason:'legacy-rational-original-image-pending'});continue;
+      }
+      events.push({type:'legacyRationalE',effectId:String(effect.id),input:{effect,planned,
+        sourceFields:Object.freeze(Object.fromEntries(['id','type','playerId','x','y','radius','startedAt','duration','at',
+          'eClockStartedAt','eClockRoomId','durationMs','targetId','targetX','targetY','objectId','viewerId',
+          'markerCount','variant','mode','effectKind','completionKind'].map(key=>[key,effect[key]])))}});
+      continue;
     }
     if (type === 'action-teleport') {
       const api = window.DvaWebGPULegacyTeleportE;
@@ -30310,7 +30332,7 @@ function captureWebGPUMainAppWorldCandidate(data = state.data, viewport,
   });
   const legacyHydrationSources = late.stage.events.filter(event => event.type === 'legacyHydrationE')
     .map(event => ({ effect: event.input.effect, fields: event.input.sourceFields, origin: event.input.origin }));
-  const legacyTeleportSources = late.stage.events.filter(event => event.type === 'legacyTeleportE')
+  const legacyTeleportSources = late.stage.events.filter(event => ['legacyTeleportE','legacyRationalE'].includes(event.type))
     .map(event => ({ effect: event.input.effect, fields: event.input.sourceFields }));
   const specialAmmoSources = late.stage.events.filter(event =>
     event.type === 'specialAmmoEffect').map(event => {
@@ -30654,6 +30676,7 @@ async function prepareWebGPUMainAppWorldCandidate(candidate, passes, textAtlas,
     ...(empVisible.length ? ['empEffect'] : []),
     ...(specialAmmoVisible.length ? ['specialAmmoEffect'] : []),
     ...(candidate.stages.magicEffects.events.some(event => event.type === 'legacyTeleportE') ? ['legacyTeleportE'] : []),
+    ...(candidate.stages.magicEffects.events.some(event => event.type === 'legacyRationalE') ? ['legacyRationalE'] : []),
     ...(candidate.stages.magicEffects.events.some(event => event.type === 'legacyHydrationE') ? ['legacyHydrationE'] : []),
     ...(candidate.stages.acquisition ? ['acquisition'] : []),
     ...(candidate.stages.expandedMap ? ['expandedMap'] : [])]
@@ -30800,6 +30823,19 @@ async function prepareWebGPUMainAppWorldCandidate(candidate, passes, textAtlas,
       throw Object.assign(new Error('Legacy hydration origin coverage changed during preparation'),{code:'DVA_WEBGPU_STALE_SCENE'});
   };
   assertHydrationCoverageCurrent();
+  const rationalEvents=magicInput.events.filter(event=>event.type==='legacyRationalE');
+  let rationalPrepared=null;
+  if(rationalEvents.length){
+    assertPassesCurrent();
+    for(const {input} of rationalEvents){
+      if(!state.magicEffects.includes(input.effect) ||
+         Object.keys(input.sourceFields).some(key=>!Object.is(input.effect[key],input.sourceFields[key])))
+        throw Object.assign(new Error('Legacy rational waiver source changed before preparation'),{code:'DVA_WEBGPU_STALE_SCENE'});
+    }
+    rationalPrepared=passes.legacyRationalE.prepare({source:state.textures.alchemyEffectTextures?.[2],
+      generation:state.roomSessionGeneration, viewport:candidate.viewport, plans:rationalEvents.map(event=>event.input.planned)});
+    assertPassesCurrent();
+  }
   const preparedHydrationEvents = new Map();
   for (const event of magicInput.events) {
     if (event.type === 'legacyHydrationE') {
@@ -30906,6 +30942,11 @@ async function prepareWebGPUMainAppWorldCandidate(candidate, passes, textAtlas,
       const prepared = preparedHydrationEvents.get(event);
       if (!prepared) throw new Error('Legacy hydration preparation receipt absent');
       return prepared;
+    }
+    if(event.type==='legacyRationalE'){
+      assertPassesCurrent();
+      if(!rationalPrepared)throw new Error('Rational E preparation receipt absent');
+      return {...event,input:{...event.input,prepared:rationalPrepared}};
     }
     if (event.type === 'legacyTeleportE') {
       assertPassesCurrent();
@@ -32136,6 +32177,7 @@ async function createDormantWebGPUMainAppDriver({ mainCanvas, expandedCanvas,
       if (destroyed) return;
       retireKillTextures();
       registry.passes.legacyTeleportE.releaseTemporaryTargets?.();
+      registry.passes.legacyRationalE?.releaseTemporaryTargets?.();
       registry.passes.legacyHydrationE.releaseTemporaryTargets?.();
     },
     resume() { return runtime.resume(); },

@@ -359,6 +359,12 @@
               !Number.isSafeInteger(input.materialGeneration) || !input.sourceFields ||
               Object.keys(input.sourceFields).some(key=>!Object.is(effect[key],input.sourceFields[key])))
             throw new TypeError(`Legacy hydration ${id} requires exact source and current shared material`);
+        } else if (event?.type === 'legacyRationalE') {
+          const input=event.input,effect=input?.effect,plan=input?.planned;
+          if(typeof passes.legacyRationalE?.record!=='function'||effect?.id!==id||effect.type!=='action-rational-free'||
+             plan?.effectId!==id||plan.actorId!==effect.playerId||input.prepared?.device!==device||
+             !input.sourceFields||Object.keys(input.sourceFields).some(key=>!Object.is(effect[key],input.sourceFields[key])))
+            throw new TypeError(`Legacy rational waiver ${id} requires exact source and current provider`);
         } else if (event?.type === 'legacyTeleportE') {
           const input=event.input,effect=input?.effect,planned=input?.planned;
           if (typeof passes.legacyTeleportE?.record!=='function' || String(effect?.id??'')!==id ||
@@ -1090,6 +1096,12 @@
                   planned:event.input.planned,prepared:event.input.prepared})===true){
               nonvisualHydrationClipReceipts.push(outcome);
             }else throw new Error(`Legacy hydration ${event.effectId} lacks exact drawn or outside-quad ownership`);
+          } else if (event.type === 'legacyRationalE') {
+            const outcome=need('legacyRationalE','record').record({frame,target,viewport,
+              planned:event.input.planned,prepared:event.input.prepared});
+            if(outcome?.effectId!==event.effectId||outcome.actorId!==event.input.effect.playerId||
+               outcome.drawn!==Boolean(event.input.planned.work))
+              throw new Error(`Legacy rational waiver ${event.effectId} not fully claimed`);
           } else if (event.type === 'legacyTeleportE') {
             const outcome=need('legacyTeleportE','record').record({frame,target,viewport,
               planned:event.input.planned,prepared:event.input.prepared});
