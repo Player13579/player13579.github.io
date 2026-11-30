@@ -5,8 +5,8 @@
 // v520 adds independent Natural Recovery resources and its persistent marker,
 // fixed Renki rewards, background resume repair, wall-default vector attacks,
 // and evidence-bound enemy Bot corpse investigation.
-const RUNTIME_RELEASE = "dva-current-solo-boot-v1";
-const CACHE_NAME = "dva-static-current-solo-boot-v1";
+const RUNTIME_RELEASE = "dva-warm-scene-retention-v1";
+const CACHE_NAME = "dva-static-warm-scene-retention-v1";
 const RUNTIME_RECOVERY_REVISION = "v591-movement-transport-resilience-1";
 // These constructors are required even before the corresponding effect is used.
 const BARRIER_BOOT_SHADER = "/barrier-pro-r07/barrier-pro-shader.wgsl";
@@ -1038,7 +1038,97 @@ const SOLO_ENGINE_RETENTION = Object.freeze([
   }
 ]);
 const SOLO_ENGINE_RETENTION_BY_PATH = new Map(SOLO_ENGINE_RETENTION.map(entry => [entry.path, entry]));
+// Narrow warm-only offline startup dependencies: authored walking/idle
+// sheets for the existing identities and the map's two required task images.
+const WARM_SCENE_RETENTION = Object.freeze([
+  {
+    "path": "/assets/generated/male-back-walk-v793.png",
+    "bytes": 359428,
+    "sha256": "ed1716db3e2db5e3388d949edc2c1536eb059ac8cb63884201a4454ae66bf4d2",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/male-front-walk-v783.png",
+    "bytes": 370045,
+    "sha256": "e486d28962941d14cf9c126a6ed0ad5c1f044293fe265a8510f28134d086281c",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/male-left-walk-v785.png",
+    "bytes": 307700,
+    "sha256": "2554aa3992feeb49ed78c5831f456347fb9df1a390e89974aea5ff4afaf0eb48",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/male-right-walk-v790.png",
+    "bytes": 327713,
+    "sha256": "d707879e5ef7172dc92c4e2b31f24718cfc01ce68552b7f08ba3bc086ec030a6",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/philia-back-nine-v760.png",
+    "bytes": 246748,
+    "sha256": "4b8eed669de6914972449b093837bacc886e00aa4a5517367d80385e91ea1bd9",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/philia-front-nine-v752.png",
+    "bytes": 399216,
+    "sha256": "4f1901dfd275bfec01b6f4fd7da66f190e0b2396320de2fb36cc20a5e36490a3",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/philia-left-nine-v756.png",
+    "bytes": 292801,
+    "sha256": "de5505558694820399c4d1f38a02038d9af0c2f6548f631bb58495d0caf27855",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/philia-right-nine-v759.png",
+    "bytes": 299170,
+    "sha256": "e04a39a8a4b16d13c9c7bb1b2505725ef36feaeb249cb58f521975f36bc3f61b",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/sophia-back-five-v755.png",
+    "bytes": 230633,
+    "sha256": "2f99944991a301bce48e811848209c4f8f2fbed86af56afe9571e205be6cf3c4",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/sophia-front-five-v753.png",
+    "bytes": 243081,
+    "sha256": "cf3df51d88129ad51e175dd894ef2c269626a2d60fec912289789e099d8fcb8f",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/sophia-left-five-v754.png",
+    "bytes": 228405,
+    "sha256": "1b20923a479285cca385e2f409f76a63c490a56459f7e40d9f53e58bfdfde52a",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/sophia-right-five-v754.png",
+    "bytes": 241273,
+    "sha256": "27d17d06e71d48be1e5c3d39a3c0eec2606c744dffebc94dfabf6ca126896690",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/task-download-digital-v808.png",
+    "bytes": 89579,
+    "sha256": "e854cc0124b7c9cb41d747908db3847351cfd95303da09e6c17eedae806609e2",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/task-upload-digital-v808.png",
+    "bytes": 117485,
+    "sha256": "aad563b731d3856267a7cc65c0ad2132de8623104a01f85495b42205dc4f6f16",
+    "mime": "image/png"
+  }
+]);
+const WARM_SCENE_RETENTION_BY_PATH = new Map(WARM_SCENE_RETENTION.map(entry => [entry.path, entry]));
 const RETAINED_STATION_PATHS = new Set([
+  ...WARM_SCENE_RETENTION_BY_PATH.keys(),
   ...SOLO_ENGINE_RETENTION_BY_PATH.keys(),
   "/assets/generated/alchemy-effect-rational-free-v311.png",
   "/assets/generated/field-aurelia-corridor-objects-v318.webp",
@@ -1167,11 +1257,12 @@ function commitRuntimeResponse(request, response) {
   if (!key || response.status !== 200) return Promise.resolve();
   const operation = runtimeCacheMutation.catch(() => {}).then(async () => {
     const cache = await caches.open(CACHE_NAME);
-    const engineEntry = SOLO_ENGINE_RETENTION_BY_PATH.get(new URL(key, self.location.origin).pathname);
-    if (engineEntry) {
-      // Only cache a complete, verified code blob. Don't replace last known
-      // offline bytes with a proxy/error document or an unverified revision.
-      const checked = await verifiedSoloEngineResponse(response, engineEntry);
+    const retainedPath = new URL(key, self.location.origin).pathname;
+    const retainedEntry = SOLO_ENGINE_RETENTION_BY_PATH.get(retainedPath) || WARM_SCENE_RETENTION_BY_PATH.get(retainedPath);
+    if (retainedEntry) {
+      // Keep only complete, exact bytes under the retained cache keys.
+      // Existing live network responses still follow their original path.
+      const checked = await verifiedSoloEngineResponse(response, retainedEntry);
       if (!checked) return;
       await cache.put(key, checked);
     } else {
@@ -1204,12 +1295,14 @@ async function matchNavigationShell() {
 }
 
 // Only exact, immutable Station resources may pass between these generations.
-const STATION_CURRENT_PREDECESSOR = "dva-solo-engine-retention-v1";
+const STATION_CURRENT_PREDECESSOR = "dva-current-solo-boot-v1";
+const SOLO_PREVIOUS_FULL_RETAINED = "dva-solo-engine-retention-v1";
 const BARRIER_PREVIOUS_FULL_RETAINED = "dva-barrier-shader-offline-v1";
 const RATIONAL_PREVIOUS_FULL_RETAINED = "dva-rational-offline-deps-v1";
 const STATION_PREVIOUS_FULL_RETAINED = "dva-station-wood-02318688-53f8c5cb-873d8668";
 const STATION_RETENTION_PREDECESSORS = [
-  ["dva-static-solo-engine-retention-v1", STATION_CURRENT_PREDECESSOR, true],
+  ["dva-static-current-solo-boot-v1", STATION_CURRENT_PREDECESSOR, true],
+  ["dva-static-solo-engine-retention-v1", SOLO_PREVIOUS_FULL_RETAINED, true],
   ["dva-static-barrier-shader-offline-v1", BARRIER_PREVIOUS_FULL_RETAINED, true],
   ["dva-static-rational-offline-deps-v1", RATIONAL_PREVIOUS_FULL_RETAINED, true],
   ["dva-static-station-wood-02318688-53f8c5cb-873d8668", STATION_PREVIOUS_FULL_RETAINED, true],
@@ -1369,7 +1462,8 @@ const STATION_IMMUTABLE_RETENTION = [
     "mime": "text/javascript"
   },
   {"path": "/assets/generated/alchemy-effect-rational-free-v311.png", "bytes": 1003694, "sha256": "1491f5e87cb0baf498012b333f88b164a9d2588e60c354e7c396ea24888bec83", "mime": "image/png"},
-  ...SOLO_ENGINE_RETENTION
+  ...SOLO_ENGINE_RETENTION,
+  ...WARM_SCENE_RETENTION
 ];
 
 async function stationRetainedBody(response, entry, signal, allowNormalized = false) {
@@ -1440,7 +1534,8 @@ async function retainStationImmutable(cache, signal) {
       if (await cache.match(target) || signal.aborted) continue;
       for (const source of oldCaches) {
         if (signal.aborted) return;
-        if (source.release !== STATION_CURRENT_PREDECESSOR && source.release !== BARRIER_PREVIOUS_FULL_RETAINED &&
+        if (source.release !== STATION_CURRENT_PREDECESSOR && source.release !== SOLO_PREVIOUS_FULL_RETAINED &&
+            source.release !== BARRIER_PREVIOUS_FULL_RETAINED &&
             source.release !== RATIONAL_PREVIOUS_FULL_RETAINED && source.release !== STATION_PREVIOUS_FULL_RETAINED) {
           if (source.release === "dva-station-corridors-optional-r3-f75adfe562df-4a2899b3e5f5" && !STATION_ARCHIVE4_MIGRATION_PATHS.has(entry.path)) continue;
           if (entry.cafeteriaCork && source.release !== "dva-station-a07-oak-68402c47fd0b" && source.release !== "dva-station-reactor-silver-oak-b34c8a43678a" && source.release !== "dva-station-comms-fiber-894608b22838" && source.release !== "dva-station-security-cork-c343330aab34" && source.release !== "dva-station-cafeteria-cork-191190b0e906") continue;
