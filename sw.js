@@ -5,8 +5,8 @@
 // v520 adds independent Natural Recovery resources and its persistent marker,
 // fixed Renki rewards, background resume repair, wall-default vector attacks,
 // and evidence-bound enemy Bot corpse investigation.
-const RUNTIME_RELEASE = "dva-barrier-shader-offline-v1";
-const CACHE_NAME = "dva-static-barrier-shader-offline-v1";
+const RUNTIME_RELEASE = "dva-solo-engine-retention-v1";
+const CACHE_NAME = "dva-static-solo-engine-retention-v1";
 const RUNTIME_RECOVERY_REVISION = "v591-movement-transport-resilience-1";
 // These constructors are required even before the corresponding effect is used.
 const BARRIER_BOOT_SHADER = "/barrier-pro-r07/barrier-pro-shader.wgsl";
@@ -999,7 +999,25 @@ const PRECACHE_CONCURRENCY = 4;
 // Reserve the same three noncritical cache positions after the new boot entries.
 const RUNTIME_CACHE_MAX_ENTRIES = 128 + REQUIRED_RENDER_BOOT_ADDITIONS.length;
 // Non-blocking runtime reservations; never make optional art install-critical.
+// Keep the offline execution sources once fetched, without adding cold
+// installation downloads. These keys are immutable per current bundle.
+const SOLO_ENGINE_RETENTION = Object.freeze([
+  {
+    "path": "/offline-server-worker-limit-break-auto-ec-r922.js",
+    "bytes": 1021587,
+    "sha256": "9402c7bc47057104928753dec895b6ee5b94a059c1dd30e87359ef464c44d452",
+    "mime": "text/javascript"
+  },
+  {
+    "path": "/offline-server-main-limit-break-auto-ec-r922.js",
+    "bytes": 1021404,
+    "sha256": "4d5220777679d652ccd908b1c3f4839aae77c4e92573e0fd125019df533b937c",
+    "mime": "text/javascript"
+  }
+]);
+const SOLO_ENGINE_RETENTION_BY_PATH = new Map(SOLO_ENGINE_RETENTION.map(entry => [entry.path, entry]));
 const RETAINED_STATION_PATHS = new Set([
+  ...SOLO_ENGINE_RETENTION_BY_PATH.keys(),
   "/assets/generated/alchemy-effect-rational-free-v311.png",
   "/assets/generated/field-aurelia-corridor-objects-v318.webp",
   "/assets/generated/station-a04-r1-world-rectangle-9f06852dab67.webp",
@@ -1120,7 +1138,23 @@ function commitRuntimeResponse(request, response) {
   if (!key || response.status !== 200) return Promise.resolve();
   const operation = runtimeCacheMutation.catch(() => {}).then(async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.put(key, response);
+    const engineEntry = SOLO_ENGINE_RETENTION_BY_PATH.get(new URL(key, self.location.origin).pathname);
+    if (engineEntry) {
+      // Only cache a complete, verified code blob. Don't replace last known
+      // offline bytes with a proxy/error document or an unverified revision.
+      const abort = new AbortController();
+      const timer = setTimeout(() => abort.abort(), 2000);
+      try {
+        const body = await stationRetainedBody(response, engineEntry, abort.signal);
+        if (!body) return;
+        await cache.put(key, new Response(body, { headers: { "Content-Type": engineEntry.mime } }));
+      } finally {
+        clearTimeout(timer);
+        abort.abort();
+      }
+    } else {
+      await cache.put(key, response);
+    }
     await trimRuntimeCache(cache);
   });
   runtimeCacheMutation = operation;
@@ -1148,10 +1182,12 @@ async function matchNavigationShell() {
 }
 
 // Only exact, immutable Station resources may pass between these generations.
-const STATION_CURRENT_PREDECESSOR = "dva-rational-offline-deps-v1";
+const STATION_CURRENT_PREDECESSOR = "dva-barrier-shader-offline-v1";
+const RATIONAL_PREVIOUS_FULL_RETAINED = "dva-rational-offline-deps-v1";
 const STATION_PREVIOUS_FULL_RETAINED = "dva-station-wood-02318688-53f8c5cb-873d8668";
 const STATION_RETENTION_PREDECESSORS = [
-  ["dva-static-rational-offline-deps-v1", STATION_CURRENT_PREDECESSOR, true],
+  ["dva-static-barrier-shader-offline-v1", STATION_CURRENT_PREDECESSOR, true],
+  ["dva-static-rational-offline-deps-v1", RATIONAL_PREVIOUS_FULL_RETAINED, true],
   ["dva-static-station-wood-02318688-53f8c5cb-873d8668", STATION_PREVIOUS_FULL_RETAINED, true],
   ["dva-static-station-a07-oak-68402c47fd0b", "dva-station-a07-oak-68402c47fd0b", true],
   ["dva-static-station-reactor-silver-oak-b34c8a43678a", "dva-station-reactor-silver-oak-b34c8a43678a", true],
@@ -1308,7 +1344,8 @@ const STATION_IMMUTABLE_RETENTION = [
     "sha256": "7d67ee9a5bdd22ffb3f843a6ebe4ad94865ff146e99fbafadde8723c7a172b86",
     "mime": "text/javascript"
   },
-  {"path": "/assets/generated/alchemy-effect-rational-free-v311.png", "bytes": 1003694, "sha256": "1491f5e87cb0baf498012b333f88b164a9d2588e60c354e7c396ea24888bec83", "mime": "image/png"}
+  {"path": "/assets/generated/alchemy-effect-rational-free-v311.png", "bytes": 1003694, "sha256": "1491f5e87cb0baf498012b333f88b164a9d2588e60c354e7c396ea24888bec83", "mime": "image/png"},
+  ...SOLO_ENGINE_RETENTION
 ];
 
 async function stationRetainedBody(response, entry, signal, allowNormalized = false) {
@@ -1367,7 +1404,8 @@ async function retainStationImmutable(cache, signal) {
       if (await cache.match(target) || signal.aborted) continue;
       for (const source of oldCaches) {
         if (signal.aborted) return;
-        if (source.release !== STATION_CURRENT_PREDECESSOR && source.release !== STATION_PREVIOUS_FULL_RETAINED) {
+        if (source.release !== STATION_CURRENT_PREDECESSOR &&
+            source.release !== RATIONAL_PREVIOUS_FULL_RETAINED && source.release !== STATION_PREVIOUS_FULL_RETAINED) {
           if (source.release === "dva-station-corridors-optional-r3-f75adfe562df-4a2899b3e5f5" && !STATION_ARCHIVE4_MIGRATION_PATHS.has(entry.path)) continue;
           if (entry.cafeteriaCork && source.release !== "dva-station-a07-oak-68402c47fd0b" && source.release !== "dva-station-reactor-silver-oak-b34c8a43678a" && source.release !== "dva-station-comms-fiber-894608b22838" && source.release !== "dva-station-security-cork-c343330aab34" && source.release !== "dva-station-cafeteria-cork-191190b0e906") continue;
           if (entry.securityCork && source.release !== "dva-station-a07-oak-68402c47fd0b" && source.release !== "dva-station-reactor-silver-oak-b34c8a43678a" && source.release !== "dva-station-comms-fiber-894608b22838" && source.release !== "dva-station-security-cork-c343330aab34") continue;
