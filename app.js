@@ -14771,6 +14771,8 @@ function detectMagicEffects(previous, next) {
       ? facingFromDirection(effect.targetX - effect.x, effect.targetY - effect.y, state.facing.get(effect.playerId) || "down")
       : null;
     if (actionKind && effect.playerId && (effect.type !== "flora-sunbeam" || visualClockActor)) {
+      const previousTeleportAction = effect.type === "action-teleport"
+        ? state.characterActions.get(effect.playerId) : null;
       if (effect.type === "action-shoot" && Number.isFinite(effect.targetX) && Number.isFinite(effect.targetY)) {
         state.facing.set(
           effect.playerId,
@@ -14798,6 +14800,12 @@ function detectMagicEffects(previous, next) {
           sunbeamEffectDurationMs: duration
         } : null
       );
+
+      if (effect.type === "action-teleport") {
+        const current = state.characterActions.get(effect.playerId);
+        if (current !== previousTeleportAction)
+          rememberWebGPUTeleportCastSource(localEffect, next, current);
+      }
       if (sunbeamFacing) {
         const owner = state.characterActions.get(effect.playerId);
         if (owner?.sourceEffectId === effect.id && owner.motionId === "flora-sunbeam") localEffect.sunbeamMotionOwner = owner;
@@ -29546,6 +29554,134 @@ function buildWebGPUSpecialAmmoLoadActionCommand(player, data, view, action) {
     name: playerIdentityLabel(player).slice(0, 14) });
 }
 
+const TELEPORT_CAST_ATLASES = Object.freeze({"male-bot":{"assetPath":"assets/generated/physical-motion-male-bot-cast-v465-historical-alpha.png","size":[1363,744],"frames":[[2,2,485,740],[491,2,482,726],[977,2,384,732]],"sha256":"6aabef6611b98b67dda03642e5ba6cd618599fcd2a855a4387980a12165c44de"},"white-hood":{"assetPath":"assets/generated/physical-motion-white-hood-cast-v483-historical-alpha.png","size":[1436,768],"frames":[[2,2,491,764],[497,2,491,761],[992,2,442,760]],"sha256":"0e843cca40dacef36af53f9ddd1e0207a24f490277e86d54a244c96f4e556150"},"blue-dress":{"assetPath":"assets/generated/physical-motion-blue-dress-cast-v483-historical-alpha.png","size":[1317,765],"frames":[[2,2,422,761],[428,2,451,760],[883,2,432,760]],"sha256":"536b8e2fd0770d361d5cd31d903e9606e4c8f3938d52a38b7372c50c210dfe4c"}});
+const teleportCastImages = new Map();
+const teleportCastSources = new WeakMap();
+let nextTeleportCastWarmAt = 0;
+
+function teleportCastImageFor(identity, urgent, now = performance.now()) {
+  if (!Object.hasOwn(TELEPORT_CAST_ATLASES, identity)) return null;
+  const atlas = TELEPORT_CAST_ATLASES[identity];
+  let owner = teleportCastImages.get(identity);
+  if (owner?.status === 'decoded') return owner.image;
+  if (owner?.status === 'loading' && now < owner.deadline) {
+    if (urgent && 'fetchPriority' in owner.image) owner.image.fetchPriority = 'high';
+    return null;
+  }
+  if ((owner?.attempts || 0) >= 2 ||
+      (owner?.status === 'failed' && now < owner.retryAt) ||
+      (!urgent && now < nextTeleportCastWarmAt)) return null;
+  const image = new Image();
+  const attempts = (owner?.attempts || 0) + 1;
+  owner = { image, attempts, status:'loading', deadline:now + 2500 };
+  teleportCastImages.set(identity,owner);
+  if (!urgent) nextTeleportCastWarmAt = now + 400;
+  if ('fetchPriority' in image) image.fetchPriority = urgent ? 'high' : 'low';
+  const claim = owner;
+  const failed = () => {
+    if (teleportCastImages.get(identity) !== claim) return;
+    claim.status = 'failed';
+    claim.retryAt = performance.now() + 250;
+  };
+  image.src = atlas.assetPath + '?v=' + atlas.sha256.slice(0,12) +
+    (attempts === 2 ? '&retry=1' : '');
+  image.decode().then(() => {
+    if (teleportCastImages.get(identity) !== claim) return;
+    if (!image.complete || image.naturalWidth !== atlas.size[0] ||
+        image.naturalHeight !== atlas.size[1]) { failed(); return; }
+    claim.status = 'decoded';
+  }, failed);
+  return null;
+}
+
+function teleportCastAffine(parent, progress, flip, dynamics) {
+  const scale = (x,y) => [x,0,0,y,0,0];
+  const move = (x,y) => [1,0,0,1,x,y];
+  const rotate = a => [Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0];
+  const mul = (a,b) => [
+    a[0]*b[0]+a[2]*b[1], a[1]*b[0]+a[3]*b[1],
+    a[0]*b[2]+a[2]*b[3], a[1]*b[2]+a[3]*b[3],
+    a[0]*b[4]+a[2]*b[5]+a[4], a[1]*b[4]+a[3]*b[5]+a[5]];
+  const facing = flip ? -1 : 1;
+  const motionScale = clamp(Number(dynamics.spatialScale) || 0, .1, 1);
+  const ease = objectEffectEase(progress);
+  const vanish = Math.sin(clamp(progress / .62, 0, 1) * Math.PI);
+  const signature = physicalMotionSignature('action-teleport', 'cast');
+  const wave = Math.sin(progress * Math.PI * signature.frequency) * Math.sin(progress * Math.PI);
+  const foot = CHARACTER_BODY_FOOT_ANCHOR_Y, shrink = CHARACTER_BODY_VISUAL_SCALE;
+  return [move(0,foot), scale(shrink,shrink), move(0,-foot),
+    move(facing * (ease - .5) * 5 * motionScale, -vanish * 3.5 * motionScale),
+    rotate(facing * (progress - .5) * .05 * motionScale),
+    scale(1 - vanish * .075 * motionScale, 1 + vanish * .04 * motionScale),
+    move(facing * wave * signature.sway * 2.4 * motionScale,
+      wave * signature.lift * 1.65 * motionScale),
+    rotate(facing * wave * signature.twist * .012 * motionScale),
+    move(0,foot), scale(facing,1)].reduce(mul,parent);
+}
+
+function teleportCastEventMatches(event, actorId, owner) {
+  return Boolean(owner?.kind === 'cast' && owner.motionId === 'action-teleport' &&
+    event?.type === 'action-teleport' && /^magic_[0-9a-f]{12}$/.test(event.id || '') &&
+    event.id === owner.sourceEffectId && event.playerId === actorId &&
+    ['', 'arrival'].includes(event.variant) && event.variant === owner.variant &&
+    event.startedAt === owner.startedAt && event.radius === 135 &&
+    [event.x,event.y,event.startedAt].every(Number.isFinite));
+}
+
+function rememberWebGPUTeleportCastSource(event, data, newlyCreated) {
+  const actorId = event?.playerId;
+  if (!newlyCreated || !teleportCastEventMatches(event, actorId, newlyCreated) ||
+      state.characterActions.get(actorId) !== newlyCreated) return;
+  teleportCastSources.set(newlyCreated,{roomId:data.roomId,generation:state.roomSessionGeneration,
+    event:Object.freeze({id:event.id,type:event.type,playerId:actorId,variant:event.variant,
+      x:event.x,y:event.y,radius:event.radius,startedAt:event.startedAt})});
+}
+
+function buildWebGPUTeleportCastCommand(player, data, view, action) {
+  const api = window.DvaWebGPUPlayerSprite;
+  if (!api?.createCommand || !player.alive || player.ejected || player.inVent ||
+      (player.invisible && player.id !== data.selfId) ||
+      action?.kind !== 'cast' || action.motionId !== 'action-teleport' ||
+      !['','arrival'].includes(action.variant) ||
+      !Number.isFinite(action.progress) || action.progress < 0 || action.progress >= 1)
+    return null;
+  const owner = state.characterActions.get(player.id);
+  const id = action.sourceEffectId;
+  if (!owner || owner.kind !== action.kind || owner.motionId !== action.motionId ||
+      owner.sourceEffectId !== id || owner.startedAt !== action.startedAt ||
+      owner.variant !== action.variant) return null;
+  const liveEvent = state.magicEffects.find(e => e.id === id);
+  const receipt = teleportCastSources.get(owner);
+  // E and character poses can run on different clocks. After E expires,
+  // retain only the locally admitted receipt for the same live action object.
+  const event = liveEvent || (receipt?.roomId === data.roomId &&
+    receipt.generation === state.roomSessionGeneration ? receipt.event : null);
+  if (!teleportCastEventMatches(event, player.id, owner)) return null;
+  const identity = authoredCharacterIdentity(player, data);
+  if (!Object.hasOwn(TELEPORT_CAST_ATLASES, identity)) return null;
+  const atlas = TELEPORT_CAST_ATLASES[identity];
+  const image = teleportCastImageFor(identity, true);
+  if (!image) return null;
+  const dynamics = accelerationReadyMotionDynamics(player, 'cast', 'action-teleport');
+  const phase = physicalActionFramePosition('cast', action.progress, 'action-teleport');
+  const pose = Math.min(2,Math.max(0,Math.round(1 + (phase-1)*dynamics.poseTravel)));
+  const [x,y,width,height] = atlas.frames[pose];
+  const direction = authoredDirection(player, motionFor(player,data));
+  const flip = facingFor(player, motionFor(player,data)) === 'left';
+  const { ascensionRise } = characterAscensionPresentation(player,data);
+  const alpha = player.id === data.selfId && data.self?.floraInvisibleActive ? .32 : 1;
+  const command = api.createCommand({player:{...player,y:player.y-ascensionRise}, identity,
+    direction, mode:'teleport-cast', entry:{assetPath:atlas.assetPath,
+      layout:{sourceOrigin:{x:width/2,y:height},ground:{x:0,y:0},scale:Math.min(98/width,98/height)}},
+    image, frame:{x,y,width,height}, camera:view.camera,zoom:view.zoom,alpha,
+    arrival:Object.prototype.hasOwnProperty.call(view,'arrival') ? view.arrival : null,
+    arrivalAnchor:player, order:view.order ?? 0});
+  if (!command) return null;
+  return Object.freeze({...command, sprite:Object.freeze({...command.sprite,
+    transform:Object.freeze(teleportCastAffine(command.anchorTransform,action.progress,flip,dynamics))}),
+    name:playerIdentityLabel(player).slice(0,14), sourceEffectId:id, poseKey:'teleport-cast-'+pose});
+}
+
 function buildWebGPUAuthoredPlayerSpriteCommand(sourcePlayer, data, view) {
   const api = window.DvaWebGPUPlayerSprite;
   if (!api?.createCommand || !sourcePlayer || !data || !view?.camera ||
@@ -29575,6 +29711,8 @@ function buildWebGPUAuthoredPlayerSpriteCommand(sourcePlayer, data, view) {
     return buildWebGPUSunbeamActionCommand(player, data, view, action);
   if (action?.kind === 'heal' && ['flora', '/api/flora-heal'].includes(action.motionId))
     return buildWebGPUHealActionCommand(player, data, view, action);
+  if (action?.kind === 'cast' && action.motionId === 'action-teleport')
+    return buildWebGPUTeleportCastCommand(player, data, view, action);
   // Physical actions have their own sprite owners. The locomotion sheet must
   // not replace those poses merely because it is already available on the GPU.
   if (action && action.kind !== 'damage') return null;
@@ -29730,6 +29868,12 @@ function captureWebGPUMainAppPlayerScene(data = state.data, viewport, camera, zo
     .sort((a, b) => Number(a.alive) - Number(b.alive));
   const candidates = ordered.filter(player => !player.inVent &&
     !(player.invisible && player.id !== data.selfId));
+  // Warm only identities already observed by the current renderer. This
+  // runs after base presentation; no extra boot-critical assets or awaits.
+  if (webgpuMainApp.visible && !document.hidden) {
+    for (const player of candidates)
+      teleportCastImageFor(authoredCharacterIdentity(player, data), false);
+  }
   const preparation = preparationRosterActive(data);
   const entries = state.preparationRosterEntries;
   const playerActions = new Map();
@@ -29766,6 +29910,9 @@ function captureWebGPUMainAppPlayerScene(data = state.data, viewport, camera, zo
         { camera, zoom, order: 0, arrival: null }, action));
     if (action?.kind === 'heal' && ['flora', '/api/flora-heal'].includes(action.motionId))
       return Boolean(buildWebGPUHealActionCommand(player, data,
+        { camera, zoom, order: 0, arrival: null }, action));
+    if (action?.kind === 'cast' && action.motionId === 'action-teleport')
+      return Boolean(buildWebGPUTeleportCastCommand(player, data,
         { camera, zoom, order: 0, arrival: null }, action));
     if (action && action.kind !== 'damage') return false;
     const identity = authoredCharacterIdentity(player, data);
