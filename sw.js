@@ -5,8 +5,8 @@
 // v520 adds independent Natural Recovery resources and its persistent marker,
 // fixed Renki rewards, background resume repair, wall-default vector attacks,
 // and evidence-bound enemy Bot corpse investigation.
-const RUNTIME_RELEASE = "dva-warm-scene-retention-v1";
-const CACHE_NAME = "dva-static-warm-scene-retention-v1";
+const RUNTIME_RELEASE = "dva-warm-action-retention-v1";
+const CACHE_NAME = "dva-static-warm-action-retention-v1";
 const RUNTIME_RECOVERY_REVISION = "v591-movement-transport-resilience-1";
 // These constructors are required even before the corresponding effect is used.
 const BARRIER_BOOT_SHADER = "/barrier-pro-r07/barrier-pro-shader.wgsl";
@@ -1040,7 +1040,47 @@ const SOLO_ENGINE_RETENTION = Object.freeze([
 const SOLO_ENGINE_RETENTION_BY_PATH = new Map(SOLO_ENGINE_RETENTION.map(entry => [entry.path, entry]));
 // Narrow warm-only offline startup dependencies: authored walking/idle
 // sheets for the existing identities and the map's two required task images.
+// Keep these existing action layers only after a verified warm network fetch.
+const WARM_ACTION_ART = Object.freeze([
+  {
+    "path": "/assets/generated/action-effect-teleport-v311.png",
+    "bytes": 824482,
+    "sha256": "80396a29690b88ed4286edc523828a291a2e47efb4f5ef66882f0d281926e99f",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/object-effect-stamina-v327.png",
+    "bytes": 888316,
+    "sha256": "fe1edee70fadc94d16ce67923edcb20542f80507db318b687a54d71b12bd377a",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/heal-body-original-v902.png",
+    "bytes": 1009986,
+    "sha256": "d5e044dbcec3f410bf0119368419ea234ee1eeb8f96dde7edee1cbd29645d1f6",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/physical-motion-male-bot-cast-v465-historical-alpha.png",
+    "bytes": 1222339,
+    "sha256": "6aabef6611b98b67dda03642e5ba6cd618599fcd2a855a4387980a12165c44de",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/physical-motion-white-hood-cast-v483-historical-alpha.png",
+    "bytes": 1208874,
+    "sha256": "0e843cca40dacef36af53f9ddd1e0207a24f490277e86d54a244c96f4e556150",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/physical-motion-blue-dress-cast-v483-historical-alpha.png",
+    "bytes": 1330771,
+    "sha256": "536b8e2fd0770d361d5cd31d903e9606e4c8f3938d52a38b7372c50c210dfe4c",
+    "mime": "image/png"
+  }
+]);
 const WARM_SCENE_RETENTION = Object.freeze([
+  ...WARM_ACTION_ART,
   {
     "path": "/assets/generated/male-back-walk-v793.png",
     "bytes": 359428,
@@ -1295,12 +1335,14 @@ async function matchNavigationShell() {
 }
 
 // Only exact, immutable Station resources may pass between these generations.
+const WARM_SCENE_PREDECESSOR = "dva-warm-scene-retention-v1";
 const STATION_CURRENT_PREDECESSOR = "dva-current-solo-boot-v1";
 const SOLO_PREVIOUS_FULL_RETAINED = "dva-solo-engine-retention-v1";
 const BARRIER_PREVIOUS_FULL_RETAINED = "dva-barrier-shader-offline-v1";
 const RATIONAL_PREVIOUS_FULL_RETAINED = "dva-rational-offline-deps-v1";
 const STATION_PREVIOUS_FULL_RETAINED = "dva-station-wood-02318688-53f8c5cb-873d8668";
 const STATION_RETENTION_PREDECESSORS = [
+  ["dva-static-warm-scene-retention-v1", WARM_SCENE_PREDECESSOR, true],
   ["dva-static-current-solo-boot-v1", STATION_CURRENT_PREDECESSOR, true],
   ["dva-static-solo-engine-retention-v1", SOLO_PREVIOUS_FULL_RETAINED, true],
   ["dva-static-barrier-shader-offline-v1", BARRIER_PREVIOUS_FULL_RETAINED, true],
@@ -1534,7 +1576,7 @@ async function retainStationImmutable(cache, signal) {
       if (await cache.match(target) || signal.aborted) continue;
       for (const source of oldCaches) {
         if (signal.aborted) return;
-        if (source.release !== STATION_CURRENT_PREDECESSOR && source.release !== SOLO_PREVIOUS_FULL_RETAINED &&
+        if (source.release !== WARM_SCENE_PREDECESSOR && source.release !== STATION_CURRENT_PREDECESSOR && source.release !== SOLO_PREVIOUS_FULL_RETAINED &&
             source.release !== BARRIER_PREVIOUS_FULL_RETAINED &&
             source.release !== RATIONAL_PREVIOUS_FULL_RETAINED && source.release !== STATION_PREVIOUS_FULL_RETAINED) {
           if (source.release === "dva-station-corridors-optional-r3-f75adfe562df-4a2899b3e5f5" && !STATION_ARCHIVE4_MIGRATION_PATHS.has(entry.path)) continue;
