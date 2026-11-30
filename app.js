@@ -19842,6 +19842,50 @@ function detectRoomChat(_previous, next) {
   state.chatNotificationTimer = window.setTimeout(hideChatNotification, 5000);
 }
 
+let offlineMovementPaintGapTimer = 0;
+
+function scheduleOfflineMovementPaintGapPump(active) {
+  if (!active || !state.offlineMode || document.hidden || !currentGameplayOwnsQueuedStop()) {
+    if (offlineMovementPaintGapTimer) clearTimeout(offlineMovementPaintGapTimer);
+    offlineMovementPaintGapTimer = 0;
+    return;
+  }
+  if (offlineMovementPaintGapTimer) return;
+  const owner = { roomId: state.roomId, playerId: state.playerId, generation: state.roomSessionGeneration };
+  offlineMovementPaintGapTimer = window.setTimeout(() => {
+    offlineMovementPaintGapTimer = 0;
+    if (state.roomId !== owner.roomId || state.playerId !== owner.playerId ||
+        state.roomSessionGeneration !== owner.generation || !state.movementActive ||
+        !state.offlineMode || document.hidden || !currentGameplayOwnsQueuedStop()) return;
+    if (performance.now() - state.lastMovementPumpAt > 1200 || webgpuMainApp.failed) return;
+    continueOfflineMovementDuringPaintGap();
+    scheduleOfflineMovementPaintGapPump(state.movementActive);
+  }, 48);
+}
+
+function continueOfflineMovementDuringPaintGap(now = performance.now()) {
+  // The draw loop normally renews the authoritative movement lease. A brief
+  // compositor pause should not drop a still-held input in an otherwise
+  // visible offline match. Never extend an input indefinitely behind a
+  // frozen canvas or while ownership/focus is changing.
+  if (!state.offlineMode || !state.movementActive || document.hidden ||
+      !currentGameplayOwnsQueuedStop() || state.focusResyncing ||
+      webgpuMainApp.failed || webgpuMainApp.driver?.state !== "ready") return false;
+  const gap = now - state.lastMovementPumpAt;
+  if (!(gap >= 120 && gap <= 1200) ||
+      !webgpuMainSubmittedFrameOwned(webgpuMainApp.submittedFrame, {
+        visible: webgpuMainApp.visible, connected: Boolean(els.webgpuMainCanvas?.isConnected),
+        display: els.webgpuMainCanvas?.style.display, screen: state.screen, hidden: document.hidden,
+        roomId: state.roomId, sessionGeneration: state.roomSessionGeneration,
+        phase: state.data?.phase, snapshotRoomId: state.data?.roomId, mapId: state.data?.map?.id,
+        connectionMode: document.documentElement?.dataset?.connectionMode || ''
+      })) return false;
+  const { dx, dy } = getDirection();
+  if (!(dx || dy)) return false;
+  sendMovement();
+  return true;
+}
+
 function sendMovement(forceStop = false) {
   const data = state.data;
   if (!data || data.phase !== "playing") return;
@@ -19869,6 +19913,7 @@ function sendMovement(forceStop = false) {
   state.lastMoveSent = timestamp;
   state.lastMovementSentSignature = inputSignature;
   state.movementActive = moving;
+  scheduleOfflineMovementPaintGapPump(moving);
   if (moving) state.movementIdleStartedAt = 0;
   else state.movementIdleStartedAt = timestamp;
   const requestSeq = ++state.moveRequestSeq;
