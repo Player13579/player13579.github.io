@@ -82,6 +82,7 @@ async function start(){
   metadata=data; if(identity)parent.postMessage(data,location.origin);
  };
  window.__dvaGalleryStartupSnapshot=()=>metadata;
+ let parked=false,restart=()=>{};
  let raf=0,s=0,device=null, ctx=null, audio=null, source=null, gain=null, effect=q.get('effect')!=='off';
  const safeTime=()=>{const x=Number(q.get('hold'));return q.has('hold')&&Number.isFinite(x)?Math.max(0,Math.min(120,x)):null;};
  const quiet=q.has('verify')||q.get('mute')==='1';
@@ -92,7 +93,15 @@ async function start(){
   if(source){source.stop();source.disconnect();}
   audio?.close().catch(()=>{});device?.destroy();
  };
- addEventListener('pagehide',cleanup,{once:true});
+ const syncSound=()=>soundGain(!dead&&!parked&&!document.hidden&&effect&&ui.sound.getAttribute('aria-pressed')==='true'?.035:0);
+ addEventListener('pagehide',event=>{
+  if(!event.persisted){cleanup();return;}
+  parked=true;cancelAnimationFrame(raf);syncSound();
+ });
+ addEventListener('pageshow',event=>{
+  if(!event.persisted||dead||!parked)return;
+  parked=false;restart();syncSound();
+ });
  window.addEventListener('message',event=>{
   const data=event.data;
   if(!identity||event.source!==parent||event.origin!==location.origin||data?.schema!=='dva-gallery-startup/v1'||data.token!==token||data.versionId!==versionId||data.attemptEpoch!==epoch||data.action!=='retire')return;
@@ -139,11 +148,11 @@ async function start(){
   window.__greenhouseReady={versionId,firstFrame,adapter:adapter.info?.description||null};
   message('ready','playing',{firstFrame});
   ui.status.textContent='WebGPU 描画中 · 木漏れ日と浮遊する微粒子';
-  const visibleFrame=(now)=>{if(dead||document.hidden)return;draw(now);if(safeTime()===null&&!motion.matches)raf=requestAnimationFrame(visibleFrame);};
-  const restart=()=>{cancelAnimationFrame(raf);if(!dead&&!document.hidden)raf=requestAnimationFrame(visibleFrame);};
+  const visibleFrame=(now)=>{if(dead||parked||document.hidden)return;draw(now);if(safeTime()===null&&!motion.matches)raf=requestAnimationFrame(visibleFrame);};
+  restart=()=>{cancelAnimationFrame(raf);if(!dead&&!parked&&!document.hidden)raf=requestAnimationFrame(visibleFrame);};
   restart();motion.addEventListener('change',restart);
-  document.addEventListener('visibilitychange',()=>{restart();soundGain(document.hidden||!effect?0:.035);});
-  ui.toggle.addEventListener('click',()=>{effect=!effect;ui.toggle.textContent=effect?'環境E オン':'環境E オフ';ui.toggle.setAttribute('aria-pressed',String(effect));soundGain(effect?.035:0);restart();});
+  document.addEventListener('visibilitychange',()=>{restart();syncSound();});
+  ui.toggle.addEventListener('click',()=>{effect=!effect;ui.toggle.textContent=effect?'環境E オン':'環境E オフ';ui.toggle.setAttribute('aria-pressed',String(effect));syncSound();restart();});
   ui.sound.addEventListener('click',async()=>{
    if(quiet)return;
    try{
@@ -157,7 +166,7 @@ async function start(){
     }
     const on=ui.sound.getAttribute('aria-pressed')!=='true';
     if(on)await audio.resume();else await audio.suspend();
-    soundGain(on&&effect?.035:0);ui.sound.setAttribute('aria-pressed',String(on));ui.sound.textContent=on?'環境音 オン':'環境音 オフ';
+    ui.sound.setAttribute('aria-pressed',String(on));syncSound();ui.sound.textContent=on?'環境音 オン':'環境音 オフ';
    }catch(e){ui.sound.textContent='環境音を開始できません';}
   });
   if(quiet)ui.sound.disabled=true;
