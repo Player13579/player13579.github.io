@@ -29049,6 +29049,22 @@ function readyAuthoredLocomotionSheet(base, images, mode, allowDashFallback) {
 // first-frame actor. Pending decodes, other roles/directions and optional
 // motion variants keep their existing ownership and URLs.
 const brokenVisibleWalkRetrySource = new WeakMap();
+function startUnrequestedVisibleWalkSheet(entry, image, textures = state.textures) {
+  if (state.screen !== 'game' || document.hidden || !entry?.assetPath ||
+      !image || !textures || image.src || image.currentSrc || image.naturalWidth > 0 ||
+      textures.gameplayLoadStarted?.has(image)) return false;
+  textures.optionalSourceByImage ||= new Map(textures.pendingSources || []);
+  const source = textures.optionalSourceByImage.get(image);
+  if (!source) return false;
+  try {
+    const exactAsset = new URL(entry.assetPath, document.baseURI);
+    const declared = new URL(source, document.baseURI);
+    if (exactAsset.origin !== location.origin || declared.origin !== exactAsset.origin ||
+        declared.pathname !== exactAsset.pathname) return false;
+  } catch { return false; }
+  image.fetchPriority = 'high';
+  return startGameplayOptionalTexture(textures, image, source);
+}
 function retryBrokenVisibleWalkSheet(entry, image, textures = state.textures) {
   if (state.screen !== 'game' || document.hidden || webgpuMainApp.visible ||
       !entry?.assetPath || !image || image.complete !== true ||
@@ -30038,8 +30054,12 @@ function captureWebGPUMainAppPlayerScene(data = state.data, viewport, camera, zo
     const mode = action?.kind === 'damage' ? 'walk' : walkMotionMode(player);
     const images = state.textures?.authoredCharacterMotion?.[identity]?.[direction];
     const ready = readyAuthoredLocomotionSheet(base, images, mode, !action);
-    if (!ready && visible(player) && (mode === 'walk' || (mode === 'dash' && !action)))
-      retryBrokenVisibleWalkSheet(authoredModeEntry(base, 'walk'), images?.walk);
+    if (!ready && visible(player) && (mode === 'walk' || (mode === 'dash' && !action))) {
+      const walkEntry = authoredModeEntry(base, 'walk');
+      const walkImage = images?.walk;
+      if (!startUnrequestedVisibleWalkSheet(walkEntry, walkImage))
+        retryBrokenVisibleWalkSheet(walkEntry, walkImage);
+    }
     return Boolean(ready);
   };
   const unsupported = candidates.filter(player => !spriteReady(player)).map(player => {
