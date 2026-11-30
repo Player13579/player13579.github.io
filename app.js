@@ -19103,6 +19103,15 @@ function renkiForecastLabel(prediction) {
     : `練気 約${renkiForecastSeconds(prediction.tap)}秒`;
 }
 
+// Only replace caption text when its value or DOM shape actually changes.
+function setActionCaption(button, value) {
+  const text = value == null ? "" : String(value);
+  const child = button.firstChild;
+  if (text === "" ? child === null :
+      child?.nodeType === 3 && child.nextSibling === null && child.data === text) return;
+  button.textContent = text;
+}
+
 function updateActionButtons(data) {
   const self = data.self;
   const fighterAccess = hasDisplayedOperatorAccess(self, "fighter");
@@ -19202,11 +19211,11 @@ function updateActionButtons(data) {
   }
   const ninjutsuOpeningReady = Boolean(self.ninjutsuOpeningReady);
   const killSeconds = Math.max(0, Math.ceil(((self.killReadyAt || 0) - liveNow) / 1000));
-  els.ninjutsuButton.textContent = aiming
+  setActionCaption(els.ninjutsuButton, aiming
     ? `忍殺 ${(Math.max(0, self.aimReadyAt - liveNow) / 1000).toFixed(1)}秒`
     : killSeconds > 0 && !ninjutsuOpeningReady
       ? `忍殺 ${killSeconds}秒`
-      : "忍殺";
+      : "忍殺");
   const ninjutsuTapAvailable = canActAlive && canUseKill && !aiming && (self.killReadyAt <= liveNow || ninjutsuOpeningReady);
   // The button remains reachable while Bust is legal even if the tap route is
   // cooling down; tap then explains the unavailable ordinary action.
@@ -19218,7 +19227,7 @@ function updateActionButtons(data) {
   els.ninjutsuButton.title = (self.special === "assassin"
     ? "忍殺：自分が4秒静止し、射程内の通常歩行以下の対象を死体なしでキル。死体・通報対象・死体由来マーカーを残さない。自分の移動、対象の高速移動・転移、射程外、対象喪失で失敗。ディーセラレート中の走行も対象。"
     : "忍殺：自分が4秒静止し、射程内の通常歩行以下の対象を倒し、通報可能な死体を残す。自分の移動、対象の高速移動・転移、射程外、対象喪失で失敗。ディーセラレート中の走行も対象。") + " 射程外・対象なしでも準備を開始でき、長押しは獲得済みならバスト。" + killChainSuffix;
-  els.fireJutsuButton.textContent = `ファイア 燃焼 ×${self.fireJutsuCharges || 0}`;
+  setActionCaption(els.fireJutsuButton, `ファイア 燃焼 ×${self.fireJutsuCharges || 0}`);
   els.fireJutsuButton.disabled = !(canUseAbility && !itemBlocked && (self.fireJutsuCharges || 0) > 0);
   // Legacy marker/status controls are retired. Current Barrier, Protect,
   // substitution and Bust state is presented through active effects instead.
@@ -19249,7 +19258,7 @@ function updateActionButtons(data) {
   const activeSpecialAmmo = self.gunnerSpecialAmmoWeapon === gunnerWeapon.id && Number(self.gunnerSpecialAmmoRounds) > 0
     ? ({ weak: "ウィーク", penetrate: "ペネトレイト", shock: "ショック" }[self.gunnerSpecialAmmoType] || "特殊弾")
     : "";
-  els.weaponButton.textContent = `${gunnerWeapon.shortName || gunnerWeapon.name} ${gunnerWeapon.ammo}/${gunnerWeapon.maxAmmo}${activeSpecialAmmo ? ` / ${activeSpecialAmmo}×${self.gunnerSpecialAmmoRounds}` : ""}`;
+  setActionCaption(els.weaponButton, `${gunnerWeapon.shortName || gunnerWeapon.name} ${gunnerWeapon.ammo}/${gunnerWeapon.maxAmmo}${activeSpecialAmmo ? ` / ${activeSpecialAmmo}×${self.gunnerSpecialAmmoRounds}` : ""}`);
   const normalDamage = Math.max(0, Number(gunnerWeapon.damage) || 0);
   const minimumDamage = Math.round(normalDamage * Math.max(0, Number(gunnerWeapon.minDamageRatio) || 1) * 100) / 100;
   const normalDamageDetail = minimumDamage < normalDamage
@@ -19259,20 +19268,20 @@ function updateActionButtons(data) {
   els.weaponButton.title = `${gunnerWeapon.name} / 射程${gunnerWeapon.range} / ${normalDamageDetail} / ${aimDamageDetail}${activeSpecialAmmo ? ` / ${activeSpecialAmmo}特殊弾はこの選択武器へ適用中` : ""} / Tで切替`;
   els.weaponButton.disabled = !(canActAlive && !itemBlocked && gunnerAccess);
   if (self.gunFiring) {
-    els.shootButton.textContent = `${firingWeapon.shortName || firingWeapon.name} 1弾倉射撃中（残り${Math.max(0, Number(self.gunnerBurstRoundsRemaining) || 0)}発）`;
+    setActionCaption(els.shootButton, `${firingWeapon.shortName || firingWeapon.name} 1弾倉射撃中（残り${Math.max(0, Number(self.gunnerBurstRoundsRemaining) || 0)}発）`);
   } else if (reloadSeconds > 0) {
-    els.shootButton.textContent = `リロード ${reloadSeconds.toFixed(1)}秒`;
+    setActionCaption(els.shootButton, `リロード ${reloadSeconds.toFixed(1)}秒`);
   } else if (!gunAmmoReady) {
-    els.shootButton.textContent = `${shootLabel} 弾切れ`;
+    setActionCaption(els.shootButton, `${shootLabel} 弾切れ`);
   } else if (gunSeconds > 0) {
-    els.shootButton.textContent = `${shootLabel} ${gunSeconds.toFixed(1)}秒`;
+    setActionCaption(els.shootButton, `${shootLabel} ${gunSeconds.toFixed(1)}秒`);
   } else {
-    els.shootButton.textContent = shootLabel;
+    setActionCaption(els.shootButton, shootLabel);
   }
   els.shootButton.classList.toggle("active", Boolean(self.gunFiring || state.gunTriggerHeld));
   els.shootButton.disabled = Boolean(self.gunFiring || state.gunTriggerHeld || state.gunFireStartPromise) ||
     !(canUseAbility && !itemBlocked && gunnerAccess && gunAmmoReady && Number(self.stamina) >= gunnerBurstStaminaCost && gunSeconds <= 0 && reloadSeconds <= 0);
-  els.gunnerReloadButton.textContent = reloadSeconds > 0 ? `リロード ${reloadSeconds.toFixed(1)}秒` : "リロード";
+  setActionCaption(els.gunnerReloadButton, reloadSeconds > 0 ? `リロード ${reloadSeconds.toFixed(1)}秒` : "リロード");
   els.gunnerReloadButton.disabled = !(canActAlive && !itemBlocked && gunnerAccess && Number(gunnerWeapon.ammo) < Number(gunnerWeapon.maxAmmo) && reloadSeconds <= 0);
   const { dodge, barrier, dodgeCost, dodgeAccess, dodgeReason } = commonAvailability;
   // This is dynamic (the barrier cooldown can expire without a layout change).
@@ -19286,16 +19295,16 @@ function updateActionButtons(data) {
     : "バリアはクールタイム中または使用できません。");
   const teleportMode = els.teleportModeSelect.value === "heart" ? "heart" : "body";
   const teleportTargetIsSelf = (els.teleportTargetSelect.value || self.id) === self.id;
-  els.teleportButton.textContent = teleportMode === "heart"
+  setActionCaption(els.teleportButton, teleportMode === "heart"
     ? abilityNameWithMana("心臓へ転移", "gravity", "heart", self)
-    : abilityNameWithMana("全身を転移", "gravity", "body", self);
+    : abilityNameWithMana("全身を転移", "gravity", "body", self));
   els.teleportButton.classList.toggle("danger", teleportMode === "heart");
   els.teleportButton.disabled = !(canUseAbility && self.special === "teleport" &&
     hasMana(teleportMode === "heart" ? "heartTeleport" : "teleport") &&
     (teleportMode !== "heart" || !teleportTargetIsSelf));
-  els.healButton.textContent = abilityNameWithMana("ヒール", "flora", "heal", self);
+  setActionCaption(els.healButton, abilityNameWithMana("ヒール", "flora", "heal", self));
   els.healButton.disabled = !(canUseAbility && self.special === "flora" && hasMana("flora"));
-  els.alchemyButton.textContent = `バイブコーディング（0MP）: ${selectedAlchemy.label}`;
+  setActionCaption(els.alchemyButton, `バイブコーディング（0MP）: ${selectedAlchemy.label}`);
   els.alchemyButton.disabled = !(canUseAbility &&
     self.special === "alchemist" &&
     hasMana("alchemy") &&
