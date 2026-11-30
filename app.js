@@ -3817,8 +3817,14 @@ document.addEventListener("scroll", (event) => {
 
 function capturePollScrollPositions() {
   const surfaces = [...document.querySelectorAll(FULLSCREEN_SCROLL_SELECTOR)];
+  const closedFullCanvas = document.body.matches("body.game-open.dva-full-canvas:not(.dva-match-ui-open)");
   return surfaces
-    .filter((surface) => surface instanceof Element && !surface.hidden && surface.getClientRects().length > 0)
+    .filter((surface) => surface instanceof Element && !surface.hidden &&
+      !surface.closest("[hidden]") &&
+      // These two closed roots are display:none under the current closed
+      // full-canvas CSS. A reparented or open panel still measures normally.
+      !(closedFullCanvas && surface.closest("#gameApp :is(#sidePanel, #fieldLowerRow)")) &&
+      surface.getClientRects().length > 0)
     .map((surface) => {
       const maxTop = Math.max(0, surface.scrollHeight - surface.clientHeight);
       const maxLeft = Math.max(0, surface.scrollWidth - surface.clientWidth);
@@ -3836,6 +3842,7 @@ function capturePollScrollPositions() {
 }
 
 function restorePollScrollPositions(snapshot, { defer = true } = {}) {
+  if (!snapshot?.length) return;
   const restore = () => {
     for (const entry of snapshot || []) {
       const { surface } = entry;
