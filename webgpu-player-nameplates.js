@@ -102,11 +102,33 @@
       }
       return layout;
     }
-    async function prepareLabels({ labels } = {}) {
+    const cancelledPreparation = () => Object.assign(new Error('Player name preparation retired'),
+      { code: 'DVA_WEBGPU_STALE_SCENE' });
+    function ensureCurrentLabels(text, signal) {
+      if (!signal) return textAtlas.ensure(text);
+      return new Promise((resolve, reject) => {
+        const abort = () => reject(cancelledPreparation());
+        if (signal.aborted) { abort(); return; }
+        signal.addEventListener('abort', abort, { once: true });
+        // Retire this frame's wait, not the atlas page shared with other readers.
+        Promise.resolve().then(() => {
+          if (signal.aborted) throw cancelledPreparation();
+          return textAtlas.ensure(text);
+        }).then(value => {
+          signal.removeEventListener('abort', abort);
+          resolve(value);
+        }, error => {
+          signal.removeEventListener('abort', abort);
+          reject(error);
+        });
+      });
+    }
+    async function prepareLabels({ labels, signal } = {}) {
       if (!Array.isArray(labels) || labels.some(label => typeof label !== 'string'))
         throw new TypeError('Player name labels must be strings');
       const clipped = [...new Set(labels.map(label => label.slice(0, LABEL_LIMIT)))];
-      await textAtlas.ensure(clipped.join('\n'));
+      await ensureCurrentLabels(clipped.join('\n'), signal);
+      if (signal?.aborted) throw cancelledPreparation();
       for (const label of clipped) {
         layoutLabel(label, 'prepared-label');
         preparedLabels.add(label);

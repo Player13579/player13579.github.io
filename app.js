@@ -30499,7 +30499,7 @@ async function prepareWebGPUMainAppWorldCandidate(candidate, passes, textAtlas,
   if (typeof passes.playerNameplates?.prepareLabels !== 'function' ||
       !Array.isArray(candidate.players.markerActors))
     throw new Error('WebGPU world candidate player nameplate preparation unavailable');
-  await passes.playerNameplates.prepareLabels({ labels:
+  await passes.playerNameplates.prepareLabels({ signal: tailResources.preparationSignal, labels:
     candidate.players.markerActors.map(player =>
       playerIdentityLabel(player).slice(0, 14)) });
   assertPassesCurrent();
@@ -31747,7 +31747,7 @@ async function createDormantWebGPUMainAppDriver({ mainCanvas, expandedCanvas,
           ...(diagnosticCorrelation ? { diagnosticCorrelation } : {}),
           ...(typeof onTiming === 'function' ? { onTiming } : {}),
           recordClears: true,
-          prepare: async ({ viewport, device, renderer, target: frameTarget }) => {
+          prepare: async ({ viewport, device, renderer, target: frameTarget, signal: preparationSignal }) => {
             if (WEBGPU_FRAME_PANEL_ENABLED)
               recordWebGPUFramePanelViewport(frameDiagnostic, viewport);
             if (device !== registry.device || renderer !== runtime.renderer ||
@@ -31822,7 +31822,7 @@ async function createDormantWebGPUMainAppDriver({ mainCanvas, expandedCanvas,
             }
             const candidate = await prepareWebGPUMainAppWorldCandidate(
               captured, registry.passes, textAtlas, {
-                headMarkerDevice: device,
+                preparationSignal, headMarkerDevice: device,
                 headMarkerMaterials: currentMarkerMaterials,
                 assertMarkerMaterialsCurrent: markerDemand?.assertCurrent,
                 killAssets: killUpload?.assets || killAssets,

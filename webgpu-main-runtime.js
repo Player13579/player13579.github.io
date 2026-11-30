@@ -218,7 +218,7 @@
     }
 
     async function draw({ sample, rect, dpr = 1, camera, responsiveMain = false, phase = null, prepare, record,
-      clearColor = DEFAULT_CLEAR, recordClears = false, isCurrent = () => true,
+      clearColor = DEFAULT_CLEAR, recordClears = false, isCurrent = () => true, preparationSignal,
       onTiming, diagnosticRequestId = null } = {}) {
       const collectFrameCost = Boolean(frameCostBuffer && phase === 'playing');
       const frameCosts = collectFrameCost ? {} : null;
@@ -257,7 +257,7 @@
       try {
         const prepareStartedAt = timing ? root.performance.now() : null;
         timing?.('prepareBegin');
-        prepared = await prepare?.({ viewport, device: renderer.device, renderer, target });
+        prepared = await prepare?.({ viewport, device: renderer.device, renderer, target, signal: preparationSignal });
         timing?.('prepareEnd', prepareStartedAt);
         if (drawGeneration !== generation || disposed || gate.suspended || !isCurrent()) {
           return Object.freeze({ drawn: false, reason: 'superseded' });
@@ -340,8 +340,8 @@
       }
     }
     scheduler = schedulerApi.create({ draw: (scene, lease) => draw(retryTraceBuffer
-      ? { ...scene, isCurrent: lease.isCurrent, diagnosticRequestId: lease.requestId }
-      : { ...scene, isCurrent: lease.isCurrent }),
+      ? { ...scene, isCurrent: lease.isCurrent, preparationSignal: lease.signal, diagnosticRequestId: lease.requestId }
+      : { ...scene, isCurrent: lease.isCurrent, preparationSignal: lease.signal }),
       ...(retryTraceBuffer ? { onDiagnostic: event => {
         if (event.kind === 'request' && diagnosticDispatch) {
           diagnosticRequestId = event.requestId;
