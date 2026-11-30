@@ -248,19 +248,24 @@ struct Vertex { @builtin(position) position: vec4f, @location(0) uv: vec2f,
           const groups = new Map();
           const spriteGroups = reuseSpriteBindings ? new Map() : null;
           const spriteViews = reuseSpriteBindings ? new Map() : null;
-          let lastSpriteGroup = null;
+          let lastSpriteGroup = null, lastMaterial = null;
           for (let index = 0; index < ordered.length;) {
             const command = ordered[index];
             const material = pipeline(command.kind, command.mode);
-            pass.setPipeline(material);
-            let group = groups.get(material);
-            if (!group) {
-              group = device.createBindGroup({ layout: material.getBindGroupLayout(0), entries: [
-                { binding: 0, resource: { buffer: viewBuffer } }, { binding: 1, resource: { buffer: drawBuffer } }
-              ] });
-              groups.set(material, group);
+            // Only a material transition needs a new pipeline and a group-0
+            // bind. Draw order and per-texture bindings still follow commands.
+            if (material !== lastMaterial) {
+              pass.setPipeline(material);
+              let group = groups.get(material);
+              if (!group) {
+                group = device.createBindGroup({ layout: material.getBindGroupLayout(0), entries: [
+                  { binding: 0, resource: { buffer: viewBuffer } }, { binding: 1, resource: { buffer: drawBuffer } }
+                ] });
+                groups.set(material, group);
+              }
+              pass.setBindGroup(0, group);
+              lastMaterial = material;
             }
-            pass.setBindGroup(0, group);
             if (command.kind === 'sprite') {
               const texture = command.texture;
               let materialGroups = spriteGroups?.get(material);
