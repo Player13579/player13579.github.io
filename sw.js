@@ -5,8 +5,8 @@
 // v520 adds independent Natural Recovery resources and its persistent marker,
 // fixed Renki rewards, background resume repair, wall-default vector attacks,
 // and evidence-bound enemy Bot corpse investigation.
-const RUNTIME_RELEASE = "dva-warm-action-retention-v1";
-const CACHE_NAME = "dva-static-warm-action-retention-v1";
+const RUNTIME_RELEASE = "dva-bounded-shell-navigation-v1";
+const CACHE_NAME = "dva-static-bounded-shell-navigation-v1";
 const RUNTIME_RECOVERY_REVISION = "v591-movement-transport-resilience-1";
 // These constructors are required even before the corresponding effect is used.
 const BARRIER_BOOT_SHADER = "/barrier-pro-r07/barrier-pro-shader.wgsl";
@@ -1335,6 +1335,7 @@ async function matchNavigationShell() {
 }
 
 // Only exact, immutable Station resources may pass between these generations.
+const WARM_ACTION_PREDECESSOR = "dva-warm-action-retention-v1";
 const WARM_SCENE_PREDECESSOR = "dva-warm-scene-retention-v1";
 const STATION_CURRENT_PREDECESSOR = "dva-current-solo-boot-v1";
 const SOLO_PREVIOUS_FULL_RETAINED = "dva-solo-engine-retention-v1";
@@ -1342,6 +1343,7 @@ const BARRIER_PREVIOUS_FULL_RETAINED = "dva-barrier-shader-offline-v1";
 const RATIONAL_PREVIOUS_FULL_RETAINED = "dva-rational-offline-deps-v1";
 const STATION_PREVIOUS_FULL_RETAINED = "dva-station-wood-02318688-53f8c5cb-873d8668";
 const STATION_RETENTION_PREDECESSORS = [
+  ["dva-static-warm-action-retention-v1", WARM_ACTION_PREDECESSOR, true],
   ["dva-static-warm-scene-retention-v1", WARM_SCENE_PREDECESSOR, true],
   ["dva-static-current-solo-boot-v1", STATION_CURRENT_PREDECESSOR, true],
   ["dva-static-solo-engine-retention-v1", SOLO_PREVIOUS_FULL_RETAINED, true],
@@ -1576,7 +1578,8 @@ async function retainStationImmutable(cache, signal) {
       if (await cache.match(target) || signal.aborted) continue;
       for (const source of oldCaches) {
         if (signal.aborted) return;
-        if (source.release !== WARM_SCENE_PREDECESSOR && source.release !== STATION_CURRENT_PREDECESSOR && source.release !== SOLO_PREVIOUS_FULL_RETAINED &&
+        if (source.release !== WARM_ACTION_PREDECESSOR && source.release !== WARM_SCENE_PREDECESSOR &&
+            source.release !== STATION_CURRENT_PREDECESSOR && source.release !== SOLO_PREVIOUS_FULL_RETAINED &&
             source.release !== BARRIER_PREVIOUS_FULL_RETAINED &&
             source.release !== RATIONAL_PREVIOUS_FULL_RETAINED && source.release !== STATION_PREVIOUS_FULL_RETAINED) {
           if (source.release === "dva-station-corridors-optional-r3-f75adfe562df-4a2899b3e5f5" && !STATION_ARCHIVE4_MIGRATION_PATHS.has(entry.path)) continue;
@@ -1650,6 +1653,27 @@ function mayUseGameShellFallback(request, url) {
     (url.pathname === "/" || url.pathname === "/index.html");
 }
 
+const GAME_SHELL_NETWORK_GRACE_MS = 2500;
+let navigationSequence = 0;
+const latestNavigationSuccess = new Map();
+async function respondToGameNavigation(networkResult, request) {
+  // On a half-open connection the warm shell remains usable. Fast online
+  // navigation still wins, and the normal waitUntil handler refreshes a
+  // successful late network response for the next navigation.
+  let timer;
+  try {
+    const deadline = new Promise(resolve => {
+      timer = setTimeout(() => resolve(null), GAME_SHELL_NETWORK_GRACE_MS);
+    });
+    const first = await Promise.race([networkResult, deadline]);
+    if (first) return first;
+    const retained = (await matchRuntimeResponse(request)) || await matchNavigationShell();
+    return retained || await networkResult;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
@@ -1671,11 +1695,18 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  const gameplayNavigation = mayUseGameShellFallback(event.request, url);
+  const requestOrder = gameplayNavigation ? ++navigationSequence : 0;
   const networkResponse = fetch(event.request);
   event.waitUntil(networkResponse.then((response) => {
-    return response.ok ? commitRuntimeResponse(event.request, response.clone()) : undefined;
+    if (!response.ok) return;
+    if (gameplayNavigation) {
+      if ((latestNavigationSuccess.get(url.pathname) || 0) > requestOrder) return;
+      latestNavigationSuccess.set(url.pathname, requestOrder);
+    }
+    return commitRuntimeResponse(event.request, response.clone());
   }).catch(() => {}));
-  event.respondWith(networkResponse.then(async (response) => {
+  const responseResult = networkResponse.then(async (response) => {
     if (response.ok) return response;
     const exact = await matchRuntimeResponse(event.request);
     if (exact) return exact;
@@ -1686,5 +1717,7 @@ self.addEventListener("fetch", (event) => {
     if (exact) return exact;
     if (mayUseGameShellFallback(event.request, url)) return (await matchNavigationShell()) || Response.error();
     return Response.error();
-  }));
+  });
+  event.respondWith(gameplayNavigation
+    ? respondToGameNavigation(responseResult, event.request) : responseResult);
 });
