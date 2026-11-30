@@ -10206,8 +10206,14 @@ function tabletStickGeometryMatches(held, current) {
   return Boolean(held && current && held.canvas === current.canvas &&
     held.walking === current.walking && (!held.walking || (held.panelParent === current.panelParent &&
     tabletWalkingViewportMatches(held.viewport, current.viewport, held.rect, current.rect))) &&
-    current.rect.every((value, index) => (held.walking && index < 2) ||
-      Math.abs(value - held.rect[index]) <= 1));
+    current.rect.every((value, index) => {
+      if (held.walking && index < 2) return true;
+      // A live walking finger still uses the original anchor/size. A small
+      // local size settle doesn't alter that math. Panel ownership, viewport,
+      // pointer capture and targeting leases retain their earlier guards.
+      const tolerance = held.walking ? Math.max(1, Math.min(3, held.rect[index] * .04)) : 1;
+      return Math.abs(value - held.rect[index]) <= tolerance;
+    }));
 }
 
 function cancelTabletStickGeometryLease() {
