@@ -1441,7 +1441,7 @@
     }
     return Object.freeze({ prepare, record, get device() { return device; }, destroy() { destroyed = true; } });
   }
-  const api = Object.freeze({ create, ORDER, REQUIRED, supportsMatchUiVisibility: true, FIGHTER_EC_IMAGE_TERMINAL_R1: true, supportsStationAuthoredFacilityE: true });
+  const api = Object.freeze({ create, ORDER, REQUIRED, supportsMatchUiVisibility: true, FIGHTER_EC_IMAGE_TERMINAL_R1: true, supportsStationAuthoredFacilityE: true, supportsLegacyRationalE: true });
   root.DvaWebGPUMainScene = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : window);

@@ -22851,6 +22851,18 @@ function powerCabinetOutsideViewport(spec, passType, camera, zoom, viewport) {
 // detectMagicEffects writes these clock fields only when the source's actor
 // existed at receipt. Do not silently switch that bound source to wall time if
 // its actor disappears; an originally unbound world effect keeps its fallback.
+// Keep the exact event contract available even if an old offline shell
+// cannot load the newer effect provider. Malformed inputs remain strict.
+function isCanonicalRationalWaiverSource(effect, actor) {
+  return Boolean(effect?.type==='action-rational-free' && /^magic_[0-9a-f]{12}$/.test(effect.id||'') &&
+    typeof effect.playerId==='string' && effect.playerId && actor?.id===effect.playerId &&
+    [effect.x,effect.y].every(Number.isSafeInteger) && Number.isFinite(effect.startedAt) &&
+    Number.isSafeInteger(effect.at) && effect.at>0 && effect.radius===145 &&
+    effect.duration===1200 && effect.durationMs===0 && effect.markerCount===1 &&
+    ['targetId','objectId','viewerId','variant','mode','effectKind','completionKind'].every(key=>effect[key]==='') &&
+    effect.targetX===null && effect.targetY===null);
+}
+
 // Recognize the two known IDs before interpreting their type or kind. Invalid
 // metadata must reach strict validation before any other provider/suppression.
 const UNPORTED_STATION_CLIPPABLE_USE = Object.freeze({
@@ -23213,20 +23225,34 @@ function captureWebGPUMainAppLateMagicScene(data = state.data, viewport, camera,
       unsupported.push({ index, type, id: effect.id, reason: 'legacy-hydration-origin-unavailable' }); continue;
     }
     if (type === 'action-rational-free') {
-      const api=window.DvaWebGPULegacyRationalE;
       const actor=data.players?.find(row=>row.id===effect.playerId);
+      if (!isCanonicalRationalWaiverSource(effect, actor)) {
+        unsupported.push({index,type,id:effect.id,reason:'legacy-rational-source-invalid'});continue;
+      }
+      if(now<effect.startedAt||now>=effect.startedAt+effect.duration){
+        omitted.push({effectId:effect.id,reason:now<effect.startedAt?'not-started':'expired'});
+        continue;
+      }
+      const api=window.DvaWebGPULegacyRationalE;
+      if(!api||window.DvaWebGPUMainScene?.supportsLegacyRationalE!==true){
+        // Preserve old-scene compatibility. This is an exact source and an
+        // explicitly undrawn visual, not an error or a successful E receipt.
+        deferredVisible.push({effectId:effect.id,reason:'no-complete-webgpu-effect-port'});
+        continue;
+      }
       let planned;
-      try {
-        if(!api) throw new Error('Rational E module missing');
-        planned=api.plan({effect,actor,now,wallNow,camera,zoom,viewport,reducedMotion});
-      } catch (_) { unsupported.push({index,type,id:effect.id,reason:'legacy-rational-source-invalid'});continue; }
+      try {planned=api.plan({effect,actor,now,wallNow,camera,zoom,viewport,reducedMotion});}
+      catch (_) {unsupported.push({index,type,id:effect.id,reason:'legacy-rational-source-invalid'});continue;}
       if(!planned){
         omitted.push({effectId:effect.id,reason:now<effect.startedAt?'not-started':'expired'});
         continue;
       }
       const source=state.textures.alchemyEffectTextures?.[2];
       if(planned.work&&!api.matchesImage(source)) {
-        unsupported.push({index,type,id:effect.id,reason:'legacy-rational-original-image-pending'});continue;
+        if(source?.complete&&source.naturalWidth>0)
+          unsupported.push({index,type,id:effect.id,reason:'legacy-rational-original-image-invalid'});
+        else deferredVisible.push({effectId:effect.id,reason:'no-complete-webgpu-effect-port'});
+        continue;
       }
       events.push({type:'legacyRationalE',effectId:String(effect.id),input:{effect,planned,
         sourceFields:Object.freeze(Object.fromEntries(['id','type','playerId','x','y','radius','startedAt','duration','at',
@@ -35755,7 +35781,7 @@ function showToast(message) {
 
 function registerServiceWorker() {
   if (!("serviceWorker" in navigator) || location.protocol === "file:" || /(^|\.)plicy\.net$/i.test(location.hostname)) return;
-  navigator.serviceWorker.register(new URL("sw.js?v=mystery-box-start-clock-r1-grenades-dom-r1&cleanup=canvas2d-invention-leaf-r1&opfocus=escape-r2&keyreturn=focus-r1&endedmove=guard-r1&soloroute=owner-r1&exitfeedback=notice-r1&axstatus=retired-match-r1&boximage=retry-r1&drawaudio=sunbeam-r1&startowner=deadline-r3&facility=required-current-r3&foreground=typed-state-r1&operator=selection-owner-r2&fullcanvas=match-ui-r1&fieldUi=field-ui-persistent-forward-20261126&boxAcquisitionRect=box-acquisition-rect-forward-20261126-1312-r1&titleCloseTab=title-close-tab-forward-20261126-1312-r1&keybindQueuedStop=keybind-queued-stop-forward-20261126-1322-r1&gravityMapOwner=gravity-map-owner-forward-20261126-1322-r1&boxCueTransport=box-cue-transport-forward-20261126-1322-r1&lootCueTransport=loot-cue-transport-forward-20261126-1332-r1&slashEventDedup=slash-event-dedup-forward-20261126-1332-r1&itemCueTransport=item-cue-transport-forward-20261126-1342-r1&secondTouchDodge=second-touch-dodge-forward-20261126-1342-r1&unifiedPanel=one-match-panel-forward-20261126-1349&selectedWeaponShortcut=selected-weapon-shortcut-forward-20261126-1357-r1&onePagePanel=single-page-panel-forward-20261126-1407&onePageReady=one-page-ready-forward-20261126-1412&dedicatedShopMobile=dedicated-shop-mobile-forward-20261126-1423&isolatedShopKeyboard=isolated-shop-keyboard-forward-20261126-1432&creditCueAfterDock=credit-cue-after-dock-forward-20261126-1432&weaponPanelOwner=weapon-panel-owner-forward-20261126-1432&freshWasdKeydown=fresh-wasd-keydown-forward-20261126-1442&secondaryMapClose=secondary-map-close-forward-20261126-1449&ownedMysteryBoxDedup=owned-mystery-box-dedup-forward-20261126-1510&widePanelControlTarget=wide-panel-control-target-forward-20261126-1517&selfHealAudioRate=self-heal-audio-rate-forward-20261126-1522&backgroundOwnedStop=background-owned-stop-forward-20261126-1538&renderRecoveryLayer=render-recovery-layer-forward-20261126-1550&offlineSoloReloadNotice=offline-solo-reload-notice-forward-20261126-1551&fighterEcTerminal=fighter-ec-terminal-forward-20261126-1650&fighterEcFullCanvas=fighter-ec-fullcanvas-forward-20261126-1716&ipadAutoFullscreen=ipad-auto-fullscreen-optout-forward-20261126-1937&launcherStrictTouchC195=launcher-strict-touch-c195-forward-20261126-1942&tabletWalkingQuarterJitterB3=tablet-walking-quarter-jitter-b3-forward-20261126-1955&boxAtlasTerminalOwned=box-atlas-terminal-owned-forward-20261126-2002-r1", document.baseURI)).then(async (registration) => {
+  navigator.serviceWorker.register(new URL("sw.js?v=mystery-box-start-clock-r1-grenades-dom-r1&cleanup=canvas2d-invention-leaf-r1&opfocus=escape-r2&keyreturn=focus-r1&endedmove=guard-r1&soloroute=owner-r1&exitfeedback=notice-r1&axstatus=retired-match-r1&boximage=retry-r1&drawaudio=sunbeam-r1&startowner=deadline-r3&facility=required-current-r3&foreground=typed-state-r1&operator=selection-owner-r2&fullcanvas=match-ui-r1&fieldUi=field-ui-persistent-forward-20261126&boxAcquisitionRect=box-acquisition-rect-forward-20261126-1312-r1&titleCloseTab=title-close-tab-forward-20261126-1312-r1&keybindQueuedStop=keybind-queued-stop-forward-20261126-1322-r1&gravityMapOwner=gravity-map-owner-forward-20261126-1322-r1&boxCueTransport=box-cue-transport-forward-20261126-1322-r1&lootCueTransport=loot-cue-transport-forward-20261126-1332-r1&slashEventDedup=slash-event-dedup-forward-20261126-1332-r1&itemCueTransport=item-cue-transport-forward-20261126-1342-r1&secondTouchDodge=second-touch-dodge-forward-20261126-1342-r1&unifiedPanel=one-match-panel-forward-20261126-1349&selectedWeaponShortcut=selected-weapon-shortcut-forward-20261126-1357-r1&onePagePanel=single-page-panel-forward-20261126-1407&onePageReady=one-page-ready-forward-20261126-1412&dedicatedShopMobile=dedicated-shop-mobile-forward-20261126-1423&isolatedShopKeyboard=isolated-shop-keyboard-forward-20261126-1432&creditCueAfterDock=credit-cue-after-dock-forward-20261126-1432&weaponPanelOwner=weapon-panel-owner-forward-20261126-1432&freshWasdKeydown=fresh-wasd-keydown-forward-20261126-1442&secondaryMapClose=secondary-map-close-forward-20261126-1449&ownedMysteryBoxDedup=owned-mystery-box-dedup-forward-20261126-1510&widePanelControlTarget=wide-panel-control-target-forward-20261126-1517&selfHealAudioRate=self-heal-audio-rate-forward-20261126-1522&backgroundOwnedStop=background-owned-stop-forward-20261126-1538&renderRecoveryLayer=render-recovery-layer-forward-20261126-1550&offlineSoloReloadNotice=offline-solo-reload-notice-forward-20261126-1551&fighterEcTerminal=fighter-ec-terminal-forward-20261126-1650&fighterEcFullCanvas=fighter-ec-fullcanvas-forward-20261126-1716&ipadAutoFullscreen=ipad-auto-fullscreen-optout-forward-20261126-1937&launcherStrictTouchC195=launcher-strict-touch-c195-forward-20261126-1942&tabletWalkingQuarterJitterB3=tablet-walking-quarter-jitter-b3-forward-20261126-1955&boxAtlasTerminalOwned=box-atlas-terminal-owned-forward-20261126-2002-r1&rationalOffline=owned-dependencies-v1", document.baseURI)).then(async (registration) => {
     // Ask for the current release immediately. The release-scoped worker
     // cache keeps a previous controller from supplying a mixed runtime while
     // the update is being installed.
