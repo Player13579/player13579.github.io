@@ -5,8 +5,8 @@
 // v520 adds independent Natural Recovery resources and its persistent marker,
 // fixed Renki rewards, background resume repair, wall-default vector attacks,
 // and evidence-bound enemy Bot corpse investigation.
-const RUNTIME_RELEASE = "dva-bounded-shell-navigation-v1";
-const CACHE_NAME = "dva-static-bounded-shell-navigation-v1";
+const RUNTIME_RELEASE = "dva-warm-focus-retention-v1";
+const CACHE_NAME = "dva-static-warm-focus-retention-v1";
 const RUNTIME_RECOVERY_REVISION = "v591-movement-transport-resilience-1";
 // These constructors are required even before the corresponding effect is used.
 const BARRIER_BOOT_SHADER = "/barrier-pro-r07/barrier-pro-shader.wgsl";
@@ -1079,7 +1079,23 @@ const WARM_ACTION_ART = Object.freeze([
     "mime": "image/png"
   }
 ]);
+// Preserve two already cached exact focus sheets, never add them to precache.
+const WARM_FOCUS_ART = Object.freeze([
+  {
+    "path": "/assets/generated/physical-motion-male-bot-focus-v465-webgpu-alpha-v1.png",
+    "bytes": 1220306,
+    "sha256": "e3c96c1b719d56ca8c210e11f2cef5f359ad9075b2b50f8c3e63eef3c04a85d0",
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/generated/physical-motion-white-hood-focus-v483-webgpu-alpha-v1.png",
+    "bytes": 935358,
+    "sha256": "c9e59418823a1fc963935cdd7de7d7260fc136fe74f89656b97c0025a9c2b07a",
+    "mime": "image/png"
+  }
+]);
 const WARM_SCENE_RETENTION = Object.freeze([
+  ...WARM_FOCUS_ART,
   ...WARM_ACTION_ART,
   {
     "path": "/assets/generated/male-back-walk-v793.png",
@@ -1335,6 +1351,7 @@ async function matchNavigationShell() {
 }
 
 // Only exact, immutable Station resources may pass between these generations.
+const BOUNDED_SHELL_PREDECESSOR = "dva-bounded-shell-navigation-v1";
 const WARM_ACTION_PREDECESSOR = "dva-warm-action-retention-v1";
 const WARM_SCENE_PREDECESSOR = "dva-warm-scene-retention-v1";
 const STATION_CURRENT_PREDECESSOR = "dva-current-solo-boot-v1";
@@ -1343,6 +1360,7 @@ const BARRIER_PREVIOUS_FULL_RETAINED = "dva-barrier-shader-offline-v1";
 const RATIONAL_PREVIOUS_FULL_RETAINED = "dva-rational-offline-deps-v1";
 const STATION_PREVIOUS_FULL_RETAINED = "dva-station-wood-02318688-53f8c5cb-873d8668";
 const STATION_RETENTION_PREDECESSORS = [
+  ["dva-static-bounded-shell-navigation-v1", BOUNDED_SHELL_PREDECESSOR, true],
   ["dva-static-warm-action-retention-v1", WARM_ACTION_PREDECESSOR, true],
   ["dva-static-warm-scene-retention-v1", WARM_SCENE_PREDECESSOR, true],
   ["dva-static-current-solo-boot-v1", STATION_CURRENT_PREDECESSOR, true],
@@ -1578,7 +1596,7 @@ async function retainStationImmutable(cache, signal) {
       if (await cache.match(target) || signal.aborted) continue;
       for (const source of oldCaches) {
         if (signal.aborted) return;
-        if (source.release !== WARM_ACTION_PREDECESSOR && source.release !== WARM_SCENE_PREDECESSOR &&
+        if (source.release !== BOUNDED_SHELL_PREDECESSOR && source.release !== WARM_ACTION_PREDECESSOR && source.release !== WARM_SCENE_PREDECESSOR &&
             source.release !== STATION_CURRENT_PREDECESSOR && source.release !== SOLO_PREVIOUS_FULL_RETAINED &&
             source.release !== BARRIER_PREVIOUS_FULL_RETAINED &&
             source.release !== RATIONAL_PREVIOUS_FULL_RETAINED && source.release !== STATION_PREVIOUS_FULL_RETAINED) {
