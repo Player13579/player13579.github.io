@@ -116,6 +116,25 @@ struct Vertex { @builtin(position) position: vec4f, @location(0) uv: vec2f,
     const module = device.createShaderModule({ label: 'DVA ordered primitives', code: shader });
     const sampler = device.createSampler({ magFilter: 'linear', minFilter: 'linear', addressModeU: 'clamp-to-edge', addressModeV: 'clamp-to-edge' });
     const pipelines = new Map();
+    // Group 1 only depends on an immutable native texture/view, the
+    // renderer's sampler and one pipeline layout. Group 0 remains batch-local.
+    let ownedTextureViews = new WeakMap();
+    let ownedTextureBindings = new WeakMap();
+    function ownedSpriteBinding(texture, material) {
+      if (typeof root.GPUTexture !== 'function' || !(texture instanceof root.GPUTexture)) return null;
+      let bindings = ownedTextureBindings.get(texture);
+      if (!bindings) ownedTextureBindings.set(texture, bindings = new Map());
+      let group = bindings.get(material);
+      if (!group) {
+        let view = ownedTextureViews.get(texture);
+        if (!view) ownedTextureViews.set(texture, view = texture.createView());
+        group = device.createBindGroup({ layout: material.getBindGroupLayout(1), entries: [
+          { binding: 0, resource: view }, { binding: 1, resource: sampler }
+        ] });
+        bindings.set(material, group);
+      }
+      return group;
+    }
     let destroyed = false;
     function pipeline(kind, mode) {
       const key = `${kind}:${mode}`;
@@ -247,14 +266,17 @@ struct Vertex { @builtin(position) position: vec4f, @location(0) uv: vec2f,
               let materialGroups = spriteGroups?.get(material);
               let spriteGroup = materialGroups?.get(texture);
               if (!spriteGroup) {
-                let textureView = spriteViews?.get(texture);
-                if (!textureView) {
-                  textureView = typeof texture.createView === 'function' ? texture.createView() : texture;
-                  spriteViews?.set(texture, textureView);
+                if (spriteGroups) spriteGroup = ownedSpriteBinding(texture, material);
+                if (!spriteGroup) {
+                  let textureView = spriteViews?.get(texture);
+                  if (!textureView) {
+                    textureView = typeof texture.createView === 'function' ? texture.createView() : texture;
+                    spriteViews?.set(texture, textureView);
+                  }
+                  spriteGroup = device.createBindGroup({ layout: material.getBindGroupLayout(1), entries: [
+                    { binding: 0, resource: textureView }, { binding: 1, resource: sampler }
+                  ] });
                 }
-                spriteGroup = device.createBindGroup({ layout: material.getBindGroupLayout(1), entries: [
-                  { binding: 0, resource: textureView }, { binding: 1, resource: sampler }
-                ] });
                 if (spriteGroups) {
                   if (!materialGroups) spriteGroups.set(material, materialGroups = new Map());
                   materialGroups.set(texture, spriteGroup);
@@ -303,7 +325,11 @@ struct Vertex { @builtin(position) position: vec4f, @location(0) uv: vec2f,
       });
       return batch;
     }
-    return Object.freeze({ createBatch, createFrameViewScope, get shader() { return shader; }, destroy() { destroyed = true; } });
+    return Object.freeze({ createBatch, createFrameViewScope, get shader() { return shader; }, destroy() {
+      destroyed = true;
+      ownedTextureBindings = new WeakMap();
+      ownedTextureViews = new WeakMap();
+    } });
   }
   const api = Object.freeze({ create, shader });
   root.DvaWebGPUPrimitives = api;
