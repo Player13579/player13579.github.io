@@ -2665,7 +2665,8 @@ const webgpuMainApp = { driver: null, startPending: null, mapId: null,
   submittedFrame: null, submittedSunbeamHands: new Map(),
   requestSerial: 0, lastSoundRequestSerial: 0,
   acquisitionCanvas: null, startToken: null,
-  unstableLayoutRetryTimer: null, unstableLayoutRetryGeneration: -1 };
+  unstableLayoutRetryTimer: null, unstableLayoutRetryGeneration: -1,
+  recoveredDeviceLossSession: null };
 let webgpuRetainedHeadMarkerFailureDetails = [];
 const webgpuStartupTiming = { nextAttemptId: 0, current: null, playClickedAtMs: null,
   firstPumpAfterPlayAtMs: null, preDriver: null };
@@ -20632,6 +20633,23 @@ function stopMovementForVisibleRendererFailure(owner) {
 function setWebGPUMainFailure(error, recoveryHint = "") {
   if (webgpuMainApp.failed) return;
   const movementStopOwner = visibleRendererMovementStopOwner();
+  const session = state.roomSessionGeneration;
+  // Retry only a native non-deliberate device loss after this session has a
+  // visible owned frame. Startup, validation errors and a second loss still
+  // show the existing terminal diagnostic. Do not reload or reset the room.
+  if (error?.code === 'DVA_WEBGPU_TRANSIENT_DEVICE_LOST' &&
+      movementStopOwner && !webgpuMainApp.startPending &&
+      state.data?.phase === 'playing' &&
+      webgpuMainApp.recoveredDeviceLossSession !== session) {
+    webgpuMainApp.recoveredDeviceLossSession = session;
+    try {
+      stopWebGPUMainPresentationWatchdog();
+      try { stopMovementForVisibleRendererFailure(movementStopOwner); } catch (_) {}
+      suspendWebGPUMainAppDriver({ destroy: true });
+      setWebGPUMainPendingDiagnostic('driver:recovering-device-loss');
+      return;
+    } catch (_) { /* Use the original terminal error if recovery cannot start. */ }
+  }
   const message = error?.message || String(error);
   // Preserve the original gate and source gap before suspension erases them.
   // Diagnostic UI failure must never interrupt renderer cancellation.

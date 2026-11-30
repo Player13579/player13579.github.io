@@ -89,7 +89,12 @@
     }
     device.addEventListener?.('uncapturederror', onUncapturedError);
     device.lost.then(
-      info => stop(info?.message || 'WebGPU device lost', true),
+      info => {
+        const error = new Error(info?.message || 'WebGPU device lost');
+        // Only a fulfilled native lost signal can carry this machine tag.
+        if (info?.reason === 'unknown') error.code = 'DVA_WEBGPU_TRANSIENT_DEVICE_LOST';
+        stop(error, true);
+      },
       error => stop(error || 'WebGPU device lost', true)
     );
 
