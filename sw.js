@@ -5,11 +5,15 @@
 // v520 adds independent Natural Recovery resources and its persistent marker,
 // fixed Renki rewards, background resume repair, wall-default vector attacks,
 // and evidence-bound enemy Bot corpse investigation.
-const RUNTIME_RELEASE = "dva-rational-offline-deps-v1";
-const CACHE_NAME = "dva-static-rational-offline-deps-v1";
+const RUNTIME_RELEASE = "dva-barrier-shader-offline-v1";
+const CACHE_NAME = "dva-static-barrier-shader-offline-v1";
 const RUNTIME_RECOVERY_REVISION = "v591-movement-transport-resilience-1";
 // These constructors are required even before the corresponding effect is used.
+const BARRIER_BOOT_SHADER = "/barrier-pro-r07/barrier-pro-shader.wgsl";
+const BARRIER_BOOT_SHADER_SIZE = 9859;
+const BARRIER_BOOT_SHADER_SHA256 = "098abc2c5f532fc6d4929eef706d7465ac0a39cd8417a953196e783b0af4de45";
 const REQUIRED_RENDER_BOOT_ADDITIONS = Object.freeze([
+  BARRIER_BOOT_SHADER,
   "/webgpu-gunner-shot-e.js",
   "/webgpu-taser-headshot-e.js",
   "/webgpu-barrier-pro-r07-game.js",
@@ -1033,6 +1037,27 @@ function installCacheKey(asset) {
   return `${versioned.pathname}${versioned.search}`;
 }
 
+async function validBarrierBootShader(response) {
+  if (response?.status !== 200) return false;
+  const reader = response.clone().body?.getReader();
+  if (!reader) return false;
+  const bytes = new Uint8Array(BARRIER_BOOT_SHADER_SIZE);
+  let offset = 0;
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    if (offset + value.byteLength > bytes.byteLength) {
+      void reader.cancel().catch(() => {});
+      return false;
+    }
+    bytes.set(value, offset);
+    offset += value.byteLength;
+  }
+  if (offset !== bytes.byteLength) return false;
+  const digest = await self.crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("") === BARRIER_BOOT_SHADER_SHA256;
+}
+
 async function cacheBootCriticalAssets(cache) {
   const assets = [...BOOT_CRITICAL_ASSETS].map(installCacheKey);
   const unavailable = [];
@@ -1042,7 +1067,7 @@ async function cacheBootCriticalAssets(cache) {
       const asset = assets[cursor++];
       try {
         const response = await fetch(asset, { cache: "reload" });
-        if (response.status === 200) {
+        if (response.status === 200 && (!asset.startsWith(BARRIER_BOOT_SHADER + "?") || await validBarrierBootShader(response))) {
           await cache.put(asset, response);
           continue;
         }
@@ -1051,7 +1076,7 @@ async function cacheBootCriticalAssets(cache) {
       }
       try {
         const cached = await cache.match(asset);
-        if (cached?.status === 200) continue;
+        if (cached?.status === 200 && (!asset.startsWith(BARRIER_BOOT_SHADER + "?") || await validBarrierBootShader(cached))) continue;
       } catch {}
       unavailable.push(asset);
     }
@@ -1123,9 +1148,11 @@ async function matchNavigationShell() {
 }
 
 // Only exact, immutable Station resources may pass between these generations.
-const STATION_CURRENT_PREDECESSOR = "dva-station-wood-02318688-53f8c5cb-873d8668";
+const STATION_CURRENT_PREDECESSOR = "dva-rational-offline-deps-v1";
+const STATION_PREVIOUS_FULL_RETAINED = "dva-station-wood-02318688-53f8c5cb-873d8668";
 const STATION_RETENTION_PREDECESSORS = [
-  ["dva-static-station-wood-02318688-53f8c5cb-873d8668", STATION_CURRENT_PREDECESSOR, true],
+  ["dva-static-rational-offline-deps-v1", STATION_CURRENT_PREDECESSOR, true],
+  ["dva-static-station-wood-02318688-53f8c5cb-873d8668", STATION_PREVIOUS_FULL_RETAINED, true],
   ["dva-static-station-a07-oak-68402c47fd0b", "dva-station-a07-oak-68402c47fd0b", true],
   ["dva-static-station-reactor-silver-oak-b34c8a43678a", "dva-station-reactor-silver-oak-b34c8a43678a", true],
   ["dva-static-station-comms-fiber-894608b22838", "dva-station-comms-fiber-894608b22838", true],
@@ -1340,7 +1367,7 @@ async function retainStationImmutable(cache, signal) {
       if (await cache.match(target) || signal.aborted) continue;
       for (const source of oldCaches) {
         if (signal.aborted) return;
-        if (source.release !== STATION_CURRENT_PREDECESSOR) {
+        if (source.release !== STATION_CURRENT_PREDECESSOR && source.release !== STATION_PREVIOUS_FULL_RETAINED) {
           if (source.release === "dva-station-corridors-optional-r3-f75adfe562df-4a2899b3e5f5" && !STATION_ARCHIVE4_MIGRATION_PATHS.has(entry.path)) continue;
           if (entry.cafeteriaCork && source.release !== "dva-station-a07-oak-68402c47fd0b" && source.release !== "dva-station-reactor-silver-oak-b34c8a43678a" && source.release !== "dva-station-comms-fiber-894608b22838" && source.release !== "dva-station-security-cork-c343330aab34" && source.release !== "dva-station-cafeteria-cork-191190b0e906") continue;
           if (entry.securityCork && source.release !== "dva-station-a07-oak-68402c47fd0b" && source.release !== "dva-station-reactor-silver-oak-b34c8a43678a" && source.release !== "dva-station-comms-fiber-894608b22838" && source.release !== "dva-station-security-cork-c343330aab34") continue;
@@ -1419,6 +1446,19 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   // Range responses are partial representations: bypass the full-resource cache key.
   if (event.request.headers.has("range")) { event.respondWith(fetch(event.request)); return; }
+
+  if (url.pathname === BARRIER_BOOT_SHADER) {
+    // This renderer and shader are deployed together. Never replace the
+    // compiled source of a retained release with a partial deployment body.
+    event.respondWith((async () => {
+      const cached = await matchRuntimeResponse(event.request);
+      if (cached) return cached;
+      const response = await fetch(event.request);
+      if (await validBarrierBootShader(response)) return response;
+      return new Response("DVA barrier shader unavailable", { status: 503 });
+    })());
+    return;
+  }
 
   const networkResponse = fetch(event.request);
   event.waitUntil(networkResponse.then((response) => {
