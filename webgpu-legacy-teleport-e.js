@@ -183,6 +183,21 @@ function glyphScissor(values,width,height){
  const endX=Math.max(0,Math.min(width,Math.ceil(cx+rx))),endY=Math.max(0,Math.min(height,Math.ceil(cy+ry)));
  return [x,y,Math.max(0,endX-x),Math.max(0,endY-y)];
 }
+// Bounding boxes for internal raster work only. Public support is still full MAIN.
+function unionClip(a,b){
+ if(!a[2]||!a[3])return b;
+ if(!b[2]||!b[3])return a;
+ const x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]);
+ return [x,y,Math.max(a[0]+a[2],b[0]+b[2])-x,Math.max(a[1]+a[3],b[1]+b[3])-y];
+}
+function paddedClipToMain(rect,row){
+ if(!rect[2]||!rect[3])return [0,0,0,0];
+ const x=Math.min(row.width,Math.max(0,rect[0]-row.padX));
+ const y=Math.min(row.height,Math.max(0,rect[1]-row.padY));
+ const r=Math.min(row.width,Math.max(0,rect[0]+rect[2]-row.padX));
+ const b=Math.min(row.height,Math.max(0,rect[1]+rect[3]-row.padY));
+ return [x,y,Math.max(0,r-x),Math.max(0,b-y)];
+}
 function create({frameOwner}={}){
  if(frameOwner?.state!=='ready'||!frameOwner.device?.createTexture||!frameOwner.own||!frameOwner.release)throw new TypeError('Legacy teleport needs shared frame owner');
  const device=frameOwner.device,format=frameOwner.format,owned=[],slots=[],indices=new WeakMap();let destroyed=false,material=null,backing=null,scratch=null;
@@ -251,15 +266,19 @@ function create({frameOwner}={}){
     const source=axis===0?(j===3?tex[1]:tex[0]):tex[6];const dest=axis===0?tex[6]:tex[blurred[j]];
     const group=device.createBindGroup({layout:blurPipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer}},{binding:1,resource:source},{binding:2,resource:sampler}]});jobs.push({group,dest,clip});
    }});
+   const rawClip=unionClip(textureClip,glyphClip);
+   let finalPadded=rawClip;
+   for(let i=1;i<jobs.length;i+=2)finalPadded=unionClip(finalPadded,jobs[i].clip);
+   const finalClip=paddedClipToMain(finalPadded,row);
    const finalGroup=device.createBindGroup({layout:finalPipe.getBindGroupLayout(0),entries:[...[0,2,3,4,1,5].map((n,binding)=>({binding,resource:tex[n]})),{binding:6,resource:{buffer:row.finalOffset}}]});
    frame.stage(`world:legacy-teleport:${planned.effectId}:${layer.layer}`);
    frame.addEncoder({label:`DVA legacy teleport ${planned.effectId}/${layer.layer}`,reads:[],writes:[target],encode(encoder,info){
     if(info.device!==device||info.format!==format||info.size(target).width!==bounds.width||info.size(target).height!==bounds.height)throw new Error('Legacy teleport stale target');
     const draw=(pipeline,group,attachments,label,clip=null)=>{const pass=encoder.beginRenderPass({label,colorAttachments:attachments});try{pass.setPipeline(pipeline);pass.setBindGroup(0,group);if(clip)pass.setScissorRect(...clip);pass.draw(3);}finally{pass.end();}};
     const clear=view=>({view,loadOp:'clear',storeOp:'store',clearValue:{r:0,g:0,b:0,a:0}});
-    draw(rawPipe,rawGroup,[clear(tex[0]),clear(tex[1])],'Legacy teleport source + glyph');
+    draw(rawPipe,rawGroup,[clear(tex[0]),clear(tex[1])],'Legacy teleport source + glyph',rawClip);
     for(const job of jobs)draw(blurPipe,job.group,[clear(job.dest)],'Legacy finite Gaussian',job.clip);
-    draw(finalPipe,finalGroup,[{view:info.view(target),loadOp:'load',storeOp:'store'}],'Legacy teleport additive');
+    draw(finalPipe,finalGroup,[{view:info.view(target),loadOp:'load',storeOp:'store'}],'Legacy teleport additive',finalClip);
    }});
   }
   return Object.freeze({effectId:planned.effectId,type:planned.type,variant:planned.variant,drawn:true,support:bounds});
