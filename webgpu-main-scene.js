@@ -234,7 +234,7 @@
         if (keys.length !== 2 || keys[0] !== 'effectId' || keys[1] !== 'reason' ||
             !positions.has(id) || owned.has(id) ||
             !['no-complete-webgpu-effect-port', 'sunbeam-adoption-withdrawn',
-              'fighter-ec-image-pending', 'fighter-ec-image-terminal']
+              'fighter-ec-image-pending', 'fighter-ec-image-terminal', 'station-facility-original-image-pending']
               .includes(receipt.reason) ||
             retained.has(id) || visibleEmp.has(id) || visibleSpecialAmmo.has(id))
           throw new Error(`Invalid deferred visible magic ownership: ${id}`);
@@ -359,6 +359,12 @@
               !Number.isSafeInteger(input.materialGeneration) || !input.sourceFields ||
               Object.keys(input.sourceFields).some(key=>!Object.is(effect[key],input.sourceFields[key])))
             throw new TypeError(`Legacy hydration ${id} requires exact source and current shared material`);
+        } else if (event?.type === 'stationAuthoredFacilityE') {
+          const input=event.input,effect=input?.effect,plan=input?.planned;
+          if(typeof passes.stationAuthoredFacilityE?.record!=='function'||effect?.id!==id||
+             plan?.effectId!==id||plan.objectId!==effect.objectId||!plan.support||input.prepared?.device!==device||
+             !input.sourceFields||Object.keys(input.sourceFields).some(key=>!Object.is(effect[key],input.sourceFields[key])))
+            throw new TypeError(`Station facility ${id} requires exact source and current provider`);
         } else if (event?.type === 'legacyRationalE') {
           const input=event.input,effect=input?.effect,plan=input?.planned;
           if(typeof passes.legacyRationalE?.record!=='function'||effect?.id!==id||effect.type!=='action-rational-free'||
@@ -1096,6 +1102,11 @@
                   planned:event.input.planned,prepared:event.input.prepared})===true){
               nonvisualHydrationClipReceipts.push(outcome);
             }else throw new Error(`Legacy hydration ${event.effectId} lacks exact drawn or outside-quad ownership`);
+          } else if (event.type === 'stationAuthoredFacilityE') {
+            const result=need('stationAuthoredFacilityE','record').record({frame,target,viewport,
+              planned:event.input.planned,prepared:event.input.prepared});
+            if(result?.effectId!==event.effectId||result.objectId!==event.input.effect.objectId||result.drawn!==true)
+              throw new Error(`Station facility ${event.effectId} not fully claimed`);
           } else if (event.type === 'legacyRationalE') {
             const outcome=need('legacyRationalE','record').record({frame,target,viewport,
               planned:event.input.planned,prepared:event.input.prepared});
@@ -1430,7 +1441,7 @@
     }
     return Object.freeze({ prepare, record, get device() { return device; }, destroy() { destroyed = true; } });
   }
-  const api = Object.freeze({ create, ORDER, REQUIRED, supportsMatchUiVisibility: true, FIGHTER_EC_IMAGE_TERMINAL_R1: true });
+  const api = Object.freeze({ create, ORDER, REQUIRED, supportsMatchUiVisibility: true, FIGHTER_EC_IMAGE_TERMINAL_R1: true, supportsStationAuthoredFacilityE: true });
   root.DvaWebGPUMainScene = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : window);

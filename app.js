@@ -24690,6 +24690,32 @@ function captureWebGPUMainAppLateMagicScene(data = state.data, viewport, camera,
       omitted.push({ effectId: effect.id, reason: "owned-or-suppressed-field-visual" });
       continue;
     }
+    const stationFacilityAPI=window.DvaWebGPUMainScene?.supportsStationAuthoredFacilityE===true
+      ? window.DvaWebGPUStationAuthoredFacilityE : null;
+    if (stationFacilityAPI?.matches(effect,data)) {
+      const planned=stationFacilityAPI.plan({effect,data,camera,zoom,viewport,now,wallNow,reducedMotion});
+      if(!planned?.support) {
+        omitted.push({effectId:effect.id,reason:planned?'exact-station-facility-outside-viewport':
+          now<effect.startedAt?'not-started':'expired'});
+        continue;
+      }
+      const source=dedicatedMapObjectEffectTexture(effect.effectKind,effect.type.slice(7));
+      if (!stationFacilityAPI.imageMatches(source,planned.texture)) {
+        if(source?.complete&&source.naturalWidth>0) {
+          unsupported.push({index,type,id:effect.id,reason:'station-facility-original-image-invalid'});
+        } else {
+          // An optional unavailable authored PNG must not block the base
+          // frame; keep the valid visual pending, never claim it was drawn.
+          deferredVisible.push({effectId:effect.id,reason:'station-facility-original-image-pending'});
+        }
+        continue;
+      }
+      events.push({type:'stationAuthoredFacilityE',effectId:String(effect.id),input:{effect,planned,
+        sourceFields:Object.freeze(Object.fromEntries(['id','type','objectId','effectKind','objectCausalId','playerId','x','y','radius',
+          'startedAt','duration','at','eClockStartedAt','eClockRoomId','durationMs','targetId','targetX','targetY',
+          'viewerId','markerCount','variant','mode','completionKind'].map(key=>[key,effect[key]])))}});
+      continue;
+    }
     if (exactStationObjectUseOutside(effect,data,camera,zoom,viewport)) {
       omitted.push({effectId:effect.id,reason:'exact-unported-station-use-outside-viewport'});
       continue;
@@ -30375,7 +30401,7 @@ function captureWebGPUMainAppWorldCandidate(data = state.data, viewport,
   });
   const legacyHydrationSources = late.stage.events.filter(event => event.type === 'legacyHydrationE')
     .map(event => ({ effect: event.input.effect, fields: event.input.sourceFields, origin: event.input.origin }));
-  const legacyTeleportSources = late.stage.events.filter(event => ['legacyTeleportE','legacyRationalE'].includes(event.type))
+  const legacyTeleportSources = late.stage.events.filter(event => ['legacyTeleportE','legacyRationalE','stationAuthoredFacilityE'].includes(event.type))
     .map(event => ({ effect: event.input.effect, fields: event.input.sourceFields }));
   const specialAmmoSources = late.stage.events.filter(event =>
     event.type === 'specialAmmoEffect').map(event => {
@@ -30720,6 +30746,7 @@ async function prepareWebGPUMainAppWorldCandidate(candidate, passes, textAtlas,
     ...(specialAmmoVisible.length ? ['specialAmmoEffect'] : []),
     ...(candidate.stages.magicEffects.events.some(event => event.type === 'legacyTeleportE') ? ['legacyTeleportE'] : []),
     ...(candidate.stages.magicEffects.events.some(event => event.type === 'legacyRationalE') ? ['legacyRationalE'] : []),
+    ...(candidate.stages.magicEffects.events.some(event => event.type === 'stationAuthoredFacilityE') ? ['stationAuthoredFacilityE'] : []),
     ...(candidate.stages.magicEffects.events.some(event => event.type === 'legacyHydrationE') ? ['legacyHydrationE'] : []),
     ...(candidate.stages.acquisition ? ['acquisition'] : []),
     ...(candidate.stages.expandedMap ? ['expandedMap'] : [])]
@@ -30879,6 +30906,20 @@ async function prepareWebGPUMainAppWorldCandidate(candidate, passes, textAtlas,
       generation:state.roomSessionGeneration, viewport:candidate.viewport, plans:rationalEvents.map(event=>event.input.planned)});
     assertPassesCurrent();
   }
+  const stationFacilityEvents=magicInput.events.filter(event=>event.type==='stationAuthoredFacilityE');
+  let stationFacilityPrepared=null;
+  if(stationFacilityEvents.length){
+    assertPassesCurrent();
+    for(const {input} of stationFacilityEvents){
+      if(!state.magicEffects.includes(input.effect) ||
+         Object.keys(input.sourceFields).some(key=>!Object.is(input.effect[key],input.sourceFields[key])))
+        throw Object.assign(new Error('Station facility source changed before preparation'),{code:'DVA_WEBGPU_STALE_SCENE'});
+    }
+    stationFacilityPrepared=passes.stationAuthoredFacilityE.prepare({
+      images:{luckBoost:dedicatedMapObjectEffectTexture('luckBoost'),stamina:dedicatedMapObjectEffectTexture('stamina')},
+      generation:state.roomSessionGeneration,viewport:candidate.viewport,plans:stationFacilityEvents.map(event=>event.input.planned)});
+    assertPassesCurrent();
+  }
   const preparedHydrationEvents = new Map();
   for (const event of magicInput.events) {
     if (event.type === 'legacyHydrationE') {
@@ -30985,6 +31026,11 @@ async function prepareWebGPUMainAppWorldCandidate(candidate, passes, textAtlas,
       const prepared = preparedHydrationEvents.get(event);
       if (!prepared) throw new Error('Legacy hydration preparation receipt absent');
       return prepared;
+    }
+    if(event.type==='stationAuthoredFacilityE'){
+      assertPassesCurrent();
+      if(!stationFacilityPrepared)throw new Error('Station facility preparation receipt absent');
+      return {...event,input:{...event.input,prepared:stationFacilityPrepared}};
     }
     if(event.type==='legacyRationalE'){
       assertPassesCurrent();
@@ -32221,6 +32267,7 @@ async function createDormantWebGPUMainAppDriver({ mainCanvas, expandedCanvas,
       retireKillTextures();
       registry.passes.legacyTeleportE.releaseTemporaryTargets?.();
       registry.passes.legacyRationalE?.releaseTemporaryTargets?.();
+      registry.passes.stationAuthoredFacilityE?.releaseTemporaryTargets?.();
       registry.passes.legacyHydrationE.releaseTemporaryTargets?.();
     },
     resume() { return runtime.resume(); },
