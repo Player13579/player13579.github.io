@@ -22853,6 +22853,45 @@ function powerCabinetOutsideViewport(spec, passType, camera, zoom, viewport) {
 // its actor disappears; an originally unbound world effect keeps its fallback.
 // Recognize the two known IDs before interpreting their type or kind. Invalid
 // metadata must reach strict validation before any other provider/suppression.
+const UNPORTED_STATION_CLIPPABLE_USE = Object.freeze({
+  'v302-security-securityConsole-1': Object.freeze({type:'securityConsole',kind:'luckBoost',room:'security',x:1452,y:691}),
+  'v302-engineering-coolingUnit-3': Object.freeze({type:'coolingUnit',kind:'stamina',room:'engineering',x:3632,y:1631}),
+});
+function exactStationObjectUseOutside(effect, data, camera, zoom, viewport) {
+  const uid = effect?.objectId;
+  if (data?.map?.id !== 'station' || typeof uid !== 'string' || !Object.hasOwn(UNPORTED_STATION_CLIPPABLE_USE, uid)) return false;
+  const spec = UNPORTED_STATION_CLIPPABLE_USE[uid];
+  const record = data.map.objects?.find(object => object.id === uid);
+  if (!record || record.type !== spec.type || record.room !== spec.room ||
+      record.effectKind !== spec.kind || record.x !== spec.x || record.y !== spec.y ||
+      record.visualWidth !== 110 || record.visualHeight !== 76 || record.interactive !== true ||
+      effect.type !== 'object-'+spec.type || effect.effectKind !== spec.kind ||
+      effect.x !== spec.x || effect.y !== spec.y || effect.radius !== 100 ||
+      effect.duration !== 2200 || effect.durationMs !== 0 || effect.markerCount !== 1 ||
+      !Number.isFinite(effect.startedAt) || !Number.isSafeInteger(effect.at) || effect.at <= 0 ||
+      !/^magic_[0-9a-f]{12}$/.test(effect.id || '') ||
+      !/^(?:p|bot)_[0-9a-f]{12}$/.test(effect.playerId || '') ||
+      typeof effect.objectCausalId !== 'string' || !effect.objectCausalId.startsWith('map-object:'+uid+':') ||
+      !/^object_use_[0-9a-f]{12}$/.test(effect.objectCausalId.split(':').at(-1)) ||
+      effect.objectCausalId.split(':').length !== 3 ||
+      effect.targetX !== null || effect.targetY !== null ||
+      ![effect.targetId,effect.viewerId,effect.variant,effect.mode,effect.completionKind].every(v=>v==='')) return false;
+  const clocked = 'eClockStartedAt' in effect || 'eClockRoomId' in effect;
+  if (clocked && (!Number.isFinite(effect.eClockStartedAt)||effect.eClockRoomId!==String(data.roomId||'')||
+      !data.players?.some(actor=>actor.id===effect.playerId))) return false;
+  if(viewport?.kind!=='main' ||
+      ![camera?.x,camera?.y,zoom,viewport.width,viewport.height,viewport.pixelWidth,viewport.pixelHeight].every(Number.isFinite) ||
+      zoom<=0||viewport.width<=0||viewport.height<=0||viewport.pixelWidth<=0||viewport.pixelHeight<=0) return false;
+  // Both legacy texture/celebration extents fit 256 world pixels. Add 256
+  // *physical* pixels for the CSS drop shadow, AA and backing-ratio safety.
+  // This only proves non-overlap. A visible effect still needs its own port.
+  const marginX=256*zoom+256*viewport.width/viewport.pixelWidth;
+  const marginY=256*zoom+256*viewport.height/viewport.pixelHeight;
+  const x=(spec.x-camera.x)*zoom,y=(spec.y-camera.y)*zoom;
+  return x+marginX<0 || x-marginX>viewport.width ||
+    y+marginY<0 || y-marginY>viewport.height;
+}
+
 function isPendingStationObservationVisual(effect, map) {
   if (map?.id !== 'station' ||
       effect?.type !== 'object-cameraTripod' ||
@@ -24649,6 +24688,10 @@ function captureWebGPUMainAppLateMagicScene(data = state.data, viewport, camera,
       // Pickup updates remain in the actor, ground-item and inventory paths;
       // there is no separate authored late-magic draw for this source.
       omitted.push({ effectId: effect.id, reason: "owned-or-suppressed-field-visual" });
+      continue;
+    }
+    if (exactStationObjectUseOutside(effect,data,camera,zoom,viewport)) {
+      omitted.push({effectId:effect.id,reason:'exact-unported-station-use-outside-viewport'});
       continue;
     }
     if (isPendingStationObservationVisual(effect, data.map)) {
