@@ -812,9 +812,27 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
     <script src="app.js?v=rational-offline-8a629a60b0b6424533d0&visibleWalk=6c8be93f95f209e2&panelScroll=84dfe01bb8309fc4&offlineInputGap=ba42520b51c6abe9&walkingStickJitter=d33dd88912903bb2&closedEffectsGeometry=a1e9e31dda0fb185"></script>
     <script>
 (() => {
-  if (new URLSearchParams(location.search).get('viewportCheck') !== '1') return;
   const root = document.documentElement;
   const body = document.body;
+  const queryEnabled = new URLSearchParams(location.search).get('viewportCheck') === '1';
+  let started = false;
+  const launcher = !queryEnabled && typeof isInstalledIPadGame === 'function' && isInstalledIPadGame()
+    ? document.createElement('button') : null;
+  if (launcher) {
+    launcher.type = 'button';
+    launcher.id = 'dvaViewportOnce';
+    launcher.textContent = '画面ずれを一度診断';
+    launcher.style.cssText = 'position:fixed;inset-inline-end:max(12px,calc(env(safe-area-inset-right) + 12px));bottom:max(64px,calc(env(safe-area-inset-bottom) + 44px));z-index:120;max-width:calc(100vw - 24px);padding:6px 10px;';
+    launcher.addEventListener('click', () => {
+      launcher.hidden = true;
+      start();
+    }, { once: true });
+    document.getElementById('titlePlayProgress')?.after(launcher);
+  }
+  if (queryEnabled) start();
+  function start() {
+    if (started) return;
+    started = true;
   const pageProbe = document.createElement('div');
   pageProbe.setAttribute('aria-hidden', 'true');
   pageProbe.style.cssText =
@@ -837,6 +855,19 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
   body.append(pageProbe, canvasProbe, out, probe);
   let timer = 0;
   let title = '';
+  const stages = Object.create(null);
+  let completed = false;
+  let markedPlay = false;
+  let detach = () => {};
+  let copy;
+  let summary = '';
+  const play = document.getElementById('titlePlayButton');
+  const beforePlay = () => {
+    if (markedPlay) return;
+    markedPlay = true;
+    capture('beforePlay');
+  };
+  play?.addEventListener('click', beforePlay, { capture: true, once: true });
   const n = x => Number.isFinite(x) ? Math.round(x * 10) / 10 : '–';
   const rect = element => {
     const r = element?.getBoundingClientRect();
@@ -845,8 +876,7 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
   const bounds = r => [n(r?.top), n(r?.bottom)];
   const diff = (a, b) => Number.isFinite(a) && Number.isFinite(b) ? a - b : null;
   const signed = x => Number.isFinite(x) ? (x > 0 ? '+' : '') + n(x) : '–';
-  function sample() {
-    timer = 0;
+  function capture(mark = '') {
     const vv = window.visualViewport;
     const canvas = document.getElementById('webgpuMainCanvas');
     const rr = rect(root), rb = rect(body), rp = rect(pageProbe);
@@ -858,10 +888,19 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
     const displayModes = ['fullscreen', 'standalone', 'minimal-ui', 'browser']
       .filter(value => matchMedia('(display-mode: ' + value + ')').matches);
     const legacyStandalone = typeof navigator.standalone === 'boolean' ? String(navigator.standalone) : '–';
-    const fullscreenApi = Boolean(document.fullscreenElement);
+    const fullscreenApi = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
     if (stage === 'TITLE') title = 'title V ' + vp.join('/') + ' root ' + bounds(rr).join('..');
     const canvasReady = Boolean(stage === 'PLAY' && rc && root.dataset.fieldRenderer === 'webgpu' &&
       canvas.style.opacity === '1');
+    const snapshot = { stage, mode: displayModes, standalone: legacyStandalone, fullscreenApi,
+      visual: vp, innerHeight: n(innerHeight), scrollY: n(scrollY), safeInsets: safeInsets().map(n),
+      root: bounds(rr), body: bounds(rb), app: bounds(ra), canvas: bounds(rc), fixed: bounds(rp),
+      installedLayout: root.classList.contains('dva-ipad-installed-game') };
+    if (mark && mark !== 'settled' && !stages[mark]) stages[mark] = snapshot;
+    if (canvasReady && !stages.firstPresented) {
+      stages.firstPresented = snapshot;
+      setTimeout(checkStability, 170);
+    }
     const markCanvas = Boolean(canvasReady && rp &&
       rc.bottom >= rp.top + 4 && rc.bottom <= rp.bottom);
     canvasProbe.hidden = !markCanvas;
@@ -870,8 +909,8 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
       canvasProbe.style.top = 'auto';
       canvasProbe.style.bottom = rp.bottom - rc.bottom + 'px';
     }
-    out.textContent = [
-      'DVA viewport 2 · ' + (stage === 'PLAY' && !canvasReady ? 'PLAY・描画前' : stage),
+    summary = [
+      'DVA viewport 3 · ' + (stage === 'PLAY' && !canvasReady ? 'PLAY・描画前' : stage),
       'mode ' + (displayModes.join('/') || '–') + ' / iOS standalone ' + legacyStandalone +
         ' / API fullscreen ' + fullscreenApi,
       'V top/h/zoom ' + vp.join('/') + ' inner ' + n(innerHeight) + ' scroll ' + n(scrollY),
@@ -883,18 +922,77 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
       'シアン: 固定枠の下端 / ピンク: ' + (markCanvas ? '描画面の下端' : canvasReady ? '固定枠外' : '描画前'),
       stage === 'PLAY' ? title : ''
     ].filter(Boolean).join('\n');
+    output.textContent = summary;
+    return snapshot;
+  }
+  let lastGeometry = '';
+  let stableAttempts = 0;
+  function checkStability() {
+    if (completed) return;
+    const point = capture();
+    const key = JSON.stringify(point);
+    stableAttempts++;
+    if (point.stage === 'PLAY' && key === lastGeometry) {
+      stages.settled = point;
+    } else if (stableAttempts >= 8) {
+      stages.latestAfterFirst = point;
+    } else {
+      lastGeometry = key;
+      setTimeout(checkStability, 120);
+      return;
+    }
+    completed = true;
+    if (!queryEnabled) detach();
+    if (copy) copy.hidden = false;
+  }
+  const output = document.createElement('span');
+  out.append(output);
+  if (!queryEnabled) {
+    copy = document.createElement('button');
+    copy.type = 'button';
+    copy.hidden = true;
+    copy.textContent = '診断結果をコピー';
+    copy.style.cssText = 'margin:6px auto 0;pointer-events:auto';
+    copy.addEventListener('click', async () => {
+      const report = JSON.stringify({ schema: 'dva-viewport-stages-v3', stages }, null, 2);
+      try {
+        await navigator.clipboard.writeText(report);
+        copy.textContent = 'コピー済み';
+      } catch {
+        output.textContent = report;
+        out.style.pointerEvents = 'auto';
+        output.style.userSelect = 'text';
+      }
+    });
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = '閉じる';
+    close.style.cssText = 'margin:6px 0 0 6px;pointer-events:auto';
+    close.addEventListener('click', () => {
+      completed = true;
+      detach();
+      if (timer) clearTimeout(timer);
+      for (const item of [pageProbe, canvasProbe, out, probe]) item.remove();
+    }, { once:true });
+    out.append(copy, close);
   }
   const settle = () => {
+    if (completed && !queryEnabled) return;
+    // Capture the first presented frame before waiting for the stabilizer.
+    if (!stages.firstPresented && body.classList.contains('game-open') &&
+        root.dataset.fieldRenderer === 'webgpu' &&
+        document.getElementById('webgpuMainCanvas')?.style.opacity === '1') capture();
     if (timer) clearTimeout(timer);
-    timer = setTimeout(sample, 160);
+    timer = setTimeout(() => { timer = 0; if (!completed || queryEnabled) capture(); }, 160);
   };
   const changes = new MutationObserver(settle);
+  let ro;
   changes.observe(body, { attributes:true, attributeFilter:['class'] });
   changes.observe(root, { attributes:true, attributeFilter:['data-field-renderer'] });
   const canvas = document.getElementById('webgpuMainCanvas');
   if (canvas) changes.observe(canvas, { attributes:true, attributeFilter:['style'] });
   if (typeof ResizeObserver !== 'undefined') {
-    const ro = new ResizeObserver(settle);
+    ro = new ResizeObserver(settle);
     ro.observe(root);
     ro.observe(document.getElementById('gameApp'));
     if (canvas) ro.observe(canvas);
@@ -904,7 +1002,18 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
   document.addEventListener('fullscreenchange', settle);
   window.visualViewport?.addEventListener('resize', settle, { passive:true });
   window.visualViewport?.addEventListener('scroll', settle, { passive:true });
-  sample();
+  detach = () => {
+    changes.disconnect();
+    ro?.disconnect();
+    removeEventListener('resize', settle);
+    removeEventListener('pageshow', settle);
+    document.removeEventListener('fullscreenchange', settle);
+    window.visualViewport?.removeEventListener('resize', settle);
+    window.visualViewport?.removeEventListener('scroll', settle);
+    play?.removeEventListener('click', beforePlay, true);
+  };
+  capture('enabled');
+  }
 })();
     </script>
 </body>
