@@ -18185,9 +18185,15 @@ let gameplayVisualInsetCandidateSince = 0;
 
 function independentGameplayViewportRootSize() {
   const root = document.documentElement;
-  const rect = root?.getBoundingClientRect?.();
   const clientWidth = Number(root?.clientWidth);
   const clientHeight = Number(root?.clientHeight);
+  // The root's client dimensions already own the normal path. Read
+  // a bounding rectangle only when at least one needs the fallback.
+  if (clientWidth >= GAMEPLAY_VIEWPORT_MIN_DIMENSION &&
+      clientHeight >= GAMEPLAY_VIEWPORT_MIN_DIMENSION) {
+    return { width: clientWidth, height: clientHeight };
+  }
+  const rect = root?.getBoundingClientRect?.();
   const rectWidth = Number(rect?.width);
   const rectHeight = Number(rect?.height);
   return {
