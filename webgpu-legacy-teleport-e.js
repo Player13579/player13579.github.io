@@ -163,6 +163,26 @@ function expandScissor(rect,x,y,width,height){
  const left=Math.max(0,rect[0]-x),top=Math.max(0,rect[1]-y),right=Math.min(width,rect[0]+rect[2]+x),bottom=Math.min(height,rect[1]+rect[3]+y);
  return [left,top,Math.max(0,right-left),Math.max(0,bottom-top)];
 }
+// Bounds only internal writes; the public support and final composition remain full MAIN.
+function glyphScissor(values,width,height){
+ const dx=values[2],dy=values[3],z=values[6],w=values[7],rot=values[8],off=values[9];
+ const full=()=>[0,0,width,height];
+ if(![...values,width,height].every(finite)||width<=0||height<=0||width>8192||height>8192||
+    dx<.5||dx>4||dy<.5||dy>4||z<.125||z>8||w<=0||Math.abs(rot)>Math.PI||
+    Math.abs(values[12])>524288||Math.abs(values[13])>8) return full();
+ if(values[14]>.5)return [0,0,0,0];
+ // In raw WGSL the centers lie within ±.31w × ±.37w. The greatest
+ // halfwidth is max(2,.028w)/2; halfheight adds at most factor 2.3.
+ // Enclose the rotated corners, including world-space smoothstep AA.
+ const aa=Math.max(1/(z*Math.min(dx,dy)),.01),sw=Math.max(2,w*.028);
+ const local=Math.hypot(w*.31,w*.37)+Math.hypot(sw*.5+aa,sw*1.15+aa);
+ const radius=(local+Math.abs(off))*1.02;
+ const cx=values[4]*dx,cy=values[5]*dy,rx=radius*z*dx+10,ry=radius*z*dy+10;
+ if(![cx,cy,rx,ry].every(finite)||Math.max(Math.abs(cx),Math.abs(cy),rx,ry)>32768)return full();
+ const x=Math.max(0,Math.min(width,Math.floor(cx-rx))),y=Math.max(0,Math.min(height,Math.floor(cy-ry)));
+ const endX=Math.max(0,Math.min(width,Math.ceil(cx+rx))),endY=Math.max(0,Math.min(height,Math.ceil(cy+ry)));
+ return [x,y,Math.max(0,endX-x),Math.max(0,endY-y)];
+}
 function create({frameOwner}={}){
  if(frameOwner?.state!=='ready'||!frameOwner.device?.createTexture||!frameOwner.own||!frameOwner.release)throw new TypeError('Legacy teleport needs shared frame owner');
  const device=frameOwner.device,format=frameOwner.format,owned=[],slots=[],indices=new WeakMap();let destroyed=false,material=null,backing=null,scratch=null;
@@ -224,10 +244,10 @@ function create({frameOwner}={}){
    device.queue.writeBuffer(row.uniform,0,values);device.queue.writeBuffer(row.finalOffset,0,new Float32Array([row.padX,row.padY,0,0]));
    const rawGroup=device.createBindGroup({layout:rawPipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:row.uniform}},{binding:1,resource:prepared.texture.createView()},{binding:2,resource:sampler}]});
    const sigmas=[layer.auraSigma,layer.outerSigma,Math.hypot(layer.auraSigma,layer.outerSigma),layer.glyphSigma];
-   const blurred=[2,3,4,5];const jobs=[],textureClip=textureScissor(values,row.backingWidth,row.backingHeight);
+   const blurred=[2,3,4,5];const jobs=[],textureClip=textureScissor(values,row.backingWidth,row.backingHeight),glyphClip=glyphScissor(values,row.backingWidth,row.backingHeight);
    sigmas.forEach((sigma,j)=>{let horizontalClip=null;for(let axis=0;axis<2;axis++){
     const buffer=row.blurBuffers[j*2+axis],blurValues=new Float32Array([row.backingWidth,row.backingHeight,axis===0?1:0,axis===1?1:0,sigma*viewport.pixelWidth/viewport.width,sigma*viewport.pixelHeight/viewport.height,0,0]);device.queue.writeBuffer(buffer,0,blurValues);
-    const clip=j===3?null:axis===0?expandScissor(textureClip,Math.ceil(3*Math.abs(blurValues[4]))+2,2,row.backingWidth,row.backingHeight):expandScissor(horizontalClip,2,Math.ceil(3*Math.abs(blurValues[5]))+2,row.backingWidth,row.backingHeight);if(axis===0)horizontalClip=clip;
+    const clip=axis===0?expandScissor(j===3?glyphClip:textureClip,Math.ceil(3*Math.abs(blurValues[4]))+2,2,row.backingWidth,row.backingHeight):expandScissor(horizontalClip,2,Math.ceil(3*Math.abs(blurValues[5]))+2,row.backingWidth,row.backingHeight);if(axis===0)horizontalClip=clip;
     const source=axis===0?(j===3?tex[1]:tex[0]):tex[6];const dest=axis===0?tex[6]:tex[blurred[j]];
     const group=device.createBindGroup({layout:blurPipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer}},{binding:1,resource:source},{binding:2,resource:sampler}]});jobs.push({group,dest,clip});
    }});
