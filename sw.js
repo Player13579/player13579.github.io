@@ -5,8 +5,8 @@
 // v520 adds independent Natural Recovery resources and its persistent marker,
 // fixed Renki rewards, background resume repair, wall-default vector attacks,
 // and evidence-bound enemy Bot corpse investigation.
-const RUNTIME_RELEASE = "dva-solo-engine-retention-v1";
-const CACHE_NAME = "dva-static-solo-engine-retention-v1";
+const RUNTIME_RELEASE = "dva-current-solo-boot-v1";
+const CACHE_NAME = "dva-static-current-solo-boot-v1";
 const RUNTIME_RECOVERY_REVISION = "v591-movement-transport-resilience-1";
 // These constructors are required even before the corresponding effect is used.
 const BARRIER_BOOT_SHADER = "/barrier-pro-r07/barrier-pro-shader.wgsl";
@@ -985,15 +985,13 @@ const BOOT_CRITICAL_ASSETS = new Set([
   "/game-runtime.js",
   "/game-engine.js",
   "/offline-runtime.js",
-  "/offline-server-worker.js",
-  "/offline-server-worker-fire-e-causal-v920-box-grenades-r1.js",
-  "/offline-server-main.js",
-  "/offline-server-main-fire-e-causal-v920-box-grenades-r1.js",
   "/config.js",
   "/manifest.webmanifest",
   "/icon.png",
   "/assets/title-hero-v466.png",
-  ...REQUIRED_RENDER_BOOT_ADDITIONS
+  ...REQUIRED_RENDER_BOOT_ADDITIONS,
+  "/offline-server-worker-limit-break-auto-ec-r922.js",
+  "/offline-server-main-limit-break-auto-ec-r922.js",
 ]);
 const PRECACHE_CONCURRENCY = 4;
 // Reserve the same three noncritical cache positions after the new boot entries.
@@ -1012,6 +1010,30 @@ const SOLO_ENGINE_RETENTION = Object.freeze([
     "path": "/offline-server-main-limit-break-auto-ec-r922.js",
     "bytes": 1021404,
     "sha256": "4d5220777679d652ccd908b1c3f4839aae77c4e92573e0fd125019df533b937c",
+    "mime": "text/javascript"
+  },
+  {
+    "path": "/offline-server-worker.js",
+    "bytes": 1020849,
+    "sha256": "d2dbb12bf045c49c892f1858ca71c3aa465500226ac73ad1426cbdd99015229c",
+    "mime": "text/javascript"
+  },
+  {
+    "path": "/offline-server-worker-fire-e-causal-v920-box-grenades-r1.js",
+    "bytes": 1020957,
+    "sha256": "721f499bac1a4c734b8fb5b8ea5df0459aaf33d6b6405703dfd289f81d593e79",
+    "mime": "text/javascript"
+  },
+  {
+    "path": "/offline-server-main.js",
+    "bytes": 1020666,
+    "sha256": "5f28850f9c066f79399b5c9f91d94dac5b52409ecadc8ed1f7cccd2a3a14fbbd",
+    "mime": "text/javascript"
+  },
+  {
+    "path": "/offline-server-main-fire-e-causal-v920-box-grenades-r1.js",
+    "bytes": 1020774,
+    "sha256": "f43fa152d23aa5dc5f70659dee49abd984782b83b07cc9ea9355e1239ed5b8b4",
     "mime": "text/javascript"
   }
 ]);
@@ -1086,7 +1108,12 @@ async function cacheBootCriticalAssets(cache) {
       try {
         const response = await fetch(asset, { cache: "reload" });
         if (response.status === 200 && (!asset.startsWith(BARRIER_BOOT_SHADER + "?") || await validBarrierBootShader(response))) {
-          await cache.put(asset, response);
+          const engineEntry = SOLO_ENGINE_RETENTION_BY_PATH.get(new URL(asset, self.location.origin).pathname);
+          if (engineEntry) {
+            const checked = await verifiedSoloEngineResponse(response, engineEntry);
+            if (!checked) throw new Error("offline boot engine digest mismatch");
+            await cache.put(asset, checked);
+          } else await cache.put(asset, response);
           continue;
         }
       } catch {
@@ -1094,7 +1121,9 @@ async function cacheBootCriticalAssets(cache) {
       }
       try {
         const cached = await cache.match(asset);
-        if (cached?.status === 200 && (!asset.startsWith(BARRIER_BOOT_SHADER + "?") || await validBarrierBootShader(cached))) continue;
+        const engineEntry = SOLO_ENGINE_RETENTION_BY_PATH.get(new URL(asset, self.location.origin).pathname);
+        if (cached?.status === 200 && (!asset.startsWith(BARRIER_BOOT_SHADER + "?") || await validBarrierBootShader(cached)) &&
+            (!engineEntry || await verifiedSoloEngineResponse(cached, engineEntry, true))) continue;
       } catch {}
       unavailable.push(asset);
     }
@@ -1142,16 +1171,9 @@ function commitRuntimeResponse(request, response) {
     if (engineEntry) {
       // Only cache a complete, verified code blob. Don't replace last known
       // offline bytes with a proxy/error document or an unverified revision.
-      const abort = new AbortController();
-      const timer = setTimeout(() => abort.abort(), 2000);
-      try {
-        const body = await stationRetainedBody(response, engineEntry, abort.signal);
-        if (!body) return;
-        await cache.put(key, new Response(body, { headers: { "Content-Type": engineEntry.mime } }));
-      } finally {
-        clearTimeout(timer);
-        abort.abort();
-      }
+      const checked = await verifiedSoloEngineResponse(response, engineEntry);
+      if (!checked) return;
+      await cache.put(key, checked);
     } else {
       await cache.put(key, response);
     }
@@ -1182,11 +1204,13 @@ async function matchNavigationShell() {
 }
 
 // Only exact, immutable Station resources may pass between these generations.
-const STATION_CURRENT_PREDECESSOR = "dva-barrier-shader-offline-v1";
+const STATION_CURRENT_PREDECESSOR = "dva-solo-engine-retention-v1";
+const BARRIER_PREVIOUS_FULL_RETAINED = "dva-barrier-shader-offline-v1";
 const RATIONAL_PREVIOUS_FULL_RETAINED = "dva-rational-offline-deps-v1";
 const STATION_PREVIOUS_FULL_RETAINED = "dva-station-wood-02318688-53f8c5cb-873d8668";
 const STATION_RETENTION_PREDECESSORS = [
-  ["dva-static-barrier-shader-offline-v1", STATION_CURRENT_PREDECESSOR, true],
+  ["dva-static-solo-engine-retention-v1", STATION_CURRENT_PREDECESSOR, true],
+  ["dva-static-barrier-shader-offline-v1", BARRIER_PREVIOUS_FULL_RETAINED, true],
   ["dva-static-rational-offline-deps-v1", RATIONAL_PREVIOUS_FULL_RETAINED, true],
   ["dva-static-station-wood-02318688-53f8c5cb-873d8668", STATION_PREVIOUS_FULL_RETAINED, true],
   ["dva-static-station-a07-oak-68402c47fd0b", "dva-station-a07-oak-68402c47fd0b", true],
@@ -1387,6 +1411,18 @@ async function stationRetainedBody(response, entry, signal, allowNormalized = fa
   }
 }
 
+async function verifiedSoloEngineResponse(response, entry, allowNormalized = false) {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 3000);
+  try {
+    const bytes = await stationRetainedBody(response, entry, abort.signal, allowNormalized);
+    return bytes && new Response(bytes, { headers: { "Content-Type": entry.mime } });
+  } finally {
+    clearTimeout(timer);
+    abort.abort();
+  }
+}
+
 async function retainStationImmutable(cache, signal) {
   if (!self.crypto?.subtle || signal.aborted) return;
   const oldCaches = [];
@@ -1404,7 +1440,7 @@ async function retainStationImmutable(cache, signal) {
       if (await cache.match(target) || signal.aborted) continue;
       for (const source of oldCaches) {
         if (signal.aborted) return;
-        if (source.release !== STATION_CURRENT_PREDECESSOR &&
+        if (source.release !== STATION_CURRENT_PREDECESSOR && source.release !== BARRIER_PREVIOUS_FULL_RETAINED &&
             source.release !== RATIONAL_PREVIOUS_FULL_RETAINED && source.release !== STATION_PREVIOUS_FULL_RETAINED) {
           if (source.release === "dva-station-corridors-optional-r3-f75adfe562df-4a2899b3e5f5" && !STATION_ARCHIVE4_MIGRATION_PATHS.has(entry.path)) continue;
           if (entry.cafeteriaCork && source.release !== "dva-station-a07-oak-68402c47fd0b" && source.release !== "dva-station-reactor-silver-oak-b34c8a43678a" && source.release !== "dva-station-comms-fiber-894608b22838" && source.release !== "dva-station-security-cork-c343330aab34" && source.release !== "dva-station-cafeteria-cork-191190b0e906") continue;
