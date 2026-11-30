@@ -78,8 +78,12 @@
       throw new TypeError('Shared GPU text atlas with layout, ensure and textures required');
 
     const preparedLabels = new Set();
+    // Layout geometry belongs to this owner's immutable glyph manifest.
+    // Keep page residency and geometry validation at both call sites.
+    const layouts = new Map();
     function layoutLabel(label, playerId) {
-      const layout = textAtlas.layout(label, { size: LABEL_SIZE, missing: 'replace' });
+      let layout = layouts.get(label);
+      if (!layout) layout = textAtlas.layout(label, { size: LABEL_SIZE, missing: 'replace' });
       if (!layout || !finite(layout.width) || layout.width < 0 ||
           !Array.isArray(layout.quads) || !finite(layout.height) || layout.height < 0)
         throw new Error(`Invalid player name atlas layout: ${playerId}`);
@@ -91,6 +95,10 @@
           throw new Error(`Invalid player name glyph geometry: ${playerId}`);
         if (!textAtlas.textures[glyph.page])
           throw new Error(`Player name atlas page ${glyph.page} is missing`);
+      }
+      if (!layouts.has(label)) {
+        if (layouts.size >= 128) layouts.delete(layouts.keys().next().value);
+        layouts.set(label, layout);
       }
       return layout;
     }
