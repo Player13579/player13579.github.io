@@ -93,17 +93,25 @@
     }
     const images = new Map(), owned = new Set();
     let destroyed = false;
-    function textureFor(image) {
+    function textureFor(image, needsEmission) {
       if (destroyed) throw new Error('Mystery-box pass destroyed');
       if (!ready(image)) throw new TypeError('Mystery-box atlas unavailable');
-      let texture = images.get(image);
-      if (texture) return texture;
-      texture = device.createTexture({ label: 'DVA mystery-box material atlas',
+      const cached = images.get(image);
+      const emissionOrigin = [1032, 0];
+      if (cached) {
+        if (needsEmission && !cached.emissionUploaded) {
+          device.queue.copyExternalImageToTexture({ source: image, origin: emissionOrigin },
+            { texture: cached.texture, origin: emissionOrigin, premultipliedAlpha: true }, [516, 516]);
+          cached.emissionUploaded = true;
+        }
+        return cached.texture;
+      }
+      const texture = device.createTexture({ label: 'DVA mystery-box material atlas',
         size: ATLAS_SIZE, format: 'rgba8unorm', usage: 0x02 | 0x04 | 0x10 });
       try { device.queue.copyExternalImageToTexture({ source: image },
-        { texture, premultipliedAlpha: true }, ATLAS_SIZE); }
+        { texture, premultipliedAlpha: true }, needsEmission ? ATLAS_SIZE : [1032, 516]); }
       catch (error) { texture.destroy(); throw error; }
-      images.set(image, texture);
+      images.set(image, { texture, emissionUploaded: needsEmission });
       owned.add(texture);
       return texture;
     }
@@ -153,7 +161,7 @@
           ![viewport.pixelWidth, viewport.pixelHeight].every(value => finite(value) && value > 0)) {
         throw new TypeError('Shared frame, target, and committed viewport required');
       }
-      const texture = textureFor(image);
+      const texture = textureFor(image, commands.some(command => command.part === 'emission'));
       frame.stage('world:mystery-boxes');
       for (const command of commands) frame.sprite(target, { ...command.sprite, texture });
       return commands.length;
