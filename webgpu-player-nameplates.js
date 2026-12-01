@@ -127,7 +127,8 @@
       if (!Array.isArray(labels) || labels.some(label => typeof label !== 'string'))
         throw new TypeError('Player name labels must be strings');
       const clipped = [...new Set(labels.map(label => label.slice(0, LABEL_LIMIT)))];
-      await ensureCurrentLabels(clipped.join('\n'), signal);
+      const newLabels = clipped.filter(label => !preparedLabels.has(label));
+      if (newLabels.length) await ensureCurrentLabels(newLabels.join('\n'), signal);
       if (signal?.aborted) throw cancelledPreparation();
       for (const label of clipped) {
         layoutLabel(label, 'prepared-label');
