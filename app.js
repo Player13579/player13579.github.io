@@ -22806,7 +22806,7 @@ function captureWebGPUMainAppEarlyScene(data = state.data, viewport, ownedMyster
 }
 
 // Every text upload and per-pass plan finishes before the synchronous recorder.
-async function prepareWebGPUMainAppEarlyScene(capture, passes, textAtlas) {
+async function prepareWebGPUMainAppEarlyScene(capture, passes, textAtlas, signal) {
   if (!capture?.stages || !passes || !textAtlas?.ensure)
     throw new TypeError("Early main WebGPU preparation needs captured stages, passes, and GPU text atlas");
   if (capture.bodyGaps?.length)
@@ -22828,7 +22828,31 @@ async function prepareWebGPUMainAppEarlyScene(capture, passes, textAtlas) {
   }
   const labels = stages.groundItems.commands.filter(command => command.part === "label")
     .map(command => command.text);
-  if (labels.length) await textAtlas.ensure(labels.join("\n"));
+  if (labels.length) {
+    const text = labels.join("\n");
+    if (!signal) await textAtlas.ensure(text);
+    else {
+      const retired = () => Object.assign(new Error("Ground label preparation retired"),
+        { code: "DVA_WEBGPU_STALE_SCENE" });
+      if (signal.aborted) throw retired();
+      let stopWaiting;
+      try {
+        // Only release this frame's wait. The atlas request remains shared;
+        // a later frame may still need the same glyph page.
+        const cancelled = new Promise((_, reject) => {
+          stopWaiting = () => reject(retired());
+          signal.addEventListener("abort", stopWaiting, { once: true });
+        });
+        const loading = Promise.resolve().then(() => {
+          if (signal.aborted) throw retired();
+          return textAtlas.ensure(text);
+        });
+        await Promise.race([loading, cancelled]);
+      } finally {
+        if (stopWaiting) signal.removeEventListener("abort", stopWaiting);
+      }
+    }
+  }
   stages.groundItems = { ...stages.groundItems, textAtlas };
   if (stages.throwPreview.scene?.landing) {
     if (typeof passes.throwPreview?.prepare !== "function")
@@ -30946,7 +30970,7 @@ async function prepareWebGPUMainAppWorldCandidate(candidate, passes, textAtlas,
     candidate.players.markerActors.map(player =>
       playerIdentityLabel(player).slice(0, 14)) });
   assertPassesCurrent();
-  const earlyStages = await prepareWebGPUMainAppEarlyScene(candidate.early, passes, textAtlas);
+  const earlyStages = await prepareWebGPUMainAppEarlyScene(candidate.early, passes, textAtlas, tailResources.preparationSignal);
   assertPassesCurrent();
   const markerApi = window.DvaWebGPUHeadMarkers;
   if (!markerApi?.plan || !markerApi.PROFILES ||
