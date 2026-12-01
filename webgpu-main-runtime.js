@@ -319,7 +319,11 @@
         }
       } catch (error) {
         drawError = error;
-        if (drawGeneration !== generation) {
+        // The hidden-frame request suspends the scheduler directly. Its
+        // aborted preparation no longer owns this device, even when no new
+        // runtime draw has advanced the generation.
+        if (drawGeneration !== generation || disposed || gate.suspended ||
+            preparationSignal?.aborted || !isCurrent()) {
           return Object.freeze({ drawn: false, reason: 'superseded' });
         }
         // Polls and marker lifetimes may change while GPU assets prepare.
@@ -360,8 +364,13 @@
       draw,
       requestFrame(scene, requestOptions = {}) {
         const hidden = requestOptions.hidden ?? !!scene?.sample?.hidden;
-        if (hidden) hiddenSuspension = true;
-        else if (hiddenSuspension && scheduler.state === 'suspended') {
+        if (hidden) {
+          if (!hiddenSuspension && !disposed) {
+            generation += 1;
+            gate.suspend();
+          }
+          hiddenSuspension = true;
+        } else if (hiddenSuspension && scheduler.state === 'suspended') {
           scheduler.resume();
           hiddenSuspension = false;
         }
