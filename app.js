@@ -10132,6 +10132,19 @@ function bindTabletControls() {
     if (!tracked) return;
     Array.from(event.changedTouches || []).forEach((touch) => joystickTouchIds.delete(touch.identifier));
   };
+  // If an interrupted contact never sent touchend/touchcancel, its ID can
+  // be reused by the next gesture, including a tap outside the joystick.
+  document.addEventListener("touchstart", (event) => {
+    if (joystickTouchIds.size === 0) return;
+    const newlyBegan = new Set(Array.from(event.changedTouches || [], (touch) => touch.identifier));
+    const stillHeld = new Set(Array.from(event.touches || [], (touch) => touch.identifier));
+    for (const id of joystickTouchIds) {
+      if (!stillHeld.has(id) || newlyBegan.has(id)) joystickTouchIds.delete(id);
+    }
+    if (mapCloseTouch && (!stillHeld.has(mapCloseTouch.id) || newlyBegan.has(mapCloseTouch.id))) {
+      mapCloseTouch = null;
+    }
+  }, { capture: true, passive: true });
   els.tabletJoystickZone.addEventListener("touchstart", beginJoystickTouch, { capture: true, passive: false });
   els.mapCloseButton.addEventListener("touchstart", startMapCloseTouch, { passive: true });
   document.addEventListener("touchmove", moveJoystickTouch, { capture: true, passive: false });
