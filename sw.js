@@ -990,8 +990,8 @@ const BOOT_CRITICAL_ASSETS = new Set([
   "/icon.png",
   "/assets/title-hero-v466.png",
   ...REQUIRED_RENDER_BOOT_ADDITIONS,
-  "/offline-server-worker-limit-break-auto-ec-r922.js",
-  "/offline-server-main-limit-break-auto-ec-r922.js",
+  "/offline-server-worker-limit-break-auto-ec-r922-common-dodge-r1.js",
+  "/offline-server-main-limit-break-auto-ec-r922-common-dodge-r1.js",
 ]);
 const PRECACHE_CONCURRENCY = 4;
 // Reserve the same three noncritical cache positions after the new boot entries.
@@ -1001,9 +1001,21 @@ const RUNTIME_CACHE_MAX_ENTRIES = 128 + REQUIRED_RENDER_BOOT_ADDITIONS.length;
 // installation downloads. These keys are immutable per current bundle.
 const SOLO_ENGINE_RETENTION = Object.freeze([
   {
+    "path": "/offline-server-worker-limit-break-auto-ec-r922-common-dodge-r1.js",
+    "bytes": 1021701,
+    "sha256": "d91a2ca6ed4fae4a5cd7455ed7f38dc592158dfe75def1ceabbd3759810b920b",
+    "mime": "text/javascript"
+  },
+  {
     "path": "/offline-server-worker-limit-break-auto-ec-r922.js",
     "bytes": 1021587,
     "sha256": "9402c7bc47057104928753dec895b6ee5b94a059c1dd30e87359ef464c44d452",
+    "mime": "text/javascript"
+  },
+  {
+    "path": "/offline-server-main-limit-break-auto-ec-r922-common-dodge-r1.js",
+    "bytes": 1021518,
+    "sha256": "3f0c78401d4c3a33d4523d870f3ad44ddd62a57b486cb1277c021526740624ec",
     "mime": "text/javascript"
   },
   {
