@@ -15200,6 +15200,7 @@ function syncRenderPlayers(nextData) {
         moveY: player.moveY || 0,
         moving: Boolean(player.moving),
         relocationRevision: relocationRevisionFor(player),
+        relocationSnapshotTime: relocationRevisionFor(player) > 0 ? Number(nextData.serverNow) || 0 : 0,
         speedMultiplier: Math.max(0.01, Number(player.speedMultiplier) || 1),
         predictionLeadMultiplier: Math.max(0.01, Number(player.speedMultiplier) || 1),
         predictionLeadUntil: 0,
@@ -15227,7 +15228,11 @@ function syncRenderPlayers(nextData) {
     // teleport primitive. It intentionally bypasses local prediction/stale
     // movement suppression: distance alone cannot distinguish a legitimate
     // short teleport from a delayed ordinary movement snapshot.
-    if (relocated) snapRenderedRelocation(current, player, nextData, timestamp);
+    if (current.roomId !== nextData.roomId) current.relocationSnapshotTime = 0;
+    if (relocated) {
+      snapRenderedRelocation(current, player, nextData, timestamp);
+      current.relocationSnapshotTime = relocationRevision > 0 ? Number(nextData.serverNow) || 0 : 0;
+    }
 
     const nextSpeedMultiplier = Math.max(0.01, Number(player.speedMultiplier) || 1);
     const previousSpeedMultiplier = Math.max(0.01, Number(current.speedMultiplier) || nextSpeedMultiplier);
@@ -19959,7 +19964,10 @@ function sendMovement(forceStop = false) {
     movementSeq: requestSeq,
     clientId: clientId()
   };
-  if (state.realtime?.sendMovement(payload)) return;
+  if (state.realtime?.sendMovement(payload)) {
+    if (!moving) state.movementQueue?.noteRealtimeStop?.(payload);
+    return;
+  }
   if (state.movementQueue) {
     state.movementQueue.enqueue(payload);
     return;
@@ -20077,24 +20085,25 @@ function applyMovementAck(result) {
   state.lastMovementServerNow = Math.max(state.lastMovementServerNow, serverNow);
   const player = data.players.find((entry) => entry.id === data.selfId);
   if (!player) return;
+  const rendered = state.renderPlayers.get(player.id);
+  // A confirmed teleport owns the position. A late pre-snapshot reply can
+  // acknowledge the stop without pulling the body or camera back to that position.
+  if (serverNow && serverNow < (Number(rendered?.relocationSnapshotTime) || 0)) return;
   // A late movement ACK must not resurrect movement after a fresh zero-SP
   // snapshot (or re-freeze after a newer recovery snapshot).
   if (appliesMovementProjection && Number.isFinite(result.stamina)) {
     data.self.stamina = result.stamina;
   }
-  if (Number.isFinite(Number(result.maxStoredStamina))) {
+  if (appliesMovementProjection && Number.isFinite(Number(result.maxStoredStamina))) {
     data.self.maxStoredStamina = Math.max(Number(result.maxStoredStamina), Number(result.stamina) || 0);
   }
-  data.self.slowedUntil = result.slowedUntil;
-  data.self.taserSlowedUntil = result.taserSlowedUntil;
-  data.self.shockSlowedUntil = result.shockSlowedUntil;
-  data.self.quantumElectricSlowUntil = result.quantumElectricSlowUntil;
-  data.self.gravityStormSlowUntil = result.gravityStormSlowUntil;
-  data.self.gravityStormSlowMultiplier = result.gravityStormSlowMultiplier;
-  data.self.lastGravityStormDamage = result.lastGravityStormDamage;
-  data.self.movementMode = result.movementMode;
-  const rendered = state.renderPlayers.get(player.id);
   if (appliesMovementProjection) {
+    for (const key of ["slowedUntil", "taserSlowedUntil", "shockSlowedUntil",
+      "quantumElectricSlowUntil", "gravityStormSlowUntil", "gravityStormSlowMultiplier",
+      "lastGravityStormDamage", "movementMode"]) {
+      data.self[key] = result[key];
+      player[key] = result[key];
+    }
     const authoritativeSpeed = Math.max(
       0.01,
       Number(result.speedMultiplier) || Number(data.self.speedMultiplier) || Number(player.speedMultiplier) || 1
@@ -20150,8 +20159,8 @@ function applyMovementAck(result) {
     }
   }
   // Movement ACKs carry the same authoritative rest state as full snapshots.
-  // Preserve the last full snapshot for legacy ACKs without this field.
-  if (typeof result.resting === "boolean") {
+  // Preserve the last full snapshot for stale ACKs and legacy ACKs without this field.
+  if (appliesMovementProjection && typeof result.resting === "boolean") {
     player.resting = result.resting;
     data.self.resting = result.resting;
   }
@@ -20160,17 +20169,9 @@ function applyMovementAck(result) {
   player.moveX = result.moveX;
   player.moveY = result.moveY;
   player.moving = Math.hypot(result.moveX, result.moveY) > 0.01;
-  player.movementMode = result.movementMode;
   player.movementSession = state.movementSession;
   player.movementSeq = requestSeq;
   player.movementClock = Number(result.movementClock) || 0;
-  player.slowedUntil = result.slowedUntil;
-  player.taserSlowedUntil = result.taserSlowedUntil;
-  player.shockSlowedUntil = result.shockSlowedUntil;
-  player.quantumElectricSlowUntil = result.quantumElectricSlowUntil;
-  player.gravityStormSlowUntil = result.gravityStormSlowUntil;
-  player.gravityStormSlowMultiplier = result.gravityStormSlowMultiplier;
-  player.lastGravityStormDamage = result.lastGravityStormDamage;
   syncMovementAccControl(data);
 
   if (!rendered) return;

@@ -184,7 +184,27 @@
       this.inFlight = false;
       this.pending = [];
       this.retryTimer = 0;
+      this.failedRetry = null;
+      this.realtimeStop = null;
       this.generation = 0;
+    }
+
+    noteRealtimeStop(payload) {
+      if (payload?.dx !== 0 || payload?.dy !== 0 || !payload.roomId || !payload.playerId ||
+          !payload.movementSession || !Number.isSafeInteger(payload.movementSeq) ||
+          payload.movementSeq <= 0) return;
+      this.realtimeStop = payload;
+      if (this.failedRetry && this.pending[0] === this.failedRetry && this.supersededDirection(this.failedRetry)) {
+        this.pending.shift();
+        this.failedRetry = null;
+      }
+    }
+
+    supersededDirection(payload) {
+      const stop = this.realtimeStop;
+      return Boolean(stop && (payload.dx || payload.dy) && stop.roomId === payload.roomId &&
+        stop.playerId === payload.playerId && stop.movementSession === payload.movementSession &&
+        Number.isSafeInteger(payload.movementSeq) && payload.movementSeq > 0 && payload.movementSeq < stop.movementSeq);
     }
 
     static inputSignature(payload) {
@@ -198,6 +218,10 @@
     }
 
     enqueue(payload) {
+      // A complete newer direction supersedes the failed packet still waiting
+      // for its retry timer, even if that newer input arrived after rejection.
+      if (this.failedRetry && this.pending[0] === this.failedRetry) this.pending.shift();
+      this.failedRetry = null;
       const latestIndex = this.pending.length - 1;
       const latest = this.pending[latestIndex];
       if (latest && MovementRequestQueue.inputSignature(latest) === MovementRequestQueue.inputSignature(payload)) {
@@ -211,6 +235,7 @@
     async flush() {
       if (this.inFlight || this.pending.length === 0) return;
       const payload = this.pending.shift();
+      this.failedRetry = null;
       const generation = this.generation;
       this.inFlight = true;
       try {
@@ -229,7 +254,10 @@
         // stalled, replaying the failed older direction first can create a
         // phantom movement burst after connectivity recovers. Retry the old
         // payload only when no newer authoritative input is waiting.
-        if (this.pending.length === 0) this.pending.unshift(payload);
+        if (this.pending.length === 0 && !this.supersededDirection(payload)) {
+          this.pending.unshift(payload);
+          this.failedRetry = payload;
+        }
         this.inFlight = false;
         if (!this.retryTimer) {
           this.retryTimer = setTimeout(() => {
@@ -246,6 +274,8 @@
     clear() {
       this.generation += 1;
       this.pending.length = 0;
+      this.failedRetry = null;
+      this.realtimeStop = null;
       if (this.retryTimer) clearTimeout(this.retryTimer);
       this.retryTimer = 0;
     }
