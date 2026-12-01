@@ -18353,6 +18353,8 @@ function scheduleStableGameplayViewportReflow(delayMs = 80, { confirmForegroundV
       // window so a browser that reports its final foreground dimensions one
       // frame later can still settle without requiring another lifecycle event.
       if (!sample) {
+        gameplayViewportCandidateKey = "";
+        gameplayViewportCandidateFrames = 0;
         if (invalidSampleFrames < 4) {
           invalidSampleFrames += 1;
           gameplayViewportStabilityFrame = requestAnimationFrame(collect);
@@ -18363,7 +18365,7 @@ function scheduleStableGameplayViewportReflow(delayMs = 80, { confirmForegroundV
           gameplayViewportStabilityTimer = window.setTimeout(() => {
             gameplayViewportStabilityTimer = 0;
             if (generation === gameplayViewportStabilityGeneration && !document.hidden) {
-              scheduleStableGameplayViewportReflow(0);
+              scheduleStableGameplayViewportReflow(0, { confirmForegroundViewport });
             }
           }, GAMEPLAY_VIEWPORT_INVALID_RETRY_DELAY);
         }
