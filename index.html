@@ -894,6 +894,13 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
       canvas.style.opacity === '1');
     const snapshot = { stage, mode: displayModes, standalone: legacyStandalone, fullscreenApi,
       visual: vp, innerHeight: n(innerHeight), scrollY: n(scrollY), safeInsets: safeInsets().map(n),
+      screen: [n(window.screen?.width), n(window.screen?.height)],
+      orientation: window.screen?.orientation?.type || null,
+      dpr: n(window.devicePixelRatio),
+      canvasBacking: [n(canvas?.width), n(canvas?.height)],
+      visualPage: [n(vv?.pageTop), n(vv?.offsetTop)],
+      scrollingRoot: [n(document.scrollingElement?.scrollTop),
+        n(document.scrollingElement?.clientHeight), n(document.scrollingElement?.scrollHeight)],
       root: bounds(rr), body: bounds(rb), app: bounds(ra), canvas: bounds(rc), fixed: bounds(rp),
       installedLayout: root.classList.contains('dva-ipad-installed-game') };
     if (mark && mark !== 'settled' && !stages[mark]) stages[mark] = snapshot;
@@ -914,6 +921,7 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
       'mode ' + (displayModes.join('/') || '–') + ' / iOS standalone ' + legacyStandalone +
         ' / API fullscreen ' + fullscreenApi,
       'V top/h/zoom ' + vp.join('/') + ' inner ' + n(innerHeight) + ' scroll ' + n(scrollY),
+      '座標: visual page/offset ' + snapshot.visualPage.join('/') + ' / root scroll/client/extent ' + snapshot.scrollingRoot.join('/'),
       'root ' + bounds(rr).join('..') + ' body ' + bounds(rb).join('..') + ' safe ' + safeInsets().map(n).join('/'),
       'app ' + bounds(ra).join('..') + ' canvas ' + bounds(rc).join('..') + ' fixed ' + bounds(rp).join('..'),
       '下端 V ' + n(visualBottom) + ' / root ' + n(rr?.bottom) + ' / canvas ' + n(rc?.bottom) + ' / fixed ' + n(rp?.bottom),
