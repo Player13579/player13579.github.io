@@ -4014,7 +4014,17 @@ function requestStartupFullscreen() {
 }
 
 async function toggleFullscreen() {
-  if (fullscreenRequestPending) return;
+  if (fullscreenRequestPending) {
+    // A startup request may still own the browser transition. Do not issue
+    // another request without a fresh gesture, but honor the manual choice
+    // by retiring further automatic attempts and explaining this one.
+    if (cancelStartupFullscreenRetry) {
+      manualFullscreenChosen = true;
+      cancelStartupFullscreenRetry();
+      showToast("全画面への切り替えを確認中です。切り替わらなければ、もう一度押してください。");
+    }
+    return;
+  }
   manualFullscreenChosen = true;
   cancelStartupFullscreenRetry?.();
   const escapeLink = document.getElementById("fullscreenBrowserLink");
