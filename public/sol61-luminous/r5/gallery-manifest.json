@@ -1,0 +1,90 @@
+{
+  "schema": "dva-luminous-verdict-gallery/v1",
+  "versionId": "luminous-sol61-r5",
+  "creativeIdentity": "luminous-sol61-r5",
+  "title": "ルミナス判定 R5",
+  "creatorModelId": "gpt-6.2-sol",
+  "creativeAuthor": "GPT-6.2-Sol",
+  "runtimeAuthor": "GPT-6.2-Sol",
+  "r1CreativeAuthor": "GPT-6.1-Sol",
+  "r1TechnicalAdapterAuthor": "GPT-6-Luna",
+  "r1ManifestSha256": "0ba6e53565d42f8937c04b845ec9e6cd626259ecadd55947662348473a1124fc",
+  "creativeEdition": 5,
+  "creativeEditionLimit": 5,
+  "additionalCreativeEditionsRemaining": 0,
+  "creativeIterationStopped": true,
+  "userReviewStatus": "waiting",
+  "userReviewReason": "creative-edition-limit",
+  "r2ManifestSha256": "f3a7c8092fd50f615929095d8ae2c7072a0c4753d20ec84e47062af2b83da7c0",
+  "r3ManifestSha256": "0f9331fd3348b048594d5e3e07a21df6fa92428281d67527091347b4c2009c77",
+  "r4ManifestSha256": "f062151909ac1eb7020f7cd3fa745e7a312fd7206cde3316740d0e1062861f31",
+  "inputs": [
+    "success",
+    "failure",
+    "body",
+    "blocked"
+  ],
+  "durationMs": 1550,
+  "design": "完全防御時、止まった青い光が既存の防御円弧を着点から両端へ伝う。身体の反応、人物位置、他の三結果、発音時刻を維持する。会議表示上の結果表現。",
+  "audio": "R1 synthesis, cue schedule, and verification mute",
+  "adoption": "unknown",
+  "userAdopted": false,
+  "qualityReviewStatus": "not-reviewed",
+  "qualityAccepted": false,
+  "technicalReplayStatus": "cpu-wgsl-and-pinned-replay-route-pass",
+  "nativeSourceStatus": "not_run",
+  "parentGalleryReplayStatus": "not_run",
+  "normalAudioListening": "not_run",
+  "gameIntegrationStatus": "not_connected",
+  "galleryListingEligible": true,
+  "files": [
+    {
+      "path": "effect.wgsl",
+      "bytes": 7104,
+      "sha256": "b8ea01382adfdc907728fb21a3dfa7011c8d24c1b8949c1060135e89b67d79ca",
+      "gitBlob": "6d3fd118c00a2e62c9090a70e349f6f6bdfead95"
+    },
+    {
+      "path": "sfx.mjs",
+      "bytes": 4794,
+      "sha256": "d806d3f2122dab71b914c47f7d16a0260d50544c0f0c5b3804a36ba4a2541245",
+      "gitBlob": "183a5ba73aa93b9f98f9e3fcf0266698d2740730"
+    },
+    {
+      "path": "contract.mjs",
+      "bytes": 1882,
+      "sha256": "18159f97fe643574dcbc71bf0fe1151f0827757f8fe587c50015e6d7db053957",
+      "gitBlob": "44fcf32cab2b9577dd57736f6bab937e380783e1"
+    },
+    {
+      "path": "gallery-protocol.mjs",
+      "bytes": 2556,
+      "sha256": "19558fb5dd5e7f9579bab1a7fce4550858f380d9f1e3bdea7dab1af5e5ef8799",
+      "gitBlob": "4366fe942a0b9ba70e742b1013b50757be28ea49"
+    },
+    {
+      "path": "gallery-audio-bridge.mjs",
+      "bytes": 3294,
+      "sha256": "e852ee5280f23bad8c39ff6db6b70d972dd399b0bd86c9259f1970d35062d8ce",
+      "gitBlob": "40138cd97aa64c242dd9efc5e28f529c5885be7a"
+    },
+    {
+      "path": "runtime.mjs",
+      "bytes": 18328,
+      "sha256": "771eee53157d5cfedfe7b738a25c4a3bc6bbf4940edffd771be17fd2602be92d",
+      "gitBlob": "daf83ce385cc4fa92bc37ebe33ed0a492b00d144"
+    },
+    {
+      "path": "index.html",
+      "bytes": 3713,
+      "sha256": "f808748c50faf02595c02ccba908449b0e125fc16e8585cd14e5d194590ef7ca",
+      "gitBlob": "fce78819d44f46724ac7c1d08e9909291df251f9"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 4831,
+      "sha256": "3356557818e3698a612b57e4e2b7464711fd1a9403ccbd96e3d999ea5e1d1e61",
+      "gitBlob": "cbe8a17d425c120645ff214695f14fc2917d9e80"
+    }
+  ]
+}
