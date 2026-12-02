@@ -1,0 +1,91 @@
+{
+  "schema": "quantum-fusion-chain-inline-gallery/v1",
+  "groupId": "quantum-fusion-chain-astra62",
+  "versionId": "quantum-fusion-chain-astra62-r3",
+  "creativeIdentity": "quantum-fusion-chain-astra62-r3",
+  "creativeEdition": 3,
+  "creativeEditionLimit": 5,
+  "creatorModelId": "gpt-6.2-sol",
+  "creatorDisplayName": "GPT-6.2-Sol",
+  "creativeExecution": "Codex chat, direct creation authorized after confirmed exhaustion of Responses API credits.",
+  "page": "/public/astra62-quantum-fusion-chain/r3/gallery.html",
+  "entry": "gallery.html",
+  "standardFixture": "committed",
+  "lifetimeMs": 4000,
+  "backgroundGapMs": 900,
+  "firstFrameWindow": {
+    "uniformAgeMinInclusiveMs": 120,
+    "uniformAgeMaxInclusiveMs": 3449,
+    "submittedMinInclusiveMs": 120,
+    "submittedMaxInclusiveMs": 3449,
+    "requiresUniformAgeAndSubmittedAgeInWindow": true,
+    "requiresCompletionAndValidationBeforeLiveExpiry": true,
+    "liveExpiryMs": 4000,
+    "requiresSameCurrentGenerationAndSizes": true,
+    "pixelsProved": false
+  },
+  "uniform": {
+    "bytes": 32,
+    "values": [
+      "width",
+      "height",
+      "ageMs",
+      "scale292x135Dpr",
+      "reduced",
+      "live",
+      0,
+      0
+    ],
+    "entries": [
+      "vs",
+      "fs"
+    ]
+  },
+  "source": {
+    "creativeRoot": "quantum-fusion-chain-astra62-r1",
+    "previousEdition": "quantum-fusion-chain-astra62-r2",
+    "previousManifestSha256": "1296babfa06ab00b127957233d5a51d0cdfaede063abedff0c3bbebd4dcc3091",
+    "rootManifestSha256": "0ea9c8eb5d7382b4f7dbb7d43cdf63a4c96a2973654a7c520635427199a1c67b",
+    "rootShaderSha256": "f70249d49f1f80ba8d1635044a1853b2b281a7f221994f89788fc457fb950ad0",
+    "rootDesign": "https://github.com/Player13579/windows-dva-migration/blob/afd6d3db5c058bae5b612ea5a40fa73315a2c812/dva/outputs/request-20261126/quantum-fusion-chain-api-r1/DESIGN.json",
+    "basis": {
+      "repo": "Player13579/B",
+      "ref": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+      "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "extension": "e0fe7a0ea4191d0b24b1ab468e00a73280606"
+    }
+  },
+  "design": {
+    "continuity": "青緑の二つの水縁、まだ開いている暗い隙間、左から右へ閉じる接触前線、杏色の接合芯、液体と下縁に広がる暖色、最後の一滴と消灯。元の4000ms、休止900ms、接触ごとのPCMを継承。",
+    "changeHypothesis": "接合芯と液体下縁の受光を読み分ける比較。液体の厚みと位置で決まる下縁へ受光を寄せ、縁の外で局所的に減衰させる。接合していない位置の受光はゼロ。",
+    "evidenceScope": "R2公開親で二本の青緑の縁、暖色の接合芯、一滴、暗画面を観察。R1/R2の照り返しの優劣と連続性は未判定。R3は下縁への受光を同寸法・同時相で比較する仮説。通常音・本編は別評価。"
+  },
+  "files": [
+    {
+      "path": "fusion.mjs",
+      "bytes": 3570,
+      "sha256": "d31a082901c0e92b0f3a0c89d40381a37d3c18034c8c5206ffc3397d24cfa229"
+    },
+    {
+      "path": "effect.wgsl",
+      "bytes": 4696,
+      "sha256": "c4a458da77b35bf06d6c2ed43fd3075948db062a7d268866cecb1d99fa26e4b5"
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "bytes": 28303,
+      "sha256": "ac615eb37e1676e16ead3d2b644f876c9bdd4db1480e3cd720880715bc52c1eb"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 1062,
+      "sha256": "f420b3a9c19c469f791eaa9f0bc663986701cad7090db648cb28b30b6b3b372e"
+    }
+  ],
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "manualReview": false,
+  "automaticIframe": true
+}
