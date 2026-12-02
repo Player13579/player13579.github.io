@@ -1,0 +1,93 @@
+{
+  "schema": "dva-dot-e-source/v1",
+  "id": "dot-emp-cancellation-r4-rework",
+  "group": "dot-emp-cancellation",
+  "title": "逆位相EMP相殺",
+  "authorDisplayName": "dot",
+  "edition": 4,
+  "editionCap": 5,
+  "entry": "index.html",
+  "mainGameIntegration": "not-connected",
+  "adoption": "unknown",
+  "renderer": "WebGPU-only",
+  "designReferences": [
+    {
+      "path": "基底.md",
+      "bytes": 160990,
+      "sha256": "8ad9fdf72b5a92421a58338f387650b769aabdfc834a0514a6e18e5be09ce6a7",
+      "gitBlob": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "repository": "Player13579/B",
+      "branch": "Codex-honoo"
+    },
+    {
+      "path": "拡張.md",
+      "bytes": 74558,
+      "sha256": "bda3db11e4d516daa1fed7d4b21bd19fa6e220ff546745e50e6d95e983f5355f",
+      "gitBlob": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606",
+      "repository": "Player13579/B",
+      "branch": "Codex-honoo"
+    }
+  ],
+  "eventAuthority": {
+    "type": "visible-opposite-phase-settlement",
+    "requires": "emp-cancel / opposite, two distinct pulse receipts, shared axis, exact matching interaction:cancel causal identity",
+    "eventType": "emp-cancel",
+    "previewDurationMs": 1000,
+    "previewDisplayPolicy": "settlement-only",
+    "mainBlob": "9238ff809f7b9e6870f6a23a464f943c7b48e04b",
+    "workerBlob": "0ac42b1de55481819dccf0cf9deaf9763fef796c",
+    "provenance": "Exact r922 cancellation identity policy copied byte-for-byte from original public R4, which is preserved. No game state is modified."
+  },
+  "sources": [
+    {
+      "path": "index.html",
+      "bytes": 2303,
+      "sha256": "bc4230cda7ad5950dd36c9388b6022ddd4efef1a8b9e853eba6e92d0b2cbbe74"
+    },
+    {
+      "path": "host.mjs",
+      "bytes": 16477,
+      "sha256": "5c744efb619820f40c8ae5828b843865520ae2ccec429085bbfcb68d14d4d87f"
+    },
+    {
+      "path": "plan.mjs",
+      "bytes": 1406,
+      "sha256": "98b175c1d1c7e74c3aff11a0f120c67ba662a0ec8d4ca2c4f4c6356a9fc87272"
+    },
+    {
+      "path": "effect.mjs",
+      "bytes": 1542,
+      "sha256": "40f95ad85da9ccfb8f16466eedeaee70a66b264f0927014597046dbbca5c1c27"
+    },
+    {
+      "path": "mesh.mjs",
+      "bytes": 3000,
+      "sha256": "bf8a9c5add06ca59dead00f266f4ca8a549af839bfd1c2f71a2bad5ba35a3c39"
+    },
+    {
+      "path": "sfx.mjs",
+      "bytes": 716,
+      "sha256": "6dbfabc9131e329eb782fd80e464d8fc9e34b5580d5cc8cc8bc6fcd4986cea24"
+    },
+    {
+      "path": "gpu.mjs",
+      "bytes": 11115,
+      "sha256": "102ada9a69708f385a882536e164432c35c2b945e1ce124003aead5d259f9f2d"
+    },
+    {
+      "path": "plan.test.mjs",
+      "bytes": 2614,
+      "sha256": "7352cbd5d757a42eea14b4e136f3c252e04110892756f03a718861f71d9eff15"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 1895,
+      "sha256": "252f1cdc1bd27a7a0d3906dfccd679264221d2999e86ebc1eb603c5ee6d5e95c"
+    }
+  ],
+  "parentEdition": "dot-emp-cancellation-r1",
+  "label": "継ぎ目から返る燐光",
+  "previousCreative": "dot-emp-cancellation-r1",
+  "supersedesCreative": "dot-emp-cancellation-r4",
+  "retiredPackageUnchanged": true
+}

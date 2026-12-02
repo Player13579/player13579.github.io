@@ -1,0 +1,1158 @@
+{
+  "schema": "dva-dot-gallery-evidence/v1",
+  "id": "dot-emp-cancellation-r4-rework",
+  "author": "dot",
+  "previewOnly": true,
+  "acceptance": "pending-review",
+  "adoption": "unknown",
+  "mainGameIntegration": "not-connected",
+  "baseline": "66b92f4a261afe7e92d79e32d24f594af24aba54",
+  "referenceManifests": {
+    "r1": "fc096d9f954d20b6ff97b039d7100ba968c69ed19aeeaad4cde593c781cf79cc",
+    "r4-original": "b0a529bb906bbfb27c425241a2c6e489d07ba50b6ae66985400fb4c0b25c83ff",
+    "r3-rework": "ab50b935551ff969db3a6adba1821cfd632b1cf409cb1131f82ddd848ce6b91b"
+  },
+  "sourceClosure": [
+    {
+      "path": "index.html",
+      "bytes": 2303,
+      "sha256": "bc4230cda7ad5950dd36c9388b6022ddd4efef1a8b9e853eba6e92d0b2cbbe74"
+    },
+    {
+      "path": "host.mjs",
+      "bytes": 16477,
+      "sha256": "5c744efb619820f40c8ae5828b843865520ae2ccec429085bbfcb68d14d4d87f"
+    },
+    {
+      "path": "plan.mjs",
+      "bytes": 1406,
+      "sha256": "98b175c1d1c7e74c3aff11a0f120c67ba662a0ec8d4ca2c4f4c6356a9fc87272"
+    },
+    {
+      "path": "effect.mjs",
+      "bytes": 1542,
+      "sha256": "40f95ad85da9ccfb8f16466eedeaee70a66b264f0927014597046dbbca5c1c27"
+    },
+    {
+      "path": "mesh.mjs",
+      "bytes": 3000,
+      "sha256": "bf8a9c5add06ca59dead00f266f4ca8a549af839bfd1c2f71a2bad5ba35a3c39"
+    },
+    {
+      "path": "sfx.mjs",
+      "bytes": 716,
+      "sha256": "6dbfabc9131e329eb782fd80e464d8fc9e34b5580d5cc8cc8bc6fcd4986cea24"
+    },
+    {
+      "path": "gpu.mjs",
+      "bytes": 11115,
+      "sha256": "102ada9a69708f385a882536e164432c35c2b945e1ce124003aead5d259f9f2d"
+    },
+    {
+      "path": "plan.test.mjs",
+      "bytes": 2614,
+      "sha256": "7352cbd5d757a42eea14b4e136f3c252e04110892756f03a718861f71d9eff15"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 1895,
+      "sha256": "252f1cdc1bd27a7a0d3906dfccd679264221d2999e86ebc1eb603c5ee6d5e95c"
+    }
+  ],
+  "manifestSHA256": "97b36a350d8891563a993bec6bf1736cb91b511885c8d0e1e3182b5cac13863d",
+  "contract": "admit() identical to original R4; existing two receipt IDs, same-axis exchange invariant, exact opposite-phase event and r922 causal key required.",
+  "cpu": {
+    "meshCases": 2004,
+    "invalidEventTests": 19,
+    "opaqueInnerBoundary": "same exact zero when panes touch at 330ms; then moves outward on both sides without extending the outer boundary",
+    "audioRates": 6,
+    "listening": "not-run"
+  },
+  "webgpu": {
+    "browser": "158.0.8127.88",
+    "launch": [
+      "--enable-unsafe-webgpu",
+      "--enable-unsafe-swiftshader",
+      "--use-webgpu-adapter=swiftshader",
+      "--enable-features=Vulkan",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--use-vulkan=swiftshader"
+    ],
+    "sandbox": true,
+    "scale": "1.7m = 64 CSS px, DPR1, same fixture angle .24 rad",
+    "mode": "Real WebGPU swapchain in synthetic same-origin iframe, Software Vulkan/ANGLE/SwiftShader; no fallback rendering.",
+    "cycles": [
+      {
+        "id": "dot-emp-cancellation-r1",
+        "presented": 61,
+        "outcome": "expired"
+      },
+      {
+        "id": "dot-emp-cancellation-r3-rework",
+        "presented": 60,
+        "outcome": "expired"
+      },
+      {
+        "id": "dot-emp-cancellation-r4-rework",
+        "presented": 60,
+        "outcome": "expired"
+      }
+    ],
+    "firstFrames": [
+      {
+        "id": "dot-emp-cancellation-r1",
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "canvasConnected": true,
+        "passes": 4,
+        "viewportWidth": 288,
+        "viewportHeight": 208,
+        "causeId": "magic_emp_cancel_fixture_1",
+        "frame": 3,
+        "age": 120.30000000596047,
+        "sameDevice": true
+      },
+      {
+        "id": "dot-emp-cancellation-r3-rework",
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "canvasConnected": true,
+        "passes": 4,
+        "viewportWidth": 288,
+        "viewportHeight": 208,
+        "causeId": "magic_emp_cancel_fixture_1",
+        "frame": 3,
+        "age": 104.09999999105929,
+        "sameDevice": true
+      },
+      {
+        "id": "dot-emp-cancellation-r4-rework",
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "canvasConnected": true,
+        "passes": 4,
+        "viewportWidth": 288,
+        "viewportHeight": 208,
+        "causeId": "magic_emp_cancel_fixture_1",
+        "frame": 3,
+        "age": 13.1999999910593,
+        "sameDevice": true
+      }
+    ],
+    "offClearMatchesInitialAllVersionsModes": true,
+    "attempt": "a124bef1-89b2-4da5-8bdd-65ccffbe2d7d",
+    "errors": [],
+    "capturesPerVariant": 44,
+    "negativeAdmissionResults": [
+      {
+        "ok": false,
+        "reason": "invalid-or-expired"
+      },
+      {
+        "ok": false,
+        "reason": "invalid-or-expired"
+      },
+      {
+        "ok": false,
+        "reason": "invalid-or-expired"
+      },
+      {
+        "ok": false,
+        "reason": "invalid-or-expired"
+      },
+      {
+        "ok": false,
+        "reason": "invalid-or-expired"
+      }
+    ],
+    "r1ThresholdSilhouetteIoUAt330ms": 0.6748,
+    "r3ReworkThresholdSilhouetteIoUAt520ms": 0.5864,
+    "comparisons": {
+      "r1": {
+        "dark": {
+          "175": {
+            "n": 2047,
+            "components": [
+              1025,
+              1022
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 2047,
+            "axisSpan": [
+              -46.8,
+              46.8
+            ],
+            "nearLeft": -21.7,
+            "nearRight": 21.7
+          },
+          "330": {
+            "n": 2206,
+            "components": [
+              2204
+            ],
+            "centrePeak": 203,
+            "centrePixels": 112,
+            "shellPixels": 1164,
+            "axisSpan": [
+              -25.2,
+              25.2
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "465": {
+            "n": 1615,
+            "components": [
+              1613
+            ],
+            "centrePeak": 154,
+            "centrePixels": 112,
+            "shellPixels": 882,
+            "axisSpan": [
+              -22.1,
+              22.3
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "520": {
+            "n": 905,
+            "components": [
+              451,
+              438
+            ],
+            "centrePeak": 50,
+            "centrePixels": 38,
+            "shellPixels": 541,
+            "axisSpan": [
+              -18.2,
+              18.9
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "570": {
+            "n": 464,
+            "components": [
+              241,
+              223
+            ],
+            "centrePeak": 1,
+            "centrePixels": 22,
+            "shellPixels": 198,
+            "axisSpan": [
+              -15.3,
+              15.8
+            ],
+            "nearLeft": -5.7,
+            "nearRight": 5.7
+          },
+          "585": {
+            "n": 374,
+            "components": [
+              198,
+              176
+            ],
+            "centrePeak": 1,
+            "centrePixels": 24,
+            "shellPixels": 130,
+            "axisSpan": [
+              -14.3,
+              14.8
+            ],
+            "nearLeft": -5.5,
+            "nearRight": 5.5
+          },
+          "650": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        },
+        "light": {
+          "175": {
+            "n": 1364,
+            "components": [
+              720,
+              644
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 1364,
+            "axisSpan": [
+              -43.9,
+              43.6
+            ],
+            "nearLeft": -24.1,
+            "nearRight": 22.9
+          },
+          "330": {
+            "n": 1218,
+            "components": [
+              1216
+            ],
+            "centrePeak": 59,
+            "centrePixels": 112,
+            "shellPixels": 276,
+            "axisSpan": [
+              -15.8,
+              17.2
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "465": {
+            "n": 761,
+            "components": [
+              375,
+              320,
+              66
+            ],
+            "centrePeak": 47,
+            "centrePixels": 82,
+            "shellPixels": 147,
+            "axisSpan": [
+              -14.1,
+              16.0
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "570": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          },
+          "650": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        },
+        "reduced": {
+          "175": {
+            "n": 1563,
+            "components": [
+              786,
+              777
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 1563,
+            "axisSpan": [
+              -56.8,
+              56.5
+            ],
+            "nearLeft": -31.6,
+            "nearRight": 31.6
+          },
+          "330": {
+            "n": 1694,
+            "components": [
+              1694
+            ],
+            "centrePeak": 203,
+            "centrePixels": 112,
+            "shellPixels": 890,
+            "axisSpan": [
+              -25.0,
+              25.4
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "465": {
+            "n": 892,
+            "components": [
+              429,
+              417,
+              46
+            ],
+            "centrePeak": 151,
+            "centrePixels": 60,
+            "shellPixels": 528,
+            "axisSpan": [
+              -19.9,
+              20.3
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "520": {
+            "n": 372,
+            "components": [
+              187,
+              173
+            ],
+            "centrePeak": 50,
+            "centrePixels": 24,
+            "shellPixels": 150,
+            "axisSpan": [
+              -15.1,
+              16.0
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "570": {
+            "n": 21,
+            "components": [
+              12
+            ],
+            "centrePeak": 0,
+            "centrePixels": 7,
+            "shellPixels": 5,
+            "axisSpan": [
+              5.4,
+              12.1
+            ],
+            "nearLeft": null,
+            "nearRight": 5.4
+          },
+          "585": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          },
+          "650": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        }
+      },
+      "r3-rework": {
+        "dark": {
+          "175": {
+            "n": 1709,
+            "components": [
+              857,
+              852
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 1709,
+            "axisSpan": [
+              -46.4,
+              46.5
+            ],
+            "nearLeft": -21.7,
+            "nearRight": 21.7
+          },
+          "330": {
+            "n": 1801,
+            "components": [
+              1801
+            ],
+            "centrePeak": 204,
+            "centrePixels": 112,
+            "shellPixels": 860,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "465": {
+            "n": 1765,
+            "components": [
+              1763
+            ],
+            "centrePeak": 201,
+            "centrePixels": 112,
+            "shellPixels": 856,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "520": {
+            "n": 1575,
+            "components": [
+              1575
+            ],
+            "centrePeak": 20,
+            "centrePixels": 8,
+            "shellPixels": 848,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "570": {
+            "n": 820,
+            "components": [
+              420,
+              400
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 627,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -4.1,
+            "nearRight": 4.1
+          },
+          "585": {
+            "n": 589,
+            "components": [
+              307,
+              280
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 497,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -4.4,
+            "nearRight": 4.4
+          },
+          "650": {
+            "n": 292,
+            "components": [
+              126,
+              103,
+              32,
+              31
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 237,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -5.3,
+            "nearRight": 5.3
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        },
+        "light": {
+          "175": {
+            "n": 1581,
+            "components": [
+              795,
+              786
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 1581,
+            "axisSpan": [
+              -44.7,
+              45.2
+            ],
+            "nearLeft": -21.7,
+            "nearRight": 21.7
+          },
+          "330": {
+            "n": 1640,
+            "components": [
+              1640
+            ],
+            "centrePeak": 59,
+            "centrePixels": 112,
+            "shellPixels": 736,
+            "axisSpan": [
+              -23.4,
+              23.7
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "465": {
+            "n": 1624,
+            "components": [
+              1624
+            ],
+            "centrePeak": 58,
+            "centrePixels": 112,
+            "shellPixels": 737,
+            "axisSpan": [
+              -23.4,
+              23.7
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "570": {
+            "n": 758,
+            "components": [
+              383,
+              375
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 567,
+            "axisSpan": [
+              -24.1,
+              24.4
+            ],
+            "nearLeft": -4.1,
+            "nearRight": 4.1
+          },
+          "650": {
+            "n": 148,
+            "components": [
+              78,
+              64
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 147,
+            "axisSpan": [
+              -23.9,
+              23.9
+            ],
+            "nearLeft": -9.9,
+            "nearRight": 12.9
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        },
+        "reduced": {
+          "175": {
+            "n": 1462,
+            "components": [
+              731,
+              731
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 1462,
+            "axisSpan": [
+              -40.1,
+              40.2
+            ],
+            "nearLeft": -15.4,
+            "nearRight": 15.4
+          },
+          "330": {
+            "n": 1531,
+            "components": [
+              1531
+            ],
+            "centrePeak": 204,
+            "centrePixels": 112,
+            "shellPixels": 728,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "465": {
+            "n": 1511,
+            "components": [
+              1511
+            ],
+            "centrePeak": 200,
+            "centrePixels": 112,
+            "shellPixels": 725,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "520": {
+            "n": 1077,
+            "components": [
+              530,
+              523,
+              12,
+              12
+            ],
+            "centrePeak": 11,
+            "centrePixels": 0,
+            "shellPixels": 688,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -0.1,
+            "nearRight": 0.1
+          },
+          "570": {
+            "n": 335,
+            "components": [
+              173,
+              162
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 292,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -4.9,
+            "nearRight": 4.9
+          },
+          "585": {
+            "n": 256,
+            "components": [
+              118,
+              102,
+              16,
+              14
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 205,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -4.9,
+            "nearRight": 4.9
+          },
+          "650": {
+            "n": 188,
+            "components": [
+              82,
+              64,
+              15,
+              11
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 166,
+            "axisSpan": [
+              -24.6,
+              24.6
+            ],
+            "nearLeft": -6.8,
+            "nearRight": 6.5
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        }
+      },
+      "r4-rework": {
+        "dark": {
+          "175": {
+            "n": 1639,
+            "components": [
+              821,
+              818
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 1639,
+            "axisSpan": [
+              -42.8,
+              44.0
+            ],
+            "nearLeft": -20.3,
+            "nearRight": 20.3
+          },
+          "330": {
+            "n": 1703,
+            "components": [
+              1703
+            ],
+            "centrePeak": 213,
+            "centrePixels": 112,
+            "shellPixels": 676,
+            "axisSpan": [
+              -22.9,
+              24.1
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "465": {
+            "n": 1687,
+            "components": [
+              1687
+            ],
+            "centrePeak": 201,
+            "centrePixels": 112,
+            "shellPixels": 676,
+            "axisSpan": [
+              -22.9,
+              24.1
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "520": {
+            "n": 1060,
+            "components": [
+              537,
+              523
+            ],
+            "centrePeak": 8,
+            "centrePixels": 0,
+            "shellPixels": 669,
+            "axisSpan": [
+              -22.9,
+              24.1
+            ],
+            "nearLeft": -3.6,
+            "nearRight": 3.4
+          },
+          "570": {
+            "n": 292,
+            "components": [
+              182,
+              109
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 268,
+            "axisSpan": [
+              -22.9,
+              24.1
+            ],
+            "nearLeft": -9.0,
+            "nearRight": 9.2
+          },
+          "585": {
+            "n": 189,
+            "components": [
+              70,
+              42,
+              38,
+              29
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 170,
+            "axisSpan": [
+              -22.7,
+              24.1
+            ],
+            "nearLeft": -9.5,
+            "nearRight": 8.2
+          },
+          "650": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        },
+        "light": {
+          "175": {
+            "n": 1483,
+            "components": [
+              748,
+              735
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 1483,
+            "axisSpan": [
+              -41.6,
+              42.8
+            ],
+            "nearLeft": -20.3,
+            "nearRight": 20.3
+          },
+          "330": {
+            "n": 1508,
+            "components": [
+              1508
+            ],
+            "centrePeak": 64,
+            "centrePixels": 112,
+            "shellPixels": 572,
+            "axisSpan": [
+              -21.0,
+              22.4
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "465": {
+            "n": 1484,
+            "components": [
+              1484
+            ],
+            "centrePeak": 60,
+            "centrePixels": 112,
+            "shellPixels": 572,
+            "axisSpan": [
+              -21.0,
+              22.4
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "570": {
+            "n": 246,
+            "components": [
+              154,
+              91
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 231,
+            "axisSpan": [
+              -22.2,
+              23.6
+            ],
+            "nearLeft": -9.2,
+            "nearRight": 9.2
+          },
+          "650": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        },
+        "reduced": {
+          "175": {
+            "n": 1347,
+            "components": [
+              674,
+              673
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 1347,
+            "axisSpan": [
+              -38.7,
+              39.9
+            ],
+            "nearLeft": -15.8,
+            "nearRight": 15.8
+          },
+          "330": {
+            "n": 1402,
+            "components": [
+              1402
+            ],
+            "centrePeak": 213,
+            "centrePixels": 112,
+            "shellPixels": 553,
+            "axisSpan": [
+              -22.2,
+              24.1
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "465": {
+            "n": 1381,
+            "components": [
+              1381
+            ],
+            "centrePeak": 198,
+            "centrePixels": 112,
+            "shellPixels": 553,
+            "axisSpan": [
+              -22.2,
+              24.1
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "520": {
+            "n": 644,
+            "components": [
+              341,
+              303
+            ],
+            "centrePeak": 1,
+            "centrePixels": 0,
+            "shellPixels": 468,
+            "axisSpan": [
+              -22.2,
+              24.1
+            ],
+            "nearLeft": -5.8,
+            "nearRight": 5.1
+          },
+          "570": {
+            "n": 69,
+            "components": [
+              30,
+              20,
+              9
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 69,
+            "axisSpan": [
+              -20.8,
+              21.7
+            ],
+            "nearLeft": -10.7,
+            "nearRight": 10.5
+          },
+          "585": {
+            "n": 31,
+            "components": [
+              18
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 31,
+            "axisSpan": [
+              -14.3,
+              15.3
+            ],
+            "nearLeft": -10.7,
+            "nearRight": 10.7
+          },
+          "650": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        }
+      }
+    },
+    "measurement": "RGB max-channel change >=18 relative to empty background. Centre peak in |axis|<1 CSSpx and |perpendicular|<5 CSSpx. Components8 >=9px.",
+    "visualRead": "Amber satin panels approach and form an exact shared seam. The inner material is cut away first; the remaining material bends back into two articulated folds. At the comparison time, colder R3 rework still reads as a fuller pair of shaped panes with a central notch. Original R4 never touches."
+  },
+  "notVerified": [
+    "actual hosted parent switch",
+    "speaker perception",
+    "hardware Safari/iPad",
+    "in-game playback",
+    "adoption"
+  ]
+}
