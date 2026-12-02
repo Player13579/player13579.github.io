@@ -1,0 +1,86 @@
+{
+  "schema": "dva-gallery-embedded-package/v1",
+  "groupId": "clairvoyance-manual-start-astra62",
+  "versionId": "clairvoyance-manual-start-astra62-r5",
+  "creativeIdentity": "clairvoyance-manual-start-astra62-r5",
+  "creativeEdition": 5,
+  "creativeEditionLimit": 5,
+  "creativeAuthor": "GPT-6.2-Sol",
+  "creatorModelId": "gpt-6.2-sol",
+  "creativeExecution": "Direct Codex work under the standing authorization following confirmed Responses API credit exhaustion.",
+  "source": {
+    "creativeRoot": "clairvoyance-manual-start-astra62-r1",
+    "rootDesignSha256": "08c9fdb6addb6c7b0854d9347d32cc498180a0d8392f5c5c32e779ded66b937a",
+    "previousEdition": "clairvoyance-manual-start-astra62-r4",
+    "previousManifestSha256": "a6b0d60e3581578327b2c68a8b8644d5d3a9e6f95f1ace9662627563e670a947",
+    "basis": {
+      "repository": "Player13579/B",
+      "ref": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+      "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+    }
+  },
+  "entry": "gallery.html",
+  "originalStandalone": "index.html",
+  "page": "gallery.html?embed=1&galleryAutoLoop=1&galleryVersionId=clairvoyance-manual-start-astra62-r5",
+  "protocol": "dva-gallery-startup/v1",
+  "standardFixture": "start",
+  "lifetimeMs": 1080,
+  "interCauseRestMs": 500,
+  "uniform": {
+    "bytes": 32,
+    "values": [
+      "width",
+      "height",
+      "ageMs",
+      "scale",
+      "reduced",
+      "live",
+      0,
+      0
+    ]
+  },
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "manualReview": false,
+  "automaticIframe": true,
+  "design": {
+    "continuity": "本人の手動OFF→ONが成立した時だけ、真鍮の六枚羽根が接線方向に開き、琥珀ガラスと中央のキャッチライトが現れ、暗い状態へ戻る。86 px外径、1080ms、515msの留め音と全PCMを継承。",
+    "changeHypothesis": "開口縁から固定真鍮環の内肩までの距離が縮むにつれて、内肩の反射が届く。元のキャッチライトで内肩の光を強め、固定内輪の反射と動く羽根を通常表示で読み分けられるか比較する。",
+    "evidenceScope": "R4単独の逐次静止で六枚の真鍮羽根、中央の琥珀光と周囲の暖色、終端を確認した。固定内輪の反射差と開口運動の連続性は未確認。"
+  },
+  "files": [
+    {
+      "path": "effect.wgsl",
+      "sha256": "de1c4d1478f12b0c31889ff4f62d6d41e8d9bd5b0a2b7a744929c48b2252876f",
+      "bytes": 5818
+    },
+    {
+      "path": "activation.mjs",
+      "sha256": "cd66b31026983c0057b5b64ba72792b8929dbdeb3bb73397d53449ab24133512",
+      "bytes": 1906
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "sha256": "e864ee08b67e4f114b33ad42b1a0d744ea45cd6d0710b33a8386eeee10c9d625",
+      "bytes": 17790
+    },
+    {
+      "path": "gallery.html",
+      "sha256": "06895b2c302f4a979c3e83aaec69e35f911deacee458ff9e5b6ea9b1e0d9053e",
+      "bytes": 1392
+    },
+    {
+      "path": "preview.mjs",
+      "sha256": "430aff5501f467d8b47bb8237b3e57c5eb9f12c8c8dfc9991f635d4dcae9c32e",
+      "bytes": 7805
+    },
+    {
+      "path": "index.html",
+      "sha256": "7fd14ac67576a685132336b95d7037aa0426e9b6a747b2625341d7a7cc563bca",
+      "bytes": 1967
+    }
+  ]
+}
