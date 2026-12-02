@@ -1,0 +1,95 @@
+{
+  "schema": "dva-gallery-embedded-package/v1",
+  "groupId": "hacker-mana-gpu-accrual-astra62",
+  "versionId": "hacker-mana-gpu-accrual-astra62-r3",
+  "creativeEdition": 3,
+  "creativeEditionLimit": 5,
+  "creativeAuthor": "GPT-6.2-Sol",
+  "creatorModelId": "gpt-6.2-sol",
+  "creativeExecution": "Codex chat. Direct creation authorized following confirmed Responses API credit exhaustion.",
+  "entry": "gallery.html",
+  "originalStandalone": "index.html",
+  "page": "gallery.html?embed=1&galleryAutoLoop=1&galleryVersionId=hacker-mana-gpu-accrual-astra62-r3",
+  "protocol": "dva-gallery-startup/v1",
+  "standardFixture": "single",
+  "manualReview": false,
+  "automaticIframe": true,
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "lifetimeMs": 1380,
+  "interCauseRestMs": 500,
+  "uniform": {
+    "bytes": 32,
+    "values": [
+      "width",
+      "height",
+      "ageMs",
+      "scale",
+      "reduced",
+      "live",
+      "live ? 1 : 0",
+      0
+    ]
+  },
+  "audio": {
+    "originalFunctionUnchanged": true,
+    "delegation": "makeCue(rate,1)",
+    "singleSecondTap": "silent"
+  },
+  "source": {
+    "creativeRoot": "hacker-mana-gpu-accrual-astra62-r1",
+    "rootDesignSha256": "686f102fe18839f95911be60ab69bab8f96b3babf54945ad5c903bb1613d8cfb",
+    "previousEdition": "hacker-mana-gpu-accrual-astra62-r2",
+    "previousManifestSha256": "73986cac738b93b56e2693edfecd764dd396765204db96c52e3351cffc77d807",
+    "basis": {
+      "repository": "Player13579/B",
+      "ref": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+      "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+    }
+  },
+  "design": {
+    "continuity": "左のシアン入力管から中央の演算ダイを経由し、銅の導体で右の蓄積窓1/2個を琥珀色に点灯。1窓200ms、点灯順・1380ms寿命・通常/軽減・PCMを継承。",
+    "changeHypothesis": "同じ時相の入力・演算・蓄積を光源とし、管の縁、演算パッケージ、導体と電荷が移動した区間、登録窓の近傍の基板に有限な反射を追加。各光源に結び付いた距離減衰と遮蔽を使い、未点灯窓を暗く保つ。",
+    "evidenceScope": "R2実画面で左から右への順次点灯は読めたが、発光が主に点灯部に留まった所見に対する改稿。実寸・通常速度での画質、聴感、本編は別評価。"
+  },
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 2129,
+      "sha256": "f24d9adc61b9ad6967e570e7ba4e4662bc16fff61bec88fa078db53bcb3df5aa"
+    },
+    {
+      "path": "preview.mjs",
+      "bytes": 7847,
+      "sha256": "d7c6e8ad3c5ff1b15fa7437ba97b9ee321e20e3f2d52d6f99dc6f7af8de61835"
+    },
+    {
+      "path": "accrual.mjs",
+      "bytes": 2638,
+      "sha256": "f2013474fcf1f2a064bd5e9b03d4b97b4a9f03ec51b884330345822b0629c70c"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 1438,
+      "sha256": "3fc4e42f4a6380a2b71166381d53c72458f9956757e27bd20241990a67218260"
+    },
+    {
+      "path": "gallery-effect.mjs",
+      "bytes": 300,
+      "sha256": "cb5380f731d88c758a5e28221fb93b20dc4ada546cbf2e453c86d08cdb0d8477"
+    },
+    {
+      "path": "effect.wgsl",
+      "bytes": 7653,
+      "sha256": "3cec7d96afacf368fd678836778c2462dc8bf1f3d37cfe2f1c5b2ea55da22828"
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "bytes": 17797,
+      "sha256": "6227453cd354adfbed5b04326d597433eba511ecd67c542702185a0e1949ec19"
+    }
+  ]
+}
