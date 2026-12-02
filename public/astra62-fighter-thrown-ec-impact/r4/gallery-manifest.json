@@ -1,0 +1,70 @@
+{
+  "schema": "dva-thrown-ec-impact-inline/v1",
+  "groupId": "fighter-thrown-ec-impact-astra62",
+  "versionId": "fighter-thrown-ec-impact-astra62-r4",
+  "title": "ファイターの投擲EC衝撃波・着弾解放 R4",
+  "creativeAuthor": "GPT-6.2-Sol",
+  "creatorModelId": "gpt-6.2-sol",
+  "creativeExecution": "Codex chat, high",
+  "creativeRouting": "Astra Responses reported credit_balance_exhausted and produced no output. Used the existing instruction for direct creation after credit exhaustion.",
+  "creativeEdition": 4,
+  "creativeEditionLimit": 5,
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "entry": "gallery.html",
+  "originalStandalone": "index.html",
+  "lifetimeMs": 880,
+  "uniformBytes": 48,
+  "fixture": "west",
+  "source": {
+    "creativeRoot": "fighter-thrown-ec-impact-astra62-r1",
+    "previousEdition": "fighter-thrown-ec-impact-astra62-r3",
+    "rootWgslSha256": "2b9b799d74324dd5496302bac5630076e5800021f9d8293d8229568a56328525",
+    "previousWgslSha256": "93269883670bdda136d12a12287c0c6abf5c6cbe24aae6f3ae169a1493aefef3",
+    "basis": {
+      "repository": "Player13579/B",
+      "ref": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+      "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+    }
+  },
+  "design": {
+    "retained": "確定着弾の登録位置にある小さな菱形、短い中心光、琥珀の同心圧力波と落ち着いた青緑の内斜面、波面に限る床目地の変位、床の静止復帰を保持。表示半径54（世界半径180）、進行は680msまで、849msまでに消光、寿命880ms。左・右の着弾fixtureとECの入力条件、減衰する単発音も維持。",
+    "changeHypothesis": "着弾点に短い露光を戻し、同じ波面の通過で面材に光が乗る範囲と減衰を調整。琥珀の圧縮部を先頭に保ち、目地の暗さを残しながら後方のタイル面へ広く青緑を返す。中心の直接光は先に消し、面材の残光も半径内で一度だけ減衰する。",
+    "comparison": "R1/R3/R4を同じ表示寸法・DPR・通常速度で再生し、最初の中心光、圧力波の位置、波面前後の床の照度差と目地、終端の静止復帰を確認。通常音の聴感と同期は別途確認。"
+  },
+  "files": [
+    {
+      "path": "effect.wgsl",
+      "sha256": "bfe567f876a20d45f93ae89199eb683797873ef18cf4c5206d93cbaa0c6c150c",
+      "bytes": 3680
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "sha256": "e864ee08b67e4f114b33ad42b1a0d744ea45cd6d0710b33a8386eeee10c9d625",
+      "bytes": 17790
+    },
+    {
+      "path": "gallery.html",
+      "sha256": "dee95f61858233497331e472f1ff195bc5e1547859582349aed90d51cb2f9939",
+      "bytes": 1405
+    },
+    {
+      "path": "impact.mjs",
+      "sha256": "f8171aef69ff88523d0971ea011bf70bf6f77e6e7e9909464e41a2bb900f3572",
+      "bytes": 1812
+    },
+    {
+      "path": "index.html",
+      "sha256": "f389e69609d030bff7daba87e8f40dad61613a5af154ab16e5d305cf9ade7a2e",
+      "bytes": 1999
+    },
+    {
+      "path": "preview.mjs",
+      "sha256": "3bc3aa091f381b38e433518d01f468d12d5ebb7df7d4814cb9a32ab8b833490e",
+      "bytes": 7915
+    }
+  ]
+}
