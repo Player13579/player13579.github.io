@@ -46,9 +46,9 @@ fn fromWindow(p:vec2f, origin:vec2f, tilt:f32, span:f32)->vec2f{
  let near=(1.-smoothstep(.11,1.,ellipse(vec2f(u,v),vec2f(71.,span+8.))))*.08;
  return vec2f(core,near);
 }
-@fragment fn fragment(@builtin(position) f:vec4f)->@location(0) vec4f{
+fn renderEffect(p:vec2f)->vec4f {
  if(scene.enabled<.5){return vec4f(0.);}
- let p=f.xy;let t=select(scene.time,2.7,scene.reduced>.5);
+let t=select(scene.time,2.7,scene.reduced>.5);
  let light=fromWindow(p,vec2f(43,288),.28,39.)+fromWindow(p,vec2f(36,375),.24,40.)+fromWindow(p,vec2f(41,463),.22,33.);
  let floorMask=max(box(p,vec2f(104,341),vec2f(891,470),13.),
                   box(p,vec2f(407,125),vec2f(498,800),13.));
@@ -65,7 +65,48 @@ fn fromWindow(p:vec2f, origin:vec2f, tilt:f32, span:f32)->vec2f{
  let rgb=vec3f(1.,.89,.59)*lit+vec3f(.18,.23,.19)*leafShadow+vec3f(1.,.965,.77)*origin;
  return vec4f(min(rgb,vec3f(outAlpha)),outAlpha);
 }
-`;
+// Gallery stage only: three window apertures and the bare stone receiving paths.
+fn prevRect(p:vec2f, lo:vec2f, hi:vec2f)->f32 {
+ let d=min(p-lo,hi-p);
+ return smoothstep(0.,1.35,min(d.x,d.y));
+}
+fn prevPane(p:vec2f, c:vec2f)->vec4f {
+ let q=p-c;
+ let rim=prevRect(q,vec2f(-22.,-35.),vec2f(22.,35.));
+ let reveal=prevRect(q,vec2f(-18.,-31.),vec2f(18.,31.));
+ let glazing=prevRect(q,vec2f(-12.,-26.),vec2f(12.,26.));
+ let mull=glazing*(1.-smoothstep(1.4,2.8,abs(q.y+4.)));
+ let glint=glazing*(1.-smoothstep(0.,1.8,abs(q.x+8.+q.y*.055)));
+ var col=vec3f(.085,.115,.117)*rim;
+ col=mix(col,vec3f(.179,.243,.243),reveal);
+ col=mix(col,vec3f(.382,.534,.536),glazing);
+ col=mix(col,vec3f(.104,.145,.153),mull*.92);
+ col=mix(col,vec3f(.66,.77,.70),glint*.47);
+ return vec4f(col,rim);
+}
+fn prevStage(p:vec2f)->vec4f {
+ let arm=prevRect(p,vec2f(83.,334.),vec2f(561.,473.));
+ let leg=prevRect(p,vec2f(401.,268.),vec2f(500.,665.));
+ let slab=max(arm,leg);
+ let lip=max(prevRect(p,vec2f(87.,338.),vec2f(557.,469.)),
+             prevRect(p,vec2f(405.,272.),vec2f(496.,661.)));
+ let local=vec2f((p.x+fract(floor(p.y/43.)*.5)*40.)/80.,p.y/43.);
+ let jointX=1.-smoothstep(.006,.023,abs(fract(local.x)-.5));
+ let jointY=1.-smoothstep(.009,.022,abs(fract(local.y)-.5));
+ let joint=max(jointX,jointY);
+ let tile=fract(sin(floor(local.x)*27.1+floor(local.y)*93.9)*753.19);
+ let stone=vec3f(.242,.242,.225)+vec3f(.085,.084,.074)*tile;
+ let floor=mix(vec3f(.113,.125,.126)*slab,mix(stone,vec3f(.166,.177,.172),joint*.79),lip);
+ let win=prevPane(p,vec2f(43.,288.))+prevPane(p,vec2f(36.,375.))+prevPane(p,vec2f(41.,463.));
+ return vec4f(win.rgb+floor*(1.-win.a),max(slab,win.a));
+}
+@fragment fn fragment(@builtin(position) f:vec4f)->@location(0) vec4f {
+ let p=f.xy+vec2f(0.,225.);
+ let base=prevStage(p);
+ let fx=renderEffect(p);
+ return fx + base*(1.-fx.a);
+}
+`; 
 
 const ui=typeof document==='undefined'?null:{
  canvas:document.querySelector('canvas'),status:document.getElementById('status'),
@@ -131,9 +172,6 @@ async function start(){
    fragment:{module,entryPoint:'fragment',targets:[{format}]},primitive:{topology:'triangle-list'}});
   const input=device.createBuffer({size:16,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
   const bind=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:input}}]});
-  const fixture=[...document.querySelectorAll('#scene img')];
-  await Promise.all(fixture.map(i=>i.decode()));
-  if(fixture[0].naturalWidth!==4800||fixture[0].naturalHeight!==3400||fixture[1].naturalWidth!==372||fixture[1].naturalHeight!==647)throw Error('温室マップ寸法が一致しません');
   if(dead)return;
   const u=new Float32Array(4);
   const draw=(now)=>{
