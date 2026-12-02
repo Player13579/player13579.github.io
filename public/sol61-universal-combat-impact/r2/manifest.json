@@ -1,0 +1,62 @@
+{
+  "schema": "universal-combat-impact-gallery-package/v1",
+  "versionId": "universal-combat-impact-sol61-r2",
+  "creativeEdition": 2,
+  "creativeEditionLimit": 5,
+  "creativeAuthor": "GPT-6.2-Sol",
+  "creatorModelId": "gpt-6.2-sol",
+  "production": "Codex direct production under the existing credit-exhaustion fallback.",
+  "derivedFrom": {
+    "versionId": "universal-combat-impact-sol61-r1",
+    "creativeAuthor": "GPT-6.1-Sol",
+    "manifestSha256": "2aa4a8df185f525c688806b355c77a922f31c94691e126770f398f8182d15396",
+    "planBlob": "33a5216d3b2b5302553b1300dce5ac3cb78f08f9"
+  },
+  "design": {
+    "retained": "固定の戦闘通知地点、青緑の発光体と核、外へ走る曲面クレスト、周囲の加算スピル、投影、結果を扱わない抽象表現、R1プレビューの850msと音の扱い。既存本編の音は対象外。",
+    "basis": "R1の公開画面でシアンの楕円と弧の発光および再出現を観察。核と弧の時間的結びつき、各周のGPU完了、通常音は未判定。",
+    "hypothesis": "弧を発光核の近くで立ち上げ、核の光が穏やかになるのと同時に弧を強めて外へ広げる。実寸で中心から曲面へのつながりが追えるかを比較する。"
+  },
+  "quality": "not-reviewed",
+  "adoption": "not-adopted",
+  "integration": "not-connected",
+  "files": {
+    "gallery-adapter.js": {
+      "gitBlob": "1b7660a3fbc54ea3cec2fe5459ebeaf829a5d81e",
+      "sha256": "7dd63e110db3d04d014914f4a546fbb3fc10c5812c4c82e8765454e72498e279"
+    },
+    "gallery.html": {
+      "gitBlob": "529da7c79fcef5672fc65865f1718d6f30b678cb",
+      "sha256": "64b938d0825e27e4b72558f6ad8f088fdbeb595b21b045596a9c37304b2fb353"
+    },
+    "index.html": {
+      "gitBlob": "1b53cc4e34b449dd9863d5db9b4dbb126bdd87ca",
+      "sha256": "44d666b10b176092ef3f7315773e62c6c9c4d067e1aafff8abbaf484e6b57e6c"
+    },
+    "plan-function.js": {
+      "gitBlob": "47095b08afb2b255825c003c7d67ad8dca01c1d1",
+      "sha256": "3c3477141c6924fe82bd8f2e3a3f33a6d538662b7ebcc10f3e4781c3303b290d"
+    },
+    "plan-helpers.js": {
+      "gitBlob": "53bfacb60cdf37383edd8cbfad050c4664449d58",
+      "sha256": "97e18ef64109c4e906a89c5633f0536dddb81032b219e66bad021efa139955d9"
+    },
+    "replay.js": {
+      "gitBlob": "4f691dcb54883ac0f4299a91a5f865f8a49977fc",
+      "sha256": "31b8fafe0c920de2c534078a095d9a7f4f3f8acc5084d4be5573bb414a4079f4"
+    },
+    "style.css": {
+      "gitBlob": "1ded58ce636d3d6c65b4be159cee7a57ea1d7bb6",
+      "sha256": "8d79c630e87d346d02182321af6b261d8e1bf7b5c603559c61d5e3ed879308f2"
+    },
+    "webgpu-effect-shapes.js": {
+      "gitBlob": "e25bcb4790b8ba6d36bf971334c22fbfa8e6e3c3",
+      "sha256": "8a0913d0eb272c5050dcc1b57b3f2c3beeca983e602a414d79ec241ed62f77f8"
+    },
+    "webgpu-frame-core.js": {
+      "gitBlob": "4de5363f538b263111c707b48569d43bf5e374dc",
+      "sha256": "be09856428ea84ddfc168987db8448763665cc6616486c00e535164ab56c8d9d"
+    }
+  },
+  "sourcePlanBlob": "47095b08afb2b255825c003c7d67ad8dca01c1d1"
+}
