@@ -22603,6 +22603,16 @@ function captureWebGPUMainAppEarlyScene(data = state.data, viewport, ownedMyster
       zoom > 0 && viewport.width > 0 && viewport.height > 0 &&
       Number.isFinite(camera.x + viewport.width / zoom) &&
       Number.isFinite(camera.y + viewport.height / zoom);
+    // A visible, owned box atlas can be slow before its first watchdog.
+    // Let the existing floor marker keep the room drawable while it decodes.
+    const initialOwnedPending = boxes.image === state.textures?.mysteryBoxMaterial &&
+      boxes.image?.complete === false && boxes.image.naturalWidth === 0 &&
+      boxes.image.naturalHeight === 0 && boxLoad?.status === 'loading' &&
+      !boxLoad.boxRecoveryOwner && typeof boxLoad.boxRequestedSrc === 'string' &&
+      boxes.image.getAttribute?.('src') === boxLoad.boxRequestedSrc &&
+      (!boxes.image.currentSrc || boxes.image.currentSrc === boxLoad.boxRequestedSrc) &&
+      ownedMysteryBoxesPass?.canRecordTerminalAtlasPlaceholder?.({
+        scene: boxes.scene, camera, zoom, viewport }) === true;
     const terminalOwned = boxes.image === state.textures?.mysteryBoxMaterial &&
       boxLoad?.status === 'failed' &&
       typeof boxLoad.boxRequestedSrc === 'string' &&
@@ -22613,16 +22623,16 @@ function captureWebGPUMainAppEarlyScene(data = state.data, viewport, ownedMyster
       (!boxes.image.currentSrc || boxes.image.currentSrc === boxLoad.boxRequestedSrc) &&
       ownedMysteryBoxesPass?.canRecordTerminalAtlasPlaceholder?.({
         scene: boxes.scene, camera, zoom, viewport }) === true;
-    const terminalPlaceholder = Boolean(terminalOwned) && data === state.data &&
+    const ownedPlaceholder = Boolean(initialOwnedPending || terminalOwned) && data === state.data &&
       Boolean(state.roomId) && state.roomId === data.roomId && state.screen === 'game' &&
       !document.hidden && ['playing', 'meeting'].includes(data.phase) &&
       Number.isSafeInteger(state.roomSessionGeneration);
-    atlasPlaceholder = (Boolean(exhaustedPending) || terminalPlaceholder) &&
+    atlasPlaceholder = (Boolean(exhaustedPending) || ownedPlaceholder) &&
       data === state.data && state.roomId === data.roomId &&
       state.screen === 'game' && !document.hidden && ['playing', 'meeting'].includes(data.phase) &&
       Number.isSafeInteger(state.roomSessionGeneration);
     textureGaps.push({ stage: "mysteryBoxes", texture: "mysteryBoxMaterial",
-      blocking: !exhaustedPending && !terminalPlaceholder });
+      blocking: !exhaustedPending && !ownedPlaceholder });
   }
   const zones = Array.isArray(data.gravityZones) ? data.gravityZones : [];
   if (zones.length && !imageReady(textures.gravityLocalMaterialV834, 3940, 3589))
