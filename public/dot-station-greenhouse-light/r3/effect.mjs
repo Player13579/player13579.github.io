@@ -1,0 +1,152 @@
+export const versionId = 'dot-station-greenhouse-light-r3';
+export const shader = /* wgsl */`
+struct Scene { time:f32, enabled:f32, reduced:f32, unused:f32 };
+@group(0) @binding(0) var<uniform> scene: Scene;
+@vertex fn vertex(@builtin(vertex_index) k:u32)->@builtin(position) vec4f{
+ let v=array(vec2f(-1,-1),vec2f(3,-1),vec2f(-1,3));
+ return vec4f(v[k],0,1);
+}
+fn box(p:vec2f,l:vec2f,h:vec2f,w:f32)->f32{
+ let q=min(p-l,h-p);return smoothstep(0,w,min(q.x,q.y));
+}
+fn ellipse(p:vec2f,r:vec2f)->f32{ return length(p/r); }
+fn linear_leaf(p:vec2f,ang:f32,len:f32,w:f32,blur:f32)->f32 {
+ let ca=cos(ang);let sa=sin(ang);
+ let d=vec2f(dot(p,vec2f(ca,sa)),dot(p,vec2f(-sa,ca)));
+ let form=pow(abs(d.x)/len,1.45)+pow(abs(d.y)/w,1.6);
+ return 1.-smoothstep(1.-blur,1.+blur,form);
+}
+fn branch(p:vec2f,t:f32,o:vec2f,angle:f32)->f32{
+ let d=p-o;let axis=vec2f(cos(angle),sin(angle));
+ let u=dot(d,axis);let v=dot(d,vec2f(-axis.y,axis.x));
+ let x=clamp(u/188.,0.,1.);
+ let center=sin(x*2.4)*15.+sin(t*.51+x*2.6)*12.*x;
+ let w=4.1*(1.-x)+.55;
+ let tip=(1.-smoothstep(168.,189.,u))*smoothstep(-5.,8.,u);
+ var shape=(1.-smoothstep(w*.46,w+2.,abs(v-center)))*tip;
+ for(var j:u32=0;j<9;j++){
+  let i=f32(j);
+  let ux=19.+i*17.5;
+  let frac=ux/188.;
+  let stem=sin(frac*2.4)*15.+sin(t*.51+frac*2.6)*12.*frac;
+  let sign=select(-1.,1.,(j%2u)==0u);
+  let sway=3.2*sin(t*.73+frac*4.8+i*.7);
+  let leaf=vec2f(ux+3.,stem+sign*(11.5+2.7*sin(i*2.1))+sway);
+  let sprig=linear_leaf(vec2f(u,v)-vec2f(ux,stem+sign*5.),sign*.96,8.,1.65,.42);
+  let blade=linear_leaf(vec2f(u,v)-leaf,sign*(.78+.15*sin(t*.61+i)),11.+3.*sin(i*.75),5.4+.7*cos(i),.34+frac*.13);
+  shape=max(shape,max(sprig,blade));
+ }
+ return shape;
+}
+fn fromWindow(p:vec2f, origin:vec2f, tilt:f32, span:f32)->vec2f{
+ let d=p-origin;let a=normalize(vec2f(1.,tilt));let b=vec2f(-a.y,a.x);
+ let u=dot(d,a);let v=dot(d,b);let w=span+.058*max(0.,u);
+ let fall=exp(-max(0.,u)*.00205)*smoothstep(-5.,20.,u)*(1.-smoothstep(350.,550.,u));
+ let core=(1.-smoothstep(.61,1.03,abs(v)/w))*fall;
+ let near=(1.-smoothstep(.11,1.,ellipse(vec2f(u,v),vec2f(71.,span+8.))))*.08;
+ return vec2f(core,near);
+}
+@fragment fn fragment(@builtin(position) f:vec4f)->@location(0) vec4f{
+ if(scene.enabled<.5){return vec4f(0.);}
+ let p=f.xy;let t=select(scene.time,2.7,scene.reduced>.5);
+ let light=fromWindow(p,vec2f(43,288),.28,39.)+fromWindow(p,vec2f(36,375),.24,40.)+fromWindow(p,vec2f(41,463),.22,33.);
+ let floorMask=max(box(p,vec2f(104,341),vec2f(891,470),13.),
+                  box(p,vec2f(407,125),vec2f(498,800),13.));
+ let fixtureMask=1.-max(box(p,vec2f(111,449),vec2f(404,591),7.),box(p,vec2f(491,361),vec2f(876,492),7.));
+ let a=branch(p,t,vec2f(189.,359.),.33);
+ let b=branch(p,t+.8,vec2f(309.,423.),.51);
+ let c=branch(p,t+1.4,vec2f(432.,505.),1.47);
+ let shade=max(a,max(b,c*.72));
+ let support=min(1.,light.x)*floorMask*fixtureMask;
+ let lit=support*(1.-.94*shade)*.35;
+ let leafShadow=smoothstep(.06,.48,support)*shade*.32;
+ let origin=light.y*fixtureMask;
+ let outAlpha=clamp(lit+leafShadow+origin,0.,.86);
+ let rgb=vec3f(1.,.89,.59)*lit+vec3f(.18,.23,.19)*leafShadow+vec3f(1.,.965,.77)*origin;
+ return vec4f(min(rgb,vec3f(outAlpha)),outAlpha);
+}
+`;
+
+const ui=typeof document==='undefined'?null:{
+ canvas:document.querySelector('canvas'),status:document.getElementById('status'),
+ toggle:document.getElementById('toggle')
+};
+if(ui){start().catch(e=>{ ui.status.textContent='描画エラー: '+e.message; window.__greenhouseError=e.message;});}
+async function start(){
+ const q=new URLSearchParams(location.search); const token=q.get('galleryStartupToken');
+ const epoch=Number(q.get('galleryAttemptEpoch'));
+ const id=q.get('galleryVersionId'); let seq=0,dead=false,metadata=null;
+ const identity=token&&id===versionId&&Number.isSafeInteger(epoch)&&epoch>0&&parent!==window;
+ const message=(status,stage,extra={})=>{
+  const data={schema:'dva-gallery-startup/v1',token,attemptEpoch:epoch,versionId,sequence:++seq,status,stage,...extra};
+  metadata=data; if(identity)parent.postMessage(data,location.origin);
+ };
+ window.__dvaGalleryStartupSnapshot=()=>metadata;
+ let parked=false,restart=()=>{};
+ let raf=0,s=0,device=null, ctx=null, effect=q.get('effect')!=='off';
+ const safeTime=()=>{const x=Number(q.get('hold'));return q.has('hold')&&Number.isFinite(x)?Math.max(0,Math.min(120,x)):null;};
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const cleanup=()=>{
+  if(dead)return;dead=true;cancelAnimationFrame(raf);ctx?.unconfigure();device?.destroy();
+ };
+ addEventListener('pagehide',event=>{
+  if(!event.persisted){cleanup();return;}
+  parked=true;cancelAnimationFrame(raf);
+ });
+ addEventListener('pageshow',event=>{
+  if(!event.persisted||dead||!parked)return;
+  parked=false;restart();
+ });
+ window.addEventListener('message',event=>{
+  const data=event.data;
+  if(!identity||event.source!==parent||event.origin!==location.origin||data?.schema!=='dva-gallery-startup/v1'||data.token!==token||data.versionId!==versionId||data.attemptEpoch!==epoch||data.action!=='retire')return;
+  cleanup();message('cancelled','playing',{action:'retired'});
+ });
+ try{
+  message('pending','adapter');
+  if(!navigator.gpu)throw Error('WebGPU を利用できません');
+  const adapter=await navigator.gpu.requestAdapter();
+  if(!adapter||dead)throw Error('WebGPU アダプターがありません');
+  message('pending','device');device=await adapter.requestDevice();if(dead){device.destroy();return;}
+  device.lost.then(info=>{if(!dead){dead=true;cancelAnimationFrame(raf);message('error','playing',{code:'DEVICE_LOST',message:info.message});ui.status.textContent='描画を停止しました';}});
+  message('pending','pipelines');
+  const format=navigator.gpu.getPreferredCanvasFormat();
+  ctx=ui.canvas.getContext('webgpu');if(!ctx)throw Error('WebGPUキャンバスを開けません');
+  ctx.configure({device,format,alphaMode:'premultiplied'});
+  const module=device.createShaderModule({code:shader});
+  const bad=(await module.getCompilationInfo()).messages.filter(m=>m.type==='error');
+  if(bad.length)throw Error(bad.map(m=>m.message).join(' / '));
+  const pipeline=await device.createRenderPipelineAsync({layout:'auto',vertex:{module,entryPoint:'vertex'},
+   fragment:{module,entryPoint:'fragment',targets:[{format}]},primitive:{topology:'triangle-list'}});
+  const input=device.createBuffer({size:16,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
+  const bind=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:input}}]});
+  const fixture=[...document.querySelectorAll('#scene img')];
+  await Promise.all(fixture.map(i=>i.decode()));
+  if(fixture[0].naturalWidth!==4800||fixture[0].naturalHeight!==3400||fixture[1].naturalWidth!==372||fixture[1].naturalHeight!==647)throw Error('温室マップ寸法が一致しません');
+  if(dead)return;
+  const t0=performance.now(), u=new Float32Array(4);
+  const draw=(now)=>{
+   const t=safeTime()??Math.max(0,(now-t0)/1000);
+   u.set([t,effect?1:0,motion.matches?1:0,0]);device.queue.writeBuffer(input,0,u);
+   const enc=device.createCommandEncoder();
+   const pass=enc.beginRenderPass({colorAttachments:[{view:ctx.getCurrentTexture().createView(),loadOp:'clear',storeOp:'store',clearValue:[0,0,0,0]}]});
+   pass.setPipeline(pipeline);pass.setBindGroup(0,bind);pass.draw(3);pass.end();device.queue.submit([enc.finish()]);
+   return {t,submissionId:++s};
+  };
+  message('pending','first-frame');
+  device.pushErrorScope('validation');
+  const proof=draw(performance.now());
+  await device.queue.onSubmittedWorkDone();
+  const drawError=await device.popErrorScope();if(drawError)throw Error(drawError.message);
+  if(dead)return;
+  const firstFrame={recorded:true,submitted:true,completed:true,validationCompleted:true,canvasConnected:ui.canvas.isConnected,passes:1,viewportWidth:ui.canvas.width,viewportHeight:ui.canvas.height,submissionId:proof.submissionId,ageMsAtSubmission:proof.t*1000};
+  window.__greenhouseReady={versionId,firstFrame,adapter:adapter.info?.description||null};
+  message('ready','playing',{firstFrame});
+  ui.status.textContent='WebGPU 描画中 · 石床を揺れる枝影';
+  const visibleFrame=(now)=>{if(dead||parked||document.hidden)return;draw(now);if(safeTime()===null&&!motion.matches)raf=requestAnimationFrame(visibleFrame);};
+  restart=()=>{cancelAnimationFrame(raf);if(!dead&&!parked&&!document.hidden)raf=requestAnimationFrame(visibleFrame);};
+  restart();motion.addEventListener('change',restart);
+  document.addEventListener('visibilitychange',()=>{restart();});
+  ui.toggle.addEventListener('click',()=>{effect=!effect;ui.toggle.textContent=effect?'環境E オン':'環境E オフ';ui.toggle.setAttribute('aria-pressed',String(effect));restart();});
+ }catch(e){if(!dead){message('error','pipelines',{code:'START_FAILED',message:e.message});cleanup();}throw e;}
+}

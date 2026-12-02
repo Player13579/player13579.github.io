@@ -1,0 +1,37 @@
+{
+  "id": "dot-station-greenhouse-light-r3",
+  "author": "dot",
+  "edition": 3,
+  "editionLimit": 5,
+  "scene": {
+    "map": "station",
+    "room": "greenhouse",
+    "worldXYWH": [
+      80,
+      2400,
+      970,
+      900
+    ]
+  },
+  "authority": {
+    "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "files": {
+    "index.html": "eec35dce5f02e9eb555355baa9e87662a933d3225649b65df8e7d18839bc8497",
+    "effect.mjs": "fa6bab209c3dc1e79a96fc28b01051549e7d81af78fa1784e90f163c4d952b63",
+    "DESIGN.md": "e0f50f862db55297c55574e34ce3d3a0ac08d6e82f351aef89fba6cadc5f6a0e",
+    "EVIDENCE.json": "0c6cca3dfcc4fc2638c9b509c1de4acb14bdd0e76029c788d268c354ab5f8fa1"
+  },
+  "fixtureFiles": {
+    "/assets/generated/field-aurelia-corridor-objects-v318.webp": "1d1618121e269801abe037f32ab873eb18394c7b6f4fbcffdb169dec55fec34f",
+    "/assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp": "4020d7d553c1df03eb30a8a344e6b9d598c77b1135be09a0169c1c5daae13ae5"
+  },
+  "design": {
+    "source": "西ガラス3開口。床に接続した枝と葉のシルエット、窓周辺の局所光。",
+    "time": "根側を固定した連続揺動、低減時は固定位相、明示OFFで完全透明。",
+    "boundary": "同じ温室既存マップと設備。空間・ゲーム規則・動線は変えない。",
+    "audio": "マップ環境効果のため無音。"
+  },
+  "gameIntegration": "not-integrated"
+}
