@@ -1,0 +1,72 @@
+{
+  "schema": "dva-astra-effect-package/v1",
+  "title": "投擲氷の着弾 · GPT-6.2-Sol R5",
+  "groupId": "quantum-ice-impact",
+  "versionId": "quantum-ice-impact-astra62-r5",
+  "creator": "GPT-6.2-Sol",
+  "creatorModelId": "gpt-6.2-sol",
+  "creatorDisplayName": "GPT-6.2-Sol",
+  "creativeEdition": 5,
+  "creativeEditionLimit": 5,
+  "creativeIterationStopped": true,
+  "additionalCreativeEditionsRemaining": 0,
+  "userReviewStatus": "waiting",
+  "userReviewReason": "creative-edition-limit",
+  "adoption": "unknown",
+  "userAdopted": false,
+  "qualityStatus": "not-reviewed",
+  "qualityReviewStatus": "not-reviewed",
+  "qualityAccepted": false,
+  "wholeEffectQualityAccepted": false,
+  "technicalReplayStatus": "pending-public-verification",
+  "normalAudioListening": "not_run",
+  "safariReplayStatus": "unverified",
+  "gameIntegrationStatus": "not-connected",
+  "publicationEligible": true,
+  "publicationStatus": "published",
+  "entry": "index.html",
+  "adapterRevision": "ice-r5-startup-contract-r1",
+  "durationSeconds": 1.32,
+  "uniformBytes": 16,
+  "preservesPriorVersions": [
+    "quantum-ice-impact-astra62-r1",
+    "quantum-ice-impact-astra62-r2",
+    "quantum-ice-impact-astra62-r3",
+    "quantum-ice-impact-astra62-r4"
+  ],
+  "source": {
+    "creativeExecution": "Codex direct after authorized OpenAI Responses API credit exhaustion",
+    "createdAtUTC": "2026-12-02T12:57:40+00:00",
+    "shaderSha256": "5d676368ba29c13faef1010e5879cdca32717a3f074b6910c709b0a2737957bf",
+    "preservedR1EffectSha256": "fb2b36e2d05f4928a5ee017e2a9cade4a1328a376dfc6804cbccc4568c17b383",
+    "preservedR2EffectSha256": "2ad008c4c8d0a150c0e8bf647b43373732c0b88cf9d9e65a41804bbc75a3bdbb",
+    "preservedR3EffectSha256": "6172a3dedb018b66e7987aee7262161399fceb8decbbf7b7878a9dada6853285",
+    "preservedR4EffectSha256": "f072086dac5517577506afbd138f745531db15e67766a1e39c5d1e255718d90a",
+    "technicalHost": "R4 startup and retirement adapter, version-retarget; standalone verify cycle indicator shows only after an actual submitted and size-matching frame fence."
+  },
+  "design": {
+    "visual_ja": "青緑の氷が三片に割れ、各片の足元に照りと影が出る。個別に着地した後、床への青い照りがそれぞれの下辺付近へ弱まっていき、破片と接地影の形が残る。",
+    "phases_ja": "48 msで分裂、338/388/498 msに各片が着地。片ごとに元の着地時刻から床の照りを絞る。破片の軌道、接地影と効果音、930–1320 msの消散は従来どおり。",
+    "comparison_ja": "R4の三片・青緑の照り・暗い個別影を継承。同じ実寸で着地時に光の位置を追え、続く静置で片と床が区別できるかを比較する。品質未審査。"
+  },
+  "files": [
+    {
+      "route": "/public/astra-duo/ice-r5/index.html",
+      "bytes": 941,
+      "sha256": "0ee84578fd898ff5b671592c4335bd0fd283d73a29cd8ebdd6f8b5921dddf1f5",
+      "gitBlob": "aa12623a1dbb4e571de356e1fbc5a6e3088ba910"
+    },
+    {
+      "route": "/public/astra-duo/ice-r5/gallery-adapter.mjs",
+      "bytes": 11451,
+      "sha256": "e185e28ece641bf80b75d1cda7ca622c2461b2078109b09157d6c969b7c2049b",
+      "gitBlob": "aba39d7d8c68588620e3a8da7a3a10457ddebd14"
+    },
+    {
+      "route": "/public/astra-duo/ice-r5/effect.mjs",
+      "bytes": 6843,
+      "sha256": "a3ba4160955a7951e2b384036d2debc9eeca72b889f545b18cb8147069877451",
+      "gitBlob": "708bc83a8a018c21d3078f32d7a965f628954014"
+    }
+  ]
+}
