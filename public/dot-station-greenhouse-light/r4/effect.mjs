@@ -1,6 +1,6 @@
 export const versionId = 'dot-station-greenhouse-light-r4';
 export const shader = /* wgsl */`
-struct Scene { time: f32, enabled: f32, reduced: f32, unused: f32 };
+struct Scene { time: f32, enabled: f32, reduced: f32, textured: f32 };
 @group(0) @binding(0) var<uniform> scene:Scene;
 @vertex fn vertex(@builtin(vertex_index) i:u32) -> @builtin(position) vec4f {
  let triangle=array(vec2f(-1,-1),vec2f(3,-1),vec2f(-1,3));
@@ -100,8 +100,14 @@ fn prevStage(p:vec2f)->vec4f {
 }
 @fragment fn fragment(@builtin(position) f:vec4f)->@location(0) vec4f {
  let p=f.xy+vec2f(0.,225.);
- let base=prevStage(p);
  let fx=renderEffect(p);
+ if(scene.textured>.5){
+  // Leave the real room to the DOM below the transparent WebGPU canvas. Static radiance
+  // lift retains the edition's authored colour, geometry, clock, and fully transparent OFF.
+  let alpha=min(fx.a*1.4,.94);
+  return vec4f(fx.rgb*(alpha/max(fx.a,.00001)),alpha);
+ }
+ let base=prevStage(p);
  return fx + base*(1.-fx.a);
 }
 `; 
@@ -122,6 +128,20 @@ async function start(){
  };
  window.__dvaGalleryStartupSnapshot=()=>metadata;
  let parked=false,restart=()=>{};
+ // Never put image fetch/decode on the adapter, pipeline, first-frame or animation critical path.
+ // Keep rendering the procedural receiver until both matching map layers are available.
+ const sceneEl=ui.canvas.parentElement;
+ let texturesDecoded=false;
+ const readyImage=async(id,w,h)=>{
+  const img=document.getElementById(id);
+  await img.decode();
+  if(img.naturalWidth!==w||img.naturalHeight!==h)throw Error('Unexpected gallery texture: '+id);
+ };
+ Promise.all([readyImage('map',4800,3400),readyImage('patch',372,647)]).then(()=>{
+  if(dead)return;
+  texturesDecoded=true;
+  restart(); // Request a frame even when paused, reduced-motion, held, or effect-off.
+ }).catch(()=>{if(!dead)sceneEl.dataset.texture='fallback';});
  let raf=0,s=0,device=null, ctx=null, effect=q.get('effect')!=='off';
  const safeTime=()=>{const x=Number(q.get('hold'));return q.has('hold')&&Number.isFinite(x)?Math.max(0,Math.min(120,x)):null;};
  const syncToggle=()=>{ui.toggle.textContent=effect?'環境E オン':'環境E オフ';ui.toggle.setAttribute('aria-pressed',String(effect));};
@@ -180,10 +200,12 @@ async function start(){
    if(moving&&lastTick!==null)elapsed+=Math.max(0,now-lastTick)/1000;
    lastTick=moving?now:null;
    const t=safeTime()??(moving?elapsed:(pausedAt??4.50));
-   u.set([t,effect?1:0,0,0]);device.queue.writeBuffer(input,0,u);
+   u.set([t,effect?1:0,0,texturesDecoded?1:0]);device.queue.writeBuffer(input,0,u);
    const enc=device.createCommandEncoder();
    const pass=enc.beginRenderPass({colorAttachments:[{view:ctx.getCurrentTexture().createView(),loadOp:'clear',storeOp:'store',clearValue:[0,0,0,0]}]});
    pass.setPipeline(pipeline);pass.setBindGroup(0,bind);pass.draw(3);pass.end();device.queue.submit([enc.finish()]);
+   // Switch the visible backdrop on the same paint as its matching submitted shader frame.
+   if(texturesDecoded&&sceneEl.dataset.texture!=='ready')sceneEl.dataset.texture='ready';
    return {t,submissionId:++s};
   };
   message('pending','first-frame');
