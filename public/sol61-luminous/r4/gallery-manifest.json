@@ -1,0 +1,86 @@
+{
+  "schema": "dva-luminous-verdict-gallery/v1",
+  "versionId": "luminous-sol61-r4",
+  "creativeIdentity": "luminous-sol61-r4",
+  "title": "ルミナス判定 R4",
+  "creatorModelId": "gpt-6.2-sol",
+  "creativeAuthor": "GPT-6.2-Sol",
+  "runtimeAuthor": "GPT-6.2-Sol",
+  "r1CreativeAuthor": "GPT-6.1-Sol",
+  "r1TechnicalAdapterAuthor": "GPT-6-Luna",
+  "r1ManifestSha256": "0ba6e53565d42f8937c04b845ec9e6cd626259ecadd55947662348473a1124fc",
+  "creativeEdition": 4,
+  "creativeEditionLimit": 5,
+  "additionalCreativeEditionsRemaining": 1,
+  "r2ManifestSha256": "f3a7c8092fd50f615929095d8ae2c7072a0c4753d20ec84e47062af2b83da7c0",
+  "r3ManifestSha256": "0f9331fd3348b048594d5e3e07a21df6fa92428281d67527091347b4c2009c77",
+  "inputs": [
+    "success",
+    "failure",
+    "body",
+    "blocked"
+  ],
+  "durationMs": 1550,
+  "design": "バリアが身体ダメージに変わる条件だけ、既存の着点から対象の胸の内側へ暖色が広がる。外の円弧、人物座標、他の三結果、発音時刻を保持する。会議表示上の結果表現。",
+  "audio": "R1 synthesis, cue schedule, and verification mute",
+  "adoption": "unknown",
+  "userAdopted": false,
+  "qualityReviewStatus": "not-reviewed",
+  "qualityAccepted": false,
+  "technicalReplayStatus": "cpu-wgsl-and-pinned-replay-route-pass",
+  "nativeSourceStatus": "not_run",
+  "parentGalleryReplayStatus": "not_run",
+  "normalAudioListening": "not_run",
+  "gameIntegrationStatus": "not_connected",
+  "galleryListingEligible": true,
+  "files": [
+    {
+      "path": "effect.wgsl",
+      "bytes": 6632,
+      "sha256": "92d9d6e9013802c87aea9e6610eefa135c54f106439bccd75ab60c0622ef7446",
+      "gitBlob": "2a92eef9e27445a271a56518895b8d500e2b3f0b"
+    },
+    {
+      "path": "sfx.mjs",
+      "bytes": 4794,
+      "sha256": "d806d3f2122dab71b914c47f7d16a0260d50544c0f0c5b3804a36ba4a2541245",
+      "gitBlob": "183a5ba73aa93b9f98f9e3fcf0266698d2740730"
+    },
+    {
+      "path": "contract.mjs",
+      "bytes": 1882,
+      "sha256": "bdc12b550afef07603439c669dd2165de650d58fe1f1ced4cdd85532e4b66d2f",
+      "gitBlob": "188ee14ba25bd7111194dadb5932d0b1790ae324"
+    },
+    {
+      "path": "gallery-protocol.mjs",
+      "bytes": 2556,
+      "sha256": "be28a3bf74a2d7cdfcbadc46f4ebcc388afe24e7a88ecfcd07bf9779c973bc0b",
+      "gitBlob": "7a11793872c34c744abf085679bd7a02696b0b22"
+    },
+    {
+      "path": "gallery-audio-bridge.mjs",
+      "bytes": 3294,
+      "sha256": "5474aaa04701ed08c66aae9a5bf6f319b68b8655dcd5d748499544f1613005c2",
+      "gitBlob": "00cec1edf5376acc7a06e6ed3d7b58cc518883df"
+    },
+    {
+      "path": "runtime.mjs",
+      "bytes": 18328,
+      "sha256": "f69d762de2fa245492f39fd9a5fd2c077a4dfff69bdc4853349e3f6f67584178",
+      "gitBlob": "ba7325e24802383e6ff8cf3e830040346dccde87"
+    },
+    {
+      "path": "index.html",
+      "bytes": 3713,
+      "sha256": "059c4a5cfbfc17611b58461762c255e84937c92318852e847b9cff0d19fc3b9d",
+      "gitBlob": "eb01e14671dda32015c5f1011edab8da7b54d500"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 4831,
+      "sha256": "6b978c64a3e79b5adf721c824daee53840bd8391dcd1d58f61b353771ec8bbfd",
+      "gitBlob": "899fd91d0926ddad15bcec62a3c4a5cf20ca524d"
+    }
+  ]
+}
