@@ -1,0 +1,66 @@
+{
+  "schema": "universal-combat-impact-gallery-package/v1",
+  "versionId": "universal-combat-impact-sol61-r4",
+  "creativeEdition": 4,
+  "creativeEditionLimit": 5,
+  "creativeAuthor": "GPT-6.2-Sol",
+  "creatorModelId": "gpt-6.2-sol",
+  "production": "Codex direct production under the existing credit-exhaustion fallback.",
+  "derivedFrom": {
+    "versionId": "universal-combat-impact-sol61-r3",
+    "creativeAuthor": "GPT-6.2-Sol",
+    "manifestSha256": "e9c4885724a75f628be162298eceb99f02dd22d748f45837a8faefd504ac1a15",
+    "planBlob": "19e56359fd8658bc71957e5a2b9853611a2d0c88"
+  },
+  "originalDesign": {
+    "versionId": "universal-combat-impact-sol61-r1",
+    "creativeAuthor": "GPT-6.1-Sol"
+  },
+  "design": {
+    "retained": "固定の戦闘通知地点、青緑の発光体と核、外へ走る曲面クレスト、周囲の加算スピル、投影、結果を扱わない抽象表現、R1プレビューの850msと音の扱い。既存本編の音は対象外。",
+    "basis": "R3の公開単独静止ではシアン核と右の弧が見え、中央が両端より厚く見える時点があった。消光の連続性や品質優劣は未判定。",
+    "hypothesis": "消光の後半では元の輪郭と移動を保ち、単一の弧の両端の光を先に落とす。中央の薄い残り方が実寸で読めるかをR3の同じ条件と比較する。"
+  },
+  "quality": "not-reviewed",
+  "adoption": "not-adopted",
+  "integration": "not-connected",
+  "files": {
+    "gallery-adapter.js": {
+      "gitBlob": "969b2775068798f23c1777c701746a61bdc4cf48",
+      "sha256": "189e5a55e814f42aaa08a39e49e0909d2f74d3fee1ab31d5733ea79d45adbea6"
+    },
+    "gallery.html": {
+      "gitBlob": "566a6169ddd1400af99a36c2caba39dcadfd5249",
+      "sha256": "bcc33c89ddb9ff7467d0883ec5522f93cf40a2f3892cbbfb6a2f60c11f36c83b"
+    },
+    "index.html": {
+      "gitBlob": "5b2b95d82827a2bd588fed1c80d62095fa997deb",
+      "sha256": "d2c2484337fb79f76f9cbd32500e16fbe7fe91cd326375c1a5c27adc8544679c"
+    },
+    "plan-function.js": {
+      "gitBlob": "648abe49aacfd7a602c4490a480cd20e348d5771",
+      "sha256": "caa7e6b79c5e7522f962ffcf310ac3e03daddaafd0233c3929a59c05dc72b8ed"
+    },
+    "plan-helpers.js": {
+      "gitBlob": "53bfacb60cdf37383edd8cbfad050c4664449d58",
+      "sha256": "97e18ef64109c4e906a89c5633f0536dddb81032b219e66bad021efa139955d9"
+    },
+    "replay.js": {
+      "gitBlob": "f2005c0eada4922498071db001e9b27ebbaf7722",
+      "sha256": "fdf4bade7b049cc2aa060b33c65eddd7609c19413c3fa2a91b17d40b15f4cd2f"
+    },
+    "style.css": {
+      "gitBlob": "1ded58ce636d3d6c65b4be159cee7a57ea1d7bb6",
+      "sha256": "8d79c630e87d346d02182321af6b261d8e1bf7b5c603559c61d5e3ed879308f2"
+    },
+    "webgpu-effect-shapes.js": {
+      "gitBlob": "e25bcb4790b8ba6d36bf971334c22fbfa8e6e3c3",
+      "sha256": "8a0913d0eb272c5050dcc1b57b3f2c3beeca983e602a414d79ec241ed62f77f8"
+    },
+    "webgpu-frame-core.js": {
+      "gitBlob": "4de5363f538b263111c707b48569d43bf5e374dc",
+      "sha256": "be09856428ea84ddfc168987db8448763665cc6616486c00e535164ab56c8d9d"
+    }
+  },
+  "sourcePlanBlob": "648abe49aacfd7a602c4490a480cd20e348d5771"
+}
