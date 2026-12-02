@@ -962,6 +962,7 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
     copy.textContent = '診断結果をコピー';
     copy.style.cssText = 'margin:6px auto 0;pointer-events:auto';
     copy.addEventListener('click', async () => {
+      stages.atCopy = capture();
       const report = JSON.stringify({ schema: 'dva-viewport-stages-v3', stages }, null, 2);
       try {
         await navigator.clipboard.writeText(report);
