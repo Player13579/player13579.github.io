@@ -69,9 +69,9 @@ fn projectedLight(p:vec2f, origin:vec2f, axis:vec2f, pane:f32, t:f32)->vec3f {
 
 const ui=typeof document==='undefined'?null:{
  canvas:document.querySelector('canvas'),status:document.getElementById('status'),
- toggle:document.getElementById('toggle'),sound:document.getElementById('sound')
+ toggle:document.getElementById('toggle'),play:document.getElementById('play'),sound:document.getElementById('sound')
 };
-if(ui){start().catch(e=>{ ui.status.textContent='描画エラー: '+e.message; window.__greenhouseError=e.message;});}
+if(ui?.play){start().catch(e=>{ ui.status.textContent='描画エラー: '+e.message; window.__greenhouseError=e.message;});}
 async function start(){
  const q=new URLSearchParams(location.search); const token=q.get('galleryStartupToken');
  const epoch=Number(q.get('galleryAttemptEpoch'));
@@ -87,6 +87,17 @@ async function start(){
  const safeTime=()=>{const x=Number(q.get('hold'));return q.has('hold')&&Number.isFinite(x)?Math.max(0,Math.min(120,x)):null;};
  const quiet=q.has('verify')||q.get('mute')==='1';
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let playback=null, pausedAt=null, elapsed=0, lastTick=null;
+ const canAnimate=()=>safeTime()===null&&(playback??!motion.matches);
+ const syncPlayback=()=>{
+  const playing=canAnimate();
+  ui.play.disabled=!effect||safeTime()!==null;
+  ui.play.textContent=playing?'一時停止':'WebGPUで再生';
+  ui.status.textContent=!effect?'WebGPU · 環境E オフ':
+   safeTime()!==null?'WebGPU · フレーム固定':
+   playing?'WebGPU 再生中 · 木漏れ日と浮遊する微粒子':
+   playback===null&&motion.matches?'WebGPU 静止表示 · 端末の動きの低減を適用中':'WebGPU 静止表示 · 一時停止中';
+ };
  const soundGain=(value)=>{if(gain&&audio){gain.gain.setTargetAtTime(value,audio.currentTime,.25);}};
  const cleanup=()=>{
   if(dead)return;dead=true;cancelAnimationFrame(raf);soundGain(0);
@@ -129,10 +140,13 @@ async function start(){
   await Promise.all(fixture.map(i=>i.decode()));
   if(fixture[0].naturalWidth!==4800||fixture[0].naturalHeight!==3400||fixture[1].naturalWidth!==372||fixture[1].naturalHeight!==647)throw Error('温室マップ寸法が一致しません');
   if(dead)return;
-  const t0=performance.now(), u=new Float32Array(4);
+  const u=new Float32Array(4);
   const draw=(now)=>{
-   const t=safeTime()??Math.max(0,(now-t0)/1000);
-   u.set([t,effect?1:0,motion.matches?1:0,0]);device.queue.writeBuffer(input,0,u);
+   const moving=canAnimate()&&effect;
+   if(moving&&lastTick!==null)elapsed+=Math.max(0,now-lastTick)/1000;
+   lastTick=moving?now:null;
+   const t=safeTime()??(moving?elapsed:(pausedAt??2.7));
+   u.set([t,effect?1:0,0,0]);device.queue.writeBuffer(input,0,u);
    const enc=device.createCommandEncoder();
    const pass=enc.beginRenderPass({colorAttachments:[{view:ctx.getCurrentTexture().createView(),loadOp:'clear',storeOp:'store',clearValue:[0,0,0,0]}]});
    pass.setPipeline(pipeline);pass.setBindGroup(0,bind);pass.draw(3);pass.end();device.queue.submit([enc.finish()]);
@@ -147,12 +161,17 @@ async function start(){
   const firstFrame={recorded:true,submitted:true,completed:true,validationCompleted:true,canvasConnected:ui.canvas.isConnected,passes:1,width:ui.canvas.width,height:ui.canvas.height,submissionId:proof.submissionId,ageMsAtSubmission:proof.t*1000};
   window.__greenhouseReady={versionId,firstFrame,adapter:adapter.info?.description||null};
   message('ready','playing',{firstFrame});
-  ui.status.textContent='WebGPU 描画中 · 木漏れ日と浮遊する微粒子';
-  const visibleFrame=(now)=>{if(dead||parked||document.hidden)return;draw(now);if(safeTime()===null&&!motion.matches)raf=requestAnimationFrame(visibleFrame);};
-  restart=()=>{cancelAnimationFrame(raf);if(!dead&&!parked&&!document.hidden)raf=requestAnimationFrame(visibleFrame);};
-  restart();motion.addEventListener('change',restart);
+  const visibleFrame=(now)=>{if(dead||parked||document.hidden)return;draw(now);if(effect&&canAnimate())raf=requestAnimationFrame(visibleFrame);};
+  restart=()=>{cancelAnimationFrame(raf);lastTick=null;if(!dead&&!parked&&!document.hidden)raf=requestAnimationFrame(visibleFrame);};
+  ui.play.addEventListener('click',()=>{
+   if(dead||ui.play.disabled)return;
+   if(canAnimate()){pausedAt=elapsed;playback=false;}
+   else{elapsed=pausedAt??2.7;playback=true;}
+   syncPlayback();restart();
+  });
+  ui.toggle.disabled=false;syncPlayback();restart();motion.addEventListener('change',()=>{syncPlayback();restart();});
   document.addEventListener('visibilitychange',()=>{restart();syncSound();});
-  ui.toggle.addEventListener('click',()=>{effect=!effect;ui.toggle.textContent=effect?'環境E オン':'環境E オフ';ui.toggle.setAttribute('aria-pressed',String(effect));syncSound();restart();});
+  ui.toggle.addEventListener('click',()=>{effect=!effect;syncPlayback();ui.toggle.textContent=effect?'環境E オン':'環境E オフ';ui.toggle.setAttribute('aria-pressed',String(effect));syncSound();restart();});
   ui.sound.addEventListener('click',async()=>{
    if(quiet)return;
    try{
