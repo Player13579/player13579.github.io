@@ -1,0 +1,86 @@
+{
+  "schema": "dva-effect-gallery-publication-v1",
+  "id": "meeting-vote-receipt-astra62-r4",
+  "groupId": "meeting-vote-receipt-astra62",
+  "versionId": "meeting-vote-receipt-astra62-r4",
+  "title": "会議の投票受理 R4",
+  "creativeEdition": 4,
+  "creativeEditionLimit": 5,
+  "creatorModelId": "gpt-6.2-sol",
+  "creator": "GPT-6.2-Sol",
+  "creativeExecution": "Codex chat, reasoning effort medium",
+  "creativeRouting": "Direct creation under the existing credit-exhaustion instruction and confirmed Astra API balance exhaustion.",
+  "publishedAt": "2026-12-02T10:05:09Z",
+  "entry": "/public/astra62-meeting-vote-receipt/r4/gallery.html?embed=1&galleryAutoLoop=1&galleryVersionId=meeting-vote-receipt-astra62-r4",
+  "standalone": "/public/astra62-meeting-vote-receipt/r4/index.html",
+  "manualReview": false,
+  "automaticIframe": true,
+  "adoption": "unknown",
+  "userAdopted": false,
+  "qualityReviewStatus": "not-reviewed",
+  "gameIntegrationStatus": "not_connected",
+  "lifetimeMs": 830,
+  "uniformBytes": 32,
+  "fixture": "accepted own synthetic acknowledgement with fresh positive monotonic serial; no vote target or result",
+  "design": {
+    "subject": "無記名の右上折り紙片が固定投入口へ下端から隠れ、本人への受理光が一度だけ左右に走る。",
+    "changeHypothesis": "紙が固定前縁に触れた後、明るい緑の反射を残っている紙の縁と接触部に短く当てる。同じ光源が着座時に強まり、左右の口縁と受理器の前面に広がる。投入と受理のつながりが実寸で読み取れるかを比較する。",
+    "retained": "R1の投入口の幅、紙の寸法、右上の折り角、固定前縁の遮蔽、830msの寿命、紙摩擦と535msの短い留め音を保持。動きを抑える設定でも垂直挿入を維持。",
+    "comparison": "同じCSS寸法、表示倍率、DPRおよび通常速度でR1、R3、R4を比較する。折り紙片の固定前縁での遮蔽、接触部の反射、受理光が一度だけ左右に伝わる動きと消灯を確認する。"
+  },
+  "source": {
+    "creativeRoot": "meeting-vote-receipt-astra62-r1",
+    "previousEdition": "meeting-vote-receipt-astra62-r3",
+    "r1ShaderSha256": "fa6bee9cfd0da555a2b11cbfb47bc363a7f8cfbb99e1d7623a4057d255d62761",
+    "r2ShaderSha256": "4e564b06f7eb2a36f4cb933cde9f0a1db041975aef62b70779cb2f1b167a7780",
+    "basisRepository": "Player13579/B",
+    "basisCommit": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+    "basisBaseBlob": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "basisExtensionBlob": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606",
+    "r3ShaderSha256": "b3421bd50014b09aa7d0b3839ff106b2ea158fdc36f399f09f18c22c2c156e63"
+  },
+  "files": [
+    {
+      "path": "effect.wgsl",
+      "bytes": 5194,
+      "sha256": "bfc6aea1d0d944427af47d8cdd3f4049177661b40fe7a217d6a1d785fb1cf3b6",
+      "gitBlob": "5250aca0e158fff1588ca0a2bb267dd83bd04a66"
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "bytes": 17790,
+      "sha256": "47f49e5a1ac733f517048e5c37cc440f8ec202f447f2ca7218c64e976f51f985",
+      "gitBlob": "4eef4a2633b8794ad72be3b277030b3741213d96"
+    },
+    {
+      "path": "gallery-effect.mjs",
+      "bytes": 723,
+      "sha256": "303bcf44a381bf45566c1baabb0c85c3a163450f269b1cfc9a3fb5328f931a10",
+      "gitBlob": "869019e04aa90fc67027abfb8cc0b3360ca0dd19"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 1371,
+      "sha256": "59c1f45af2b7ad7226d424f25670a1483d496b056ffb241d5417c5c4b23eb2c7",
+      "gitBlob": "ee595db0488d9253a4a7bc9277bca5e2a94595e6"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1472,
+      "sha256": "514ce89eff5dd000f370f5e5600fce20d2d0903410001e6d1220bc6ff5e13d62",
+      "gitBlob": "807cd36404c40264d2447ef88a307583541c9609"
+    },
+    {
+      "path": "preview.mjs",
+      "bytes": 7588,
+      "sha256": "99278ddd93c1eb1d8343488d265945c3b9342063bf86ca77ff52160256f190b9",
+      "gitBlob": "2ff15c23ca6e4620636b82da250948e8514d8ac3"
+    },
+    {
+      "path": "receipt.mjs",
+      "bytes": 1937,
+      "sha256": "7f3909dccee6ec21fa251cb1b2eb5358fd074f8e1bea64a65c25ae29b2549aad",
+      "gitBlob": "736ccfdedc8be203709262e90c795b8947982108"
+    }
+  ]
+}
