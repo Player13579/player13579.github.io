@@ -1,0 +1,83 @@
+{
+  "schema": "dva-emergency-meeting-inline/v1",
+  "groupId": "emergency-meeting-convened-astra62",
+  "versionId": "emergency-meeting-convened-astra62-r4",
+  "title": "緊急会議の開催 R4",
+  "creativeEdition": 4,
+  "creativeEditionLimit": 5,
+  "creativeAuthor": "GPT-6.2-Astra",
+  "creatorModelId": "gpt-6.2-astra",
+  "creativeAuthorModelReturned": "gpt-6.2-astra",
+  "creativeAuthorReasoningEffort": "high",
+  "creativeExecution": "OpenAI Responses API",
+  "creativeInputSha256": "ad85e667643809934fe83d8e26668a5577a56f1993bf35fd830058139b9e96ff",
+  "source": {
+    "publicBase": "e69c66260a080cd59dfa5a6164dd021f54b9370d",
+    "creativeRoot": "emergency-meeting-convened-astra62-r1",
+    "previousEdition": "emergency-meeting-convened-astra62-r3",
+    "rootShaderSha256": "a6685561b5ba8375df5fb4ca60886d56d217a9764cea767dfb5ba2ea67a89871",
+    "previousShaderSha256": "ac9b0f63a6208860f12f5ce42e2fac939cefe1f5278571573cf2704b6a3b35bc",
+    "basisRepository": "Player13579/B",
+    "basisCommit": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+    "basisBaseBlob": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "basisExtensionBlob": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "design": {
+    "designJa": "「緊急会議の開催」通常創作版4／emergency-meeting-convened-astra62-r4。打撃の目印を、動く舌ではなく、打たれた側の縁に残す。接近の最後の38 msに球が詰める水平距離は約3。195 msで一度触れたあと、左縁には約54 ms、細い蜜色の芯が残る。その間に球は離れ、接点だった場所に暗い口が見えてくる。接触を何フレームも続けるのではなく、「縁に寄った球」と「同じ縁を残して離れた球」の両方に読む時間を配った。次の主役は光点ではなく真鍮の面。裾の左右が重なる時間を設けてから肩へ明部を持ち上げ、最後は固定軸に対して小さくなる振れだけを残す。公称口幅でこの順序を自然速でも追えるかが設計仮説であり、観察結果ではない。",
+    "retainedJa": "R1の匿名の開催合図、固定上部支持、鋳造真鍮の外形と幅広い反射、暗い楕円開口、単打、減衰と静止を保持する。投影・配置は固定、外口幅は68.4ローカル単位（公称約68 CSS px）。揺動断面の左内壁は x=−31.5。静止中心 (0,64) から円弧で上がる半径6.8の球は、195 msに中心 (−24.7,55.5)、左端 (−31.5,55.5) となる。接近は単調で、反動の水平変位は接触値に減衰指数と余弦を掛け、反対側から中立へ収める。接触後の絶対値は接触値未満なので左右どちらも再打しない。投影上で球と縁が重なる部分は接触の追加ではなく、手前の不透明な縁で隠す。動きの低減時は鐘体角だけを27%にし、この局所幾何を変えない。1140 msから姿勢・照明とも待機時と同じ経路で描き、1170 msで失効する。差し替え対象はシェーダーと版識別のみ。明示的な emergencyMeetingStarted、phase=meeting、有効かつ未処理の meetingId を一度だけ受けるゲート、195 ms開始の非調和4モードのPCM、音声の許可・停止処理を含むホストのバイト列は版識別以外変更しない。",
+    "causalOpticsJa": "R3の測地的な波頭と後流を一緒に強めるのでなく、縁と面に異なる時間幅を与えた。接触前の追加光はゼロ。打点の芯から前縁の左半分へ短い弧が展開し、右端へ回る前に減衰する。外板では左縁からの経度と裾からの高さで到達を遅らせる。各点は約100 msかけて色づくので、細い走査線ではなく幅のある面が同時に残る。正面を向く裾と上向きの肩で応答量を変え、元の金属色に残された明度幅だけを琥珀色に使う。球・開口・支持は面応答の受け手にしない。芯、弧、面法線はすべて同じ鐘座標で揺れる。輪郭外のにじみは別の表示処理とし、前縁の帯上の対応点を一つ取り、そこで実際に見える縁の増光分だけを使う。帯の外向き法線に長く接線に短い有限核で、何も覆っていない背景にだけ落とす。R3の外側画素あたり25点の全陰影再評価は使わず、面全体をぼかすこともしない。これは打撃を知らせるUIの光であり、実物の真鍮の発光や周囲空間の照明ではない。合成は線形色で行い、最後に一度だけsRGBに符号化する。",
+    "comparisonJa": "実画面を比較する。公式UIで初期選択と各版の表示先を確認し、R1・R3・R4を同一の公称ビューポート、DPR、scale、口幅で比較する。まずコマ送りも拡大もせず、各版に同条件の正規の開催入力を一度与える。舌だけが寄る区間、左での単打、球と縁の間に戻る暗部、裾から肩への面応答、支持を基準に小さくなる振れを順に記録する。195 msちょうどのフレームがなくても一打として読めるかを問い、時刻固定の接点照合はその後に分ける。1140–1169 msと1170 ms以後を待機像と照合し、同じIDの再通知では鳴らず、新しい有効IDでは初めから再生すること、不正な種別・段階・IDでは開始しないことを確認する。動きの低減時も同じ比較を行い、接点・離隔・光順は不変で鐘体角だけが縮むかを見る。音声の確認では、Verifyは無音のまま、聴感は通常の音声許可経路で別に確認する。195 msを起点とする一音と減衰、再通知時の無音、停止・置換・非表示時の打ち切りを対象にし、静止画から同期を判定しない。既知の単体観察はR1/R3の鐘・暗い口・舌の動きと復帰・終了・再生まで。公開親画面のR3では初期選択、R2からR3への正しいiframe切替、別々のフレームでの変化までである。従来の単打・減衰の自然速での判読性やR3の明るさの改善は未判定。R4もコンパイル・実GPU表示・聴感・改善・採用は未確認とし、配線や画素差分だけで受入とはしない。"
+  },
+  "entry": "gallery.html",
+  "originalStandalone": "index.html",
+  "lifetimeMs": 1170,
+  "uniformBytes": 32,
+  "fixture": "emergencyMeetingStarted",
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "audioDesign": "The existing announcement gate and PCM synthesis remain identical after the version export.",
+  "thresholds": {
+    "contactMs": 195,
+    "expiresMs": 1170,
+    "nominalLipCssPx": 68.4
+  },
+  "files": [
+    {
+      "path": "announcement.mjs",
+      "bytes": 1407,
+      "sha256": "2f24dd24e0767ce0d773bd30fa7b964a9926e3624fa7f449f4a1eccbbf1677fa"
+    },
+    {
+      "path": "effect.wgsl",
+      "bytes": 7439,
+      "sha256": "1d19f7eb1e4c1ade0b3f21fa3d61693fc126c5993994744832e305f98dc9f439"
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "bytes": 17797,
+      "sha256": "806af533bd0467b591749260ecb920c73b8c858d396fece0024079732d3edc77"
+    },
+    {
+      "path": "gallery-effect.mjs",
+      "bytes": 637,
+      "sha256": "2cee6961f727ed3aeeb5a25d769589a788212bf947964799c9c1d39d7c17152d"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 1368,
+      "sha256": "9178346827f93e8670b4cc99b5ee298b916fbd7f21e6a58b2581252db320bcfa"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1494,
+      "sha256": "83ced9c0b88ecd54b533c6207450be5ec39d6a8a4e7fd8ea5c9ddc9f872a8ab6"
+    },
+    {
+      "path": "preview.mjs",
+      "bytes": 7630,
+      "sha256": "867729200b636e54ee901d14a8a8cf173674a9e55be5384b7d97cae676317d0d"
+    }
+  ]
+}
