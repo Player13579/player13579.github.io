@@ -1,0 +1,86 @@
+{
+  "schema": "dva-gallery-embedded-package/v1",
+  "groupId": "clairvoyance-manual-start-astra62",
+  "versionId": "clairvoyance-manual-start-astra62-r3",
+  "creativeIdentity": "clairvoyance-manual-start-astra62-r3",
+  "creativeEdition": 3,
+  "creativeEditionLimit": 5,
+  "creativeAuthor": "GPT-6.2-Sol",
+  "creatorModelId": "gpt-6.2-sol",
+  "creativeExecution": "Direct Codex work under the standing authorization following confirmed Responses API credit exhaustion.",
+  "source": {
+    "creativeRoot": "clairvoyance-manual-start-astra62-r1",
+    "rootDesignSha256": "08c9fdb6addb6c7b0854d9347d32cc498180a0d8392f5c5c32e779ded66b937a",
+    "previousEdition": "clairvoyance-manual-start-astra62-r2",
+    "previousManifestSha256": "bc5c42fceaa3b228e5b4684049795f47644f378d2a705051b859f8a562f87d9d",
+    "basis": {
+      "repository": "Player13579/B",
+      "ref": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+      "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+    }
+  },
+  "entry": "gallery.html",
+  "originalStandalone": "index.html",
+  "page": "gallery.html?embed=1&galleryAutoLoop=1&galleryVersionId=clairvoyance-manual-start-astra62-r3",
+  "protocol": "dva-gallery-startup/v1",
+  "standardFixture": "start",
+  "lifetimeMs": 1080,
+  "interCauseRestMs": 500,
+  "uniform": {
+    "bytes": 32,
+    "values": [
+      "width",
+      "height",
+      "ageMs",
+      "scale",
+      "reduced",
+      "live",
+      0,
+      0
+    ]
+  },
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "manualReview": false,
+  "automaticIframe": true,
+  "design": {
+    "continuity": "本人の手動OFF→ONが成立した時だけ、真鍮の六枚羽根が接線方向に開き、琥珀ガラスと中央のキャッチライトが現れ、暗い状態へ戻る。86 px外径、1080ms、515msの留め音と全PCMを継承。",
+    "changeHypothesis": "光の反射位置を各羽根の実際の開口辺に結び、内側面取りと幅の広い真鍮面を読み分ける。羽根が開くと光を受ける切断面も移る。継ぎ目は暗さを残し、R2と同じ芯とハローを保つ。",
+    "evidenceScope": "R1の実画面で真鍮の絞り→中央琥珀→暗転。R2の画像レビューで主形の面発光とハロー、羽根境界を観察。R3は反射の動きを実寸と通常速度で同条件比較する仮説。"
+  },
+  "files": [
+    {
+      "path": "effect.wgsl",
+      "sha256": "06dceccbfc755151f11d401ea7632dcb73019a5bd551ad5561317fdbce15f52f",
+      "bytes": 5125
+    },
+    {
+      "path": "activation.mjs",
+      "sha256": "d8db76de0264d0770837cdf5de1f2e6f41c2ef0cf2c53dde9a9fc44b487c78ff",
+      "bytes": 1906
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "sha256": "e864ee08b67e4f114b33ad42b1a0d744ea45cd6d0710b33a8386eeee10c9d625",
+      "bytes": 17790
+    },
+    {
+      "path": "gallery.html",
+      "sha256": "d06a75909b1a31c5cebdd2d821f59a97eea4f29e5b7f742252c372b7253662ac",
+      "bytes": 1392
+    },
+    {
+      "path": "preview.mjs",
+      "sha256": "25c3f10b9cf7c5dd6484b7adc547882eb915fd2fdb6aa2ca503cbcb336fe2ac8",
+      "bytes": 7805
+    },
+    {
+      "path": "index.html",
+      "sha256": "2569cd2633e5b06e1ac7e81d777d6f1a04e2da10266cc32e8f84b8a7045830e1",
+      "bytes": 1967
+    }
+  ]
+}
