@@ -29235,6 +29235,16 @@ function retryBrokenVisibleWalkSheet(entry, image, textures = state.textures) {
   return true;
 }
 
+
+function retryMatchesAuthoredSlowSource(entry, image) {
+  try {
+    const expected = new URL(entry.assetPath, document.baseURI);
+    const current = new URL(image.getAttribute('src'), document.baseURI);
+    return expected.origin === location.origin && current.origin === expected.origin &&
+      current.pathname === expected.pathname;
+  } catch { return false; }
+}
+
 function resetAuthoredWalkLifecycle(player){const animation=state.walkAnimations.get(player.id);if(!animation)return;animation.frame=0;animation.moving=false;animation.x=player.x;animation.y=player.y;animation.lastDisplacedAt=null;animation.stepBucket=-1;animation.frameOwner=Number.isFinite(state.frameNow)&&state.frameNow>0?{frame:state.frameNow,generation:state.roomSessionGeneration,data:state.data}:null;}
 // Dormant until the ordered WebGPU world pass owns the surrounding player TE.
 // Call with a real snapshot player and the same camera/zoom used by drawWorld.
@@ -30223,11 +30233,13 @@ function captureWebGPUMainAppPlayerScene(data = state.data, viewport, camera, zo
     const mode = action?.kind === 'damage' ? 'walk' : walkMotionMode(player);
     const images = state.textures?.authoredCharacterMotion?.[identity]?.[direction];
     const ready = readyAuthoredLocomotionSheet(base, images, mode, !action);
-    if (!ready && visible(player) && (mode === 'walk' || (mode === 'dash' && !action))) {
-      const walkEntry = authoredModeEntry(base, 'walk');
-      const walkImage = images?.walk;
-      if (!startUnrequestedVisibleWalkSheet(walkEntry, walkImage))
-        retryBrokenVisibleWalkSheet(walkEntry, walkImage);
+    if (!ready && visible(player) && (mode === 'walk' || (!action && (mode === 'dash' || mode === 'slow')))) {
+      const demandMode = mode === 'slow' ? 'slow' : 'walk';
+      const demandEntry = authoredModeEntry(base, demandMode);
+      const demandImage = images?.[demandMode];
+      if (!startUnrequestedVisibleWalkSheet(demandEntry, demandImage) &&
+          (demandMode !== 'slow' || retryMatchesAuthoredSlowSource(demandEntry, demandImage)))
+        retryBrokenVisibleWalkSheet(demandEntry, demandImage);
     }
     return Boolean(ready);
   };
