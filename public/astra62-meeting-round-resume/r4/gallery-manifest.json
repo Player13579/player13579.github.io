@@ -1,0 +1,82 @@
+{
+  "schema": "dva-effect-gallery-publication-v1",
+  "id": "meeting-round-resume-astra62-r4",
+  "versionId": "meeting-round-resume-astra62-r4",
+  "groupId": "meeting-round-resume-astra62",
+  "title": "会議集計後のラウンド再開 R4",
+  "creativeEdition": 4,
+  "creativeEditionLimit": 5,
+  "creatorModelId": "gpt-6.2-sol",
+  "creator": "GPT-6.2-Sol",
+  "creativeExecution": "Codex chat, reasoning effort medium",
+  "creativeRouting": "Direct creation under the standing instruction after confirmed API credit exhaustion.",
+  "publishedAt": "2026-12-02T10:54:06Z",
+  "entry": "/public/astra62-meeting-round-resume/r4/gallery.html?embed=1&galleryAutoLoop=1&galleryVersionId=meeting-round-resume-astra62-r4",
+  "standalone": "/public/astra62-meeting-round-resume/r4/index.html",
+  "manualReview": false,
+  "automaticIframe": true,
+  "adoption": "unknown",
+  "userAdopted": false,
+  "qualityReviewStatus": "not-reviewed",
+  "gameIntegrationStatus": "not_connected",
+  "lifetimeMs": 1190,
+  "uniformBytes": 160,
+  "fixture": "small",
+  "design": {
+    "subject": "集計が確定し、試合が続行して次のラウンドへ進む時に数字板がめくれて更新される。",
+    "changeHypothesis": "固定光源の反射が、めくれる旧数字板の外縁を板の角度に応じて照らす。数字の暗い刻印、固定枠、着座時の短い暖色反射を保ち、動いている板と固定部を実寸で読み分けやすいかを比較する。",
+    "retained": "固定した中央の軸、旧上半分から新下半分への反転、1から16桁の右揃え、1190 msの寿命、220 msの解除音と580 msの着座音。動きを抑える設定では数字が溶け合って切り替わる。",
+    "comparison": "同一寸法・DPR・通常速度で1→2と9→10を比較し、回転中の板外縁、着座時の軸と枠、次番号の保持・消灯を確認する。"
+  },
+  "source": {
+    "creativeRoot": "meeting-round-resume-astra62-r1",
+    "previousEdition": "meeting-round-resume-astra62-r3",
+    "r1ShaderSha256": "b1d612b5a8ba7cb703af9b33b2d3407a79af32b2a282582ea3ae81bafdf47e7f",
+    "r2ShaderSha256": "d4bbfd2d062e87bca94a6ad65d226e7e1285cfa25d7a3d3fb4440650c66e605c",
+    "r3ShaderSha256": "62c4321ff9bdd5116600185b1bb6629dd2b791c3d012c8f031e906cd61ad4c72",
+    "basis": {
+      "repository": "Player13579/B",
+      "ref": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+      "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+    }
+  },
+  "files": [
+    {
+      "path": "effect.wgsl",
+      "bytes": 6782,
+      "sha256": "58a24270683c9f7adb1df69ee3cc776bc925a7d8d610f168cf590019ddae6696",
+      "gitBlob": "393579a37e71269376f9c4f54017cdb7eae39a60"
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "bytes": 17797,
+      "sha256": "6227453cd354adfbed5b04326d597433eba511ecd67c542702185a0e1949ec19",
+      "gitBlob": "f2c6eea9096d43cdb7d9efd27bf0f9b8f4f0399e"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 1487,
+      "sha256": "2961df8928c7cf1206d5d7b548f4bbc3edc18868e8780ed177d2a69344d61cc7",
+      "gitBlob": "f6e7d3a8d705d2c83b7312e63b319dc775adfafd"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1865,
+      "sha256": "7cb6ff54eabda3d82f3d9ac51d9854807313cbc0e4954c13c49104bd7fc0492b",
+      "gitBlob": "6e1d75a00d27d2ca8dac46ff64c146d7389e15af"
+    },
+    {
+      "path": "preview.mjs",
+      "bytes": 7922,
+      "sha256": "f5959cd740378694adf6b2942c308d90fe75686acd8b5734943c22a42982e68f",
+      "gitBlob": "b3af05a9e8eccad14f5804df10c199ff86afcde9"
+    },
+    {
+      "path": "resume.mjs",
+      "bytes": 1902,
+      "sha256": "d8ddea211acc0256f03d6758b8d47f4884519808087eb0ee0846910a5981dd81",
+      "gitBlob": "0c779af6d75f6cf3c243ec801fd89e6e9fb41600"
+    }
+  ]
+}
