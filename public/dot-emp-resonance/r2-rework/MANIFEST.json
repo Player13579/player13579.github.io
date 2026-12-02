@@ -1,0 +1,92 @@
+{
+  "schema": "dva-dot-e-source/v1",
+  "id": "dot-emp-resonance-r2-rework",
+  "group": "dot-emp-resonance",
+  "title": "同位相EMP共振",
+  "authorDisplayName": "dot",
+  "edition": 2,
+  "editionCap": 5,
+  "entry": "index.html",
+  "mainGameIntegration": "not-connected",
+  "adoption": "unknown",
+  "renderer": "WebGPU-only",
+  "designReferences": [
+    {
+      "path": "基底.md",
+      "bytes": 160990,
+      "sha256": "8ad9fdf72b5a92421a58338f387650b769aabdfc834a0514a6e18e5be09ce6a7",
+      "gitBlob": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "repository": "Player13579/B",
+      "branch": "Codex-honoo"
+    },
+    {
+      "path": "拡張.md",
+      "bytes": 74558,
+      "sha256": "bda3db11e4d516daa1fed7d4b21bd19fa6e220ff546745e50e6d95e983f5355f",
+      "gitBlob": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606",
+      "repository": "Player13579/B",
+      "branch": "Codex-honoo"
+    }
+  ],
+  "eventAuthority": {
+    "type": "visible-same-phase-settlement",
+    "requires": "emp-resonance / positive or negative with two distinct pulse receipts and a shared axis",
+    "eventType": "emp-resonance",
+    "previewDurationMs": 1000,
+    "previewDisplayPolicy": "settlement-only",
+    "mainBlob": "8e156eb0107265628491d621ae25d03de415e7fb",
+    "workerBlob": "ada6d9021d9814e01bfb4b5fdb548b70f82d5639",
+    "provenance": "Byte-identical admitted-event policy of R1; visual-only, no game or authority change."
+  },
+  "sources": [
+    {
+      "path": "index.html",
+      "bytes": 2303,
+      "sha256": "950905ae951aa86287cf8a500d2be6912e3e16c6f1885c5a6daadc817a098fee"
+    },
+    {
+      "path": "host.mjs",
+      "bytes": 16474,
+      "sha256": "d86692fcb811796cc61cbe213fb24343bf4e15311553944dfff397e8fd690611"
+    },
+    {
+      "path": "plan.mjs",
+      "bytes": 1415,
+      "sha256": "2f72b704ae89bff9e13adeb8f7fbe20d31391792aa98ac944bf67993ff427180"
+    },
+    {
+      "path": "effect.mjs",
+      "bytes": 1483,
+      "sha256": "7355a488d9062c144f826c4cf57c8ac5e8e636adf623bebcc4763d00bd86e5f7"
+    },
+    {
+      "path": "mesh.mjs",
+      "bytes": 3549,
+      "sha256": "f5519d3f1139fb15a595c7cd3cb530daa3e0c6ec6abca9e2b6c3377dfdd6e351"
+    },
+    {
+      "path": "sfx.mjs",
+      "bytes": 874,
+      "sha256": "0ea00f0231174329dc9a57d60baf87d54cd4209b2cdbf8e8e93a4cd0498767be"
+    },
+    {
+      "path": "gpu.mjs",
+      "bytes": 11134,
+      "sha256": "a31351893a0b9518fe94f4a975f0a04072997c268e206db3a2c89ce41339f1a3"
+    },
+    {
+      "path": "plan.test.mjs",
+      "bytes": 2439,
+      "sha256": "32c15c4c54d73780f67d91edbc0d1b7eed51415b6f6b0ce842f532bbaafa2289"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 2184,
+      "sha256": "36c57f94302b9c767a8f98d3bcc0058a104a22493a7b364a42ac6301a4a9fd09"
+    }
+  ],
+  "label": "合流からほどける暖色帯",
+  "previousCreative": "dot-emp-resonance-r1",
+  "supersedesCreative": "dot-emp-resonance-r2",
+  "retiredPackageUnchanged": true
+}

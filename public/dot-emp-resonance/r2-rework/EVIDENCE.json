@@ -1,0 +1,699 @@
+{
+  "schema": "dva-dot-gallery-evidence/v1",
+  "id": "dot-emp-resonance-r2-rework",
+  "author": "dot",
+  "previewOnly": true,
+  "acceptance": "pending-review",
+  "adoption": "unknown",
+  "mainGameIntegration": "not-connected",
+  "priorExactManifest": "ba3269affe8db04e95fefbe3956870ea06acad146aa864fddff8d48d171d5b75",
+  "sourceClosure": [
+    {
+      "path": "index.html",
+      "bytes": 2303,
+      "sha256": "950905ae951aa86287cf8a500d2be6912e3e16c6f1885c5a6daadc817a098fee"
+    },
+    {
+      "path": "host.mjs",
+      "bytes": 16474,
+      "sha256": "d86692fcb811796cc61cbe213fb24343bf4e15311553944dfff397e8fd690611"
+    },
+    {
+      "path": "plan.mjs",
+      "bytes": 1415,
+      "sha256": "2f72b704ae89bff9e13adeb8f7fbe20d31391792aa98ac944bf67993ff427180"
+    },
+    {
+      "path": "effect.mjs",
+      "bytes": 1483,
+      "sha256": "7355a488d9062c144f826c4cf57c8ac5e8e636adf623bebcc4763d00bd86e5f7"
+    },
+    {
+      "path": "mesh.mjs",
+      "bytes": 3549,
+      "sha256": "f5519d3f1139fb15a595c7cd3cb530daa3e0c6ec6abca9e2b6c3377dfdd6e351"
+    },
+    {
+      "path": "sfx.mjs",
+      "bytes": 874,
+      "sha256": "0ea00f0231174329dc9a57d60baf87d54cd4209b2cdbf8e8e93a4cd0498767be"
+    },
+    {
+      "path": "gpu.mjs",
+      "bytes": 11134,
+      "sha256": "a31351893a0b9518fe94f4a975f0a04072997c268e206db3a2c89ce41339f1a3"
+    },
+    {
+      "path": "plan.test.mjs",
+      "bytes": 2439,
+      "sha256": "32c15c4c54d73780f67d91edbc0d1b7eed51415b6f6b0ce842f532bbaafa2289"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 2184,
+      "sha256": "36c57f94302b9c767a8f98d3bcc0058a104a22493a7b364a42ac6301a4a9fd09"
+    }
+  ],
+  "manifestSHA256": "ac2f28c8300ccd8617cb2a52fe28b52e54eb85d880084dbd46fe2d6b78a0f39a",
+  "contract": "admit() byte-identical across R1 and this candidate; 8 refusals, exchanged tags/input orientations equivalent.",
+  "cpu": {
+    "meshCases": 590,
+    "envelopeSamples": 2006,
+    "pcmTestRates": [
+      8000,
+      22050,
+      24000,
+      44100,
+      48000,
+      96000
+    ],
+    "audioPeak": [
+      0.025,
+      0.09
+    ],
+    "listening": "not-run"
+  },
+  "webgpu": {
+    "browser": "158.0.8127.88",
+    "launch": [
+      "--enable-unsafe-webgpu",
+      "--enable-unsafe-swiftshader",
+      "--use-webgpu-adapter=swiftshader",
+      "--enable-features=Vulkan",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--use-vulkan=swiftshader"
+    ],
+    "sandbox": true,
+    "scale": "1.7m = 64 CSS px, DPR1, same seed/axis .24 rad",
+    "mode": "Real WebGPU swapchain in synthetic same-origin iframe, software Vulkan/ANGLE SwiftShader; no alternate renderer.",
+    "cycles": [
+      {
+        "id": "dot-emp-resonance-r1",
+        "presented": 59,
+        "outcome": "expired"
+      },
+      {
+        "id": "dot-emp-resonance-r2-rework",
+        "presented": 60,
+        "outcome": "expired"
+      }
+    ],
+    "firstFrames": [
+      {
+        "id": "dot-emp-resonance-r1",
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "canvasConnected": true,
+        "passes": 4,
+        "viewportWidth": 288,
+        "viewportHeight": 208,
+        "causeId": "magic_emp_resonance_fixture_1",
+        "frame": 3,
+        "age": 13.900000000000006,
+        "sameDevice": true
+      },
+      {
+        "id": "dot-emp-resonance-r2-rework",
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "canvasConnected": true,
+        "passes": 4,
+        "viewportWidth": 288,
+        "viewportHeight": 208,
+        "causeId": "magic_emp_resonance_fixture_1",
+        "frame": 3,
+        "age": 69.20000000298023,
+        "sameDevice": true
+      }
+    ],
+    "offClearMatchesInitialBothVersionsAllModes": true,
+    "attempt": "9972b513-077b-4a7b-b143-fcd5a08ee57a",
+    "errors": [],
+    "comparisons": {
+      "r1": {
+        "dark": {
+          "175": {
+            "active": 326,
+            "brightWarmPixels": 66,
+            "axis": [
+              -22.5,
+              22.5
+            ],
+            "crossAxis": [
+              -18.0,
+              18.0
+            ],
+            "centerAxisWidth": 42.5,
+            "components8": [
+              163,
+              163
+            ]
+          },
+          "315": {
+            "active": 94,
+            "brightWarmPixels": 16,
+            "axis": [
+              -3.5,
+              3.5
+            ],
+            "crossAxis": [
+              -7.9,
+              7.9
+            ],
+            "centerAxisWidth": 7.0,
+            "components8": [
+              94
+            ]
+          },
+          "390": {
+            "active": 207,
+            "brightWarmPixels": 48,
+            "axis": [
+              -4.5,
+              4.5
+            ],
+            "crossAxis": [
+              -14.9,
+              14.9
+            ],
+            "centerAxisWidth": 8.9,
+            "components8": [
+              207
+            ]
+          },
+          "550": {
+            "active": 1380,
+            "brightWarmPixels": 266,
+            "axis": [
+              -10.9,
+              10.9
+            ],
+            "crossAxis": [
+              -54.9,
+              54.9
+            ],
+            "centerAxisWidth": 18.1,
+            "components8": [
+              1380
+            ]
+          },
+          "650": {
+            "active": 1746,
+            "brightWarmPixels": 358,
+            "axis": [
+              -12.3,
+              12.3
+            ],
+            "crossAxis": [
+              -63.2,
+              63.2
+            ],
+            "centerAxisWidth": 19.1,
+            "components8": [
+              1746
+            ]
+          },
+          "800": {
+            "active": 1570,
+            "brightWarmPixels": 0,
+            "axis": [
+              -11.7,
+              11.7
+            ],
+            "crossAxis": [
+              -59.8,
+              58.8
+            ],
+            "centerAxisWidth": 19.1,
+            "components8": [
+              1570
+            ]
+          },
+          "1000": {
+            "active": 0
+          }
+        },
+        "light": {
+          "175": {
+            "active": 168,
+            "brightWarmPixels": 158,
+            "axis": [
+              -20.7,
+              20.7
+            ],
+            "crossAxis": [
+              -12.1,
+              11.4
+            ],
+            "centerAxisWidth": 41.4,
+            "components8": [
+              86,
+              82
+            ]
+          },
+          "390": {
+            "active": 115,
+            "brightWarmPixels": 100,
+            "axis": [
+              -3.5,
+              3.3
+            ],
+            "crossAxis": [
+              -12.7,
+              12.7
+            ],
+            "centerAxisWidth": 6.8,
+            "components8": [
+              115
+            ]
+          },
+          "550": {
+            "active": 740,
+            "brightWarmPixels": 676,
+            "axis": [
+              -7.8,
+              7.6
+            ],
+            "crossAxis": [
+              -46.2,
+              46.2
+            ],
+            "centerAxisWidth": 12.8,
+            "components8": [
+              740
+            ]
+          },
+          "800": {
+            "active": 554,
+            "brightWarmPixels": 468,
+            "axis": [
+              -7.1,
+              7.0
+            ],
+            "crossAxis": [
+              -43.8,
+              42.8
+            ],
+            "centerAxisWidth": 10.8,
+            "components8": [
+              554
+            ]
+          },
+          "1000": {
+            "active": 0
+          }
+        },
+        "reduced": {
+          "175": {
+            "active": 376,
+            "brightWarmPixels": 72,
+            "axis": [
+              -32.3,
+              32.3
+            ],
+            "crossAxis": [
+              -20.4,
+              20.4
+            ],
+            "centerAxisWidth": 59.0,
+            "components8": [
+              189,
+              187
+            ]
+          },
+          "315": {
+            "active": 94,
+            "brightWarmPixels": 16,
+            "axis": [
+              -3.5,
+              3.5
+            ],
+            "crossAxis": [
+              -7.9,
+              7.9
+            ],
+            "centerAxisWidth": 7.0,
+            "components8": [
+              94
+            ]
+          },
+          "390": {
+            "active": 144,
+            "brightWarmPixels": 34,
+            "axis": [
+              -4.2,
+              4.2
+            ],
+            "crossAxis": [
+              -10.8,
+              10.8
+            ],
+            "centerAxisWidth": 8.5,
+            "components8": [
+              144
+            ]
+          },
+          "550": {
+            "active": 725,
+            "brightWarmPixels": 156,
+            "axis": [
+              -9.5,
+              9.5
+            ],
+            "crossAxis": [
+              -31.2,
+              31.2
+            ],
+            "centerAxisWidth": 17.1,
+            "components8": [
+              725
+            ]
+          },
+          "650": {
+            "active": 1136,
+            "brightWarmPixels": 220,
+            "axis": [
+              -11.9,
+              11.9
+            ],
+            "crossAxis": [
+              -41.4,
+              41.4
+            ],
+            "centerAxisWidth": 21.0,
+            "components8": [
+              1136
+            ]
+          },
+          "800": {
+            "active": 1065,
+            "brightWarmPixels": 0,
+            "axis": [
+              -11.7,
+              11.7
+            ],
+            "crossAxis": [
+              -39.4,
+              39.4
+            ],
+            "centerAxisWidth": 21.0,
+            "components8": [
+              1065
+            ]
+          },
+          "1000": {
+            "active": 0
+          }
+        }
+      },
+      "r2-rework": {
+        "dark": {
+          "175": {
+            "active": 559,
+            "brightWarmPixels": 272,
+            "axis": [
+              -27.8,
+              27.9
+            ],
+            "crossAxis": [
+              -19.9,
+              19.9
+            ],
+            "centerAxisWidth": 53.4,
+            "components8": [
+              280,
+              279
+            ]
+          },
+          "315": {
+            "active": 126,
+            "brightWarmPixels": 38,
+            "axis": [
+              -4.3,
+              4.7
+            ],
+            "crossAxis": [
+              -8.9,
+              8.9
+            ],
+            "centerAxisWidth": 9.0,
+            "components8": [
+              126
+            ]
+          },
+          "390": {
+            "active": 843,
+            "brightWarmPixels": 340,
+            "axis": [
+              -13.4,
+              13.4
+            ],
+            "crossAxis": [
+              -24.1,
+              23.2
+            ],
+            "centerAxisWidth": 26.9,
+            "components8": [
+              843
+            ]
+          },
+          "550": {
+            "active": 2612,
+            "brightWarmPixels": 922,
+            "axis": [
+              -16.6,
+              16.6
+            ],
+            "crossAxis": [
+              -62.2,
+              61.2
+            ],
+            "centerAxisWidth": 33.2,
+            "components8": [
+              2612
+            ]
+          },
+          "650": {
+            "active": 2819,
+            "brightWarmPixels": 970,
+            "axis": [
+              -16.8,
+              16.8
+            ],
+            "crossAxis": [
+              -67.3,
+              67.3
+            ],
+            "centerAxisWidth": 33.6,
+            "components8": [
+              2819
+            ]
+          },
+          "800": {
+            "active": 2450,
+            "brightWarmPixels": 724,
+            "axis": [
+              -15.4,
+              15.4
+            ],
+            "crossAxis": [
+              -63.2,
+              63.2
+            ],
+            "centerAxisWidth": 30.3,
+            "components8": [
+              2450
+            ]
+          },
+          "1000": {
+            "active": 0
+          }
+        },
+        "light": {
+          "175": {
+            "active": 413,
+            "brightWarmPixels": 396,
+            "axis": [
+              -27.1,
+              27.4
+            ],
+            "crossAxis": [
+              -19.2,
+              18.9
+            ],
+            "centerAxisWidth": 52.2,
+            "components8": [
+              208,
+              205
+            ]
+          },
+          "390": {
+            "active": 729,
+            "brightWarmPixels": 704,
+            "axis": [
+              -12.0,
+              11.7
+            ],
+            "crossAxis": [
+              -22.0,
+              22.2
+            ],
+            "centerAxisWidth": 23.7,
+            "components8": [
+              729
+            ]
+          },
+          "550": {
+            "active": 2229,
+            "brightWarmPixels": 2173,
+            "axis": [
+              -14.1,
+              14.2
+            ],
+            "crossAxis": [
+              -57.9,
+              59.1
+            ],
+            "centerAxisWidth": 28.1,
+            "components8": [
+              2229
+            ]
+          },
+          "800": {
+            "active": 2008,
+            "brightWarmPixels": 1885,
+            "axis": [
+              -12.7,
+              12.5
+            ],
+            "crossAxis": [
+              -60.0,
+              60.0
+            ],
+            "centerAxisWidth": 24.9,
+            "components8": [
+              2008
+            ]
+          },
+          "1000": {
+            "active": 0
+          }
+        },
+        "reduced": {
+          "175": {
+            "active": 602,
+            "brightWarmPixels": 299,
+            "axis": [
+              -20.8,
+              20.7
+            ],
+            "crossAxis": [
+              -19.6,
+              19.6
+            ],
+            "centerAxisWidth": 40.8,
+            "components8": [
+              303,
+              299
+            ]
+          },
+          "315": {
+            "active": 89,
+            "brightWarmPixels": 24,
+            "axis": [
+              -3.8,
+              4.3
+            ],
+            "crossAxis": [
+              -6.7,
+              6.7
+            ],
+            "centerAxisWidth": 8.0,
+            "components8": [
+              89
+            ]
+          },
+          "390": {
+            "active": 428,
+            "brightWarmPixels": 175,
+            "axis": [
+              -10.8,
+              10.8
+            ],
+            "crossAxis": [
+              -14.9,
+              14.9
+            ],
+            "centerAxisWidth": 21.5,
+            "components8": [
+              428
+            ]
+          },
+          "550": {
+            "active": 1291,
+            "brightWarmPixels": 473,
+            "axis": [
+              -13.2,
+              13.2
+            ],
+            "crossAxis": [
+              -36.5,
+              36.5
+            ],
+            "centerAxisWidth": 26.4,
+            "components8": [
+              1291
+            ]
+          },
+          "650": {
+            "active": 1529,
+            "brightWarmPixels": 530,
+            "axis": [
+              -13.4,
+              13.4
+            ],
+            "crossAxis": [
+              -44.7,
+              44.7
+            ],
+            "centerAxisWidth": 26.9,
+            "components8": [
+              1529
+            ]
+          },
+          "800": {
+            "active": 1329,
+            "brightWarmPixels": 393,
+            "axis": [
+              -12.2,
+              12.2
+            ],
+            "crossAxis": [
+              -42.6,
+              42.6
+            ],
+            "centerAxisWidth": 24.4,
+            "components8": [
+              1329
+            ]
+          },
+          "1000": {
+            "active": 0
+          }
+        }
+      }
+    },
+    "measurement": "max channel change at least 18 over no-event; components8 ignores groups <9 pixels. projected axes based on actual known fixture angle.",
+    "visualRead": "Two distinct short strips approach, attach at the midpoint and become a single warm band; a broader crest travels outward inside both arms. Lower motion shortens both arms. No additional concentric or static forms."
+  },
+  "notVerified": [
+    "actual hosted parent switch",
+    "speaker perception",
+    "hardware Safari/iPad",
+    "in-game playback",
+    "adoption"
+  ]
+}
