@@ -1,0 +1,85 @@
+{
+  "schema": "dva-luminous-verdict-gallery/v1",
+  "versionId": "luminous-sol61-r3",
+  "creativeIdentity": "luminous-sol61-r3",
+  "title": "ルミナス判定 R3",
+  "creatorModelId": "gpt-6.2-sol",
+  "creativeAuthor": "GPT-6.2-Sol",
+  "runtimeAuthor": "GPT-6.2-Sol",
+  "r1CreativeAuthor": "GPT-6.1-Sol",
+  "r1TechnicalAdapterAuthor": "GPT-6-Luna",
+  "r1ManifestSha256": "0ba6e53565d42f8937c04b845ec9e6cd626259ecadd55947662348473a1124fc",
+  "creativeEdition": 3,
+  "creativeEditionLimit": 5,
+  "additionalCreativeEditionsRemaining": 2,
+  "r2ManifestSha256": "f3a7c8092fd50f615929095d8ae2c7072a0c4753d20ec84e47062af2b83da7c0",
+  "inputs": [
+    "success",
+    "failure",
+    "body",
+    "blocked"
+  ],
+  "durationMs": 1550,
+  "design": "成功後の既存二筋の先端に合わせ、発動者の人型の面に青い受光が移る。二筋・光点の運動、人物座標、判定結果、発音時刻を保持する。受光は会議表示内の表現。",
+  "audio": "R1 synthesis, cue schedule, and verification mute",
+  "adoption": "unknown",
+  "userAdopted": false,
+  "qualityReviewStatus": "not-reviewed",
+  "qualityAccepted": false,
+  "technicalReplayStatus": "cpu-wgsl-and-pinned-replay-route-pass",
+  "nativeSourceStatus": "not_run",
+  "parentGalleryReplayStatus": "not_run",
+  "normalAudioListening": "not_run",
+  "gameIntegrationStatus": "not_connected",
+  "galleryListingEligible": true,
+  "files": [
+    {
+      "path": "effect.wgsl",
+      "bytes": 6152,
+      "sha256": "015d5b492c600f2283edb1ab2295f48b875c37a55ced211ea4a5d7a8199b6493",
+      "gitBlob": "a7a6be06de3ebe2d0a33f8fcae2de04b1bbc273c"
+    },
+    {
+      "path": "sfx.mjs",
+      "bytes": 4794,
+      "sha256": "d806d3f2122dab71b914c47f7d16a0260d50544c0f0c5b3804a36ba4a2541245",
+      "gitBlob": "183a5ba73aa93b9f98f9e3fcf0266698d2740730"
+    },
+    {
+      "path": "contract.mjs",
+      "bytes": 1882,
+      "sha256": "ff54fd787392096dd427cd684710eabfaa99a95b8dd892c8f930d7c9aab8584e",
+      "gitBlob": "3135e02db269d9e8af720c5dae6f5cdf2541c1b6"
+    },
+    {
+      "path": "gallery-protocol.mjs",
+      "bytes": 2556,
+      "sha256": "2293ea4d96035b53093f778c6763b8286fd403962e9b5ad60b00d7d32828138d",
+      "gitBlob": "92896e895be85d6e4666e6a584ecdb931d497ec7"
+    },
+    {
+      "path": "gallery-audio-bridge.mjs",
+      "bytes": 3294,
+      "sha256": "b482263a8efc3361cf33b375e199f3dc7c9a4ca0e746d7b079b6f9425a13abe2",
+      "gitBlob": "960272d263f90c1945d181fde2d006c764baf130"
+    },
+    {
+      "path": "runtime.mjs",
+      "bytes": 18328,
+      "sha256": "612a1da37d713844bfa8625c6cb9c49263b2de6d65ed94dcd24255b868b1e0f2",
+      "gitBlob": "d427864f7f46e4acde8341eba5b8c007e074c974"
+    },
+    {
+      "path": "index.html",
+      "bytes": 3713,
+      "sha256": "535fb71da5e7dc0a2a4a618367e72692f344c8c7a18c7365c7ea14f3ea4a8e3d",
+      "gitBlob": "949d4157d5557b8658b4e3fadfce4485720711fc"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 4831,
+      "sha256": "c774bb27b8189d9518fd4b61b6201849d1f1f9e7fe58e5c83db1a8a28660d6d8",
+      "gitBlob": "8bff33aca247284527a1cc8194a38a66c5fd7247"
+    }
+  ]
+}
