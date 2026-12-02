@@ -1,0 +1,53 @@
+{
+  "id": "dot-station-greenhouse-light-r7-rework",
+  "author": "dot",
+  "label": "雲間を渡る木漏れ日",
+  "edition": 7,
+  "editionLimit": null,
+  "baseline": "dot-station-greenhouse-light-r1",
+  "comparators": [
+    "dot-station-greenhouse-light-r1",
+    "dot-station-greenhouse-light-r2-rework",
+    "dot-station-greenhouse-light-r3-rework",
+    "dot-station-greenhouse-light-r4-rework",
+    "dot-station-greenhouse-light-r5-rework",
+    "dot-station-greenhouse-light-r6-rework"
+  ],
+  "scene": {
+    "map": "station",
+    "room": "greenhouse",
+    "worldXYWH": [
+      80,
+      2400,
+      970,
+      900
+    ]
+  },
+  "authority": {
+    "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "fixtureFiles": {
+    "/assets/generated/field-aurelia-corridor-objects-v318.webp": "1d1618121e269801abe037f32ab873eb18394c7b6f4fbcffdb169dec55fec34f",
+    "/assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp": "4020d7d553c1df03eb30a8a344e6b9d598c77b1135be09a0169c1c5daae13ae5"
+  },
+  "baseShellSha256": {
+    "index.html": "623456b244743ba02007e39b1ab338c426630c1eed7994c20cee950ef7563455",
+    "effect.mjs": "625b14a3a1d510d4280392e0e80304268b0f33bce1d389360fb5d95f1bbc6b20"
+  },
+  "files": {
+    "index.html": "5d6dc4a163052a5b8be698f89755306cdba38d1ba0157b33313d14a5144359b7",
+    "effect.mjs": "843c1fe06911181efe7ecf48d7229ae7bd17ae1962abfc42e9023bf554d22fcc",
+    "DESIGN.md": "93e544d4fc89efede1f745c655ca747295d083053b5edc22f62627b773b22ec1",
+    "EVIDENCE.json": "dc9acecb055ce2233dd6c07e3d55bbbcad51a36d04bba03b541a85523519f670"
+  },
+  "design": {
+    "source": "R1と同じ温室の西窓から入る幅のある暖かな斜光。",
+    "transport": "雲間の明るい面が光の手前・中間・奥で形と広がりを変えて移動する。粒子はそれらを通過しつつ斜光の中を漂う。",
+    "receiver": "既存の石床に補助的な弱い光を返す。",
+    "boundary": "実マップを背景とするのはギャラリーの例外。素材、形状、判定は不変。",
+    "audio": "R1の既存任意音声のみ、初期OFF。"
+  },
+  "gameIntegration": "not-integrated",
+  "adoption": "not-adopted"
+}

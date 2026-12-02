@@ -1,0 +1,13 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>実りの温室 · 雲間を渡る木漏れ日 R7</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#0a1619;color:#e6ebd3;font:15px system-ui}main{height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:14px 24px}header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px}.preview-controls{display:flex;align-items:center;gap:12px}b{letter-spacing:.08em}small{color:#bfc7a0}button{background:#192e2c;color:inherit;border:1px solid #567662;border-radius:6px;padding:6px 10px;cursor:pointer}#mat{min-height:0;display:grid;place-items:center;container-type:size}#scene{position:relative;overflow:hidden;isolation:isolate;width:min(100cqw,119.23cqh);aspect-ratio:620/520;border:1px solid #466148;background:#10191f}#scene>*{position:absolute;display:block;max-width:none}canvas{inset:0;width:100%;height:100%;pointer-events:none}
+/* One static, registered map layer; no image upload or texture load in the WebGPU path. */
+#station-texture{inset:0;overflow:hidden;visibility:hidden;pointer-events:none}
+#scene[data-texture="ready"] #station-texture{visibility:visible}
+#station-texture img{position:absolute;display:block;max-width:none;max-height:none}
+#station-texture::after{content:"";position:absolute;inset:0;background:rgb(7 14 17 / 26%)}
+#map{width:774.193548387%;height:653.846153846%;left:-12.903225806%;top:-504.807692308%}
+#patch{width:60.000000000%;height:124.423076923%;left:23.387096774%;top:-15.000000000%}
+</style><main><header><b>実りの温室 · 雲間を渡る木漏れ日 R7</b><div class="preview-controls"><small>環境E / 作者: dot</small><button id="play" type="button" disabled>WebGPUで再生</button></div></header><div id="mat"><div id="scene" data-texture="loading"><div id="station-texture" aria-hidden="true"><img id="map" alt="" decoding="async" draggable="false" src="/assets/generated/field-aurelia-corridor-objects-v318.webp"><img id="patch" alt="" decoding="async" draggable="false" src="/assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp"></div>
+<canvas width="620" height="520" aria-label="西窓の斜光に重なる雲間の光と、その中を舞う微粒子"></canvas>
+</div></div><footer><small id="status" role="status">描画準備中…</small><div><button id="toggle" type="button" disabled aria-pressed="true">環境E オン</button> <button id="sound" type="button" aria-pressed="false">環境音 オフ</button></div></footer></main><script type="module" src="./effect.mjs?v=843c1fe06911181efe7ecf48d7229ae7bd17ae1962abfc42e9023bf554d22fcc"></script></html>
