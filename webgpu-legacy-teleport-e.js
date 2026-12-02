@@ -48,7 +48,7 @@ function plan({effect,now,wallNow=now,camera,zoom,viewport,reducedMotion=false}=
   duration:effect.duration,support:bounds,layers:Object.freeze(layers),source:SOURCE});
 }
 const shader=/* wgsl */`
-struct P { vp:vec4f, world:vec4f, state:vec4f, time:vec4f };
+struct P { vp:vec4f, world:vec4f, state:vec4f, time:vec4f, roi:vec4f };
 @group(0) @binding(0) var<uniform> p:P;
 @group(0) @binding(1) var image:texture_2d<f32>;
 @group(0) @binding(2) var samp:sampler;
@@ -94,7 +94,7 @@ fn local(pixel:vec2f)->vec2f{
 }
 struct Raw { @location(0) textureColor:vec4f, @location(1) glyphColor:vec4f };
 @fragment fn raw(@builtin(position) pos:vec4f)->Raw{
- let q=local(pos.xy);let uv=q/p.world.w+vec2f(.5);var o:Raw;
+ let q=local(pos.xy+p.roi.xy);let uv=q/p.world.w+vec2f(.5);var o:Raw;
  var color=filtered(pixelSource(uv))*.42;
  if(p.time.z<.5){color+=filtered(masked(uv));}
  o.textureColor=color*p.state.z;o.glyphColor=vec4f(0);
@@ -115,15 +115,15 @@ struct Raw { @location(0) textureColor:vec4f, @location(1) glyphColor:vec4f };
 }
 `;
 const blurShader=/* wgsl */`
-struct B { sizeDirection:vec4f, sigma:vec4f };
+struct B { sizeDirection:vec4f, sigma:vec4f, roi:vec4f };
 @group(0) @binding(0) var<uniform> b:B;
 @group(0) @binding(1) var src:texture_2d<f32>;
 @group(0) @binding(2) var smp:sampler;
 @vertex fn vs(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{let q=array<vec2f,3>(vec2f(-1,-1),vec2f(3,-1),vec2f(-1,3));return vec4f(q[i],0,1);}
 @fragment fn fs(@builtin(position) p:vec4f)->@location(0) vec4f{
  var c=vec4f(0);var w=0.0;
- for(var i=-6;i<=6;i=i+1){let f=f32(i);let weight=exp(-f*f*.125);let xy=p.xy+b.sizeDirection.zw*f*.5*b.sigma.xy;
-  if(all(xy>=vec2f(0))&&all(xy<b.sizeDirection.xy)){c+=textureSampleLevel(src,smp,xy/b.sizeDirection.xy,0.0)*weight;}
+ for(var i=-6;i<=6;i=i+1){let f=f32(i);let weight=exp(-f*f*.125);let xy=p.xy+b.roi.xy+b.sizeDirection.zw*f*.5*b.sigma.xy;
+  if(all(xy>=vec2f(0))&&all(xy<b.sizeDirection.xy)){var uv=xy/b.sizeDirection.xy; if(any(b.roi.zw!=b.sizeDirection.xy)){uv=((uv*b.sizeDirection.xy)-b.roi.xy)/b.roi.zw;} c+=textureSampleLevel(src,smp,uv,0.0)*weight;}
   w+=weight;
  }return c/w;
 }`;
@@ -198,9 +198,49 @@ function paddedClipToMain(rect,row){
  const b=Math.min(row.height,Math.max(0,rect[1]+rect[3]-row.padY));
  return [x,y,Math.max(0,r-x),Math.max(0,b-y)];
 }
-function create({frameOwner}={}){
+
+ // Derive support in the original virtual padded pixels. Local sampling
+ // keeps the original taps, including their bilinear neighbors.
+ function layerWork(layer, viewport, compactScratch, device) {
+  const scaleX=viewport.pixelWidth/viewport.width,scaleY=viewport.pixelHeight/viewport.height;
+  const padX=Math.ceil(PAD_LOGICAL*scaleX),padY=Math.ceil(PAD_LOGICAL*scaleY);
+  const width=viewport.pixelWidth+padX*2,height=viewport.pixelHeight+padY*2;
+  if(width>(device.limits?.maxTextureDimension2D||8192)||height>(device.limits?.maxTextureDimension2D||8192))
+   throw new RangeError("Legacy teleport padded viewport exceeds shared device limits");
+  const values=new Float32Array(layer.values);
+  values[0]=width;values[1]=height;values[4]+=padX/values[2];values[5]+=padY/values[3];
+  const textureClip=textureScissor(values,width,height),glyphClip=glyphScissor(values,width,height),rawClip=unionClip(textureClip,glyphClip);
+  const jobs=[],sigmas=[layer.auraSigma,layer.outerSigma,Math.hypot(layer.auraSigma,layer.outerSigma),layer.glyphSigma];
+  let finalPadded=rawClip,readWrite=rawClip;
+  sigmas.forEach((sigma,j)=>{
+   const sx=Math.fround(sigma*viewport.pixelWidth/viewport.width),sy=Math.fround(sigma*viewport.pixelHeight/viewport.height);
+   const rx=Math.ceil(3*Math.abs(sx))+2,ry=Math.ceil(3*Math.abs(sy))+2;
+   const horizontal=expandScissor(j===3?glyphClip:textureClip,rx,2,width,height);
+   const vertical=expandScissor(horizontal,2,ry,width,height);
+   jobs.push({clip:horizontal,sx,sy},{clip:vertical,sx,sy});
+   readWrite=unionClip(readWrite,expandScissor(horizontal,rx,2,width,height));
+   readWrite=unionClip(readWrite,expandScissor(vertical,2,ry,width,height));
+   finalPadded=unionClip(finalPadded,vertical);
+  });
+  const finalClip=paddedClipToMain(finalPadded,{padX,padY,width:viewport.pixelWidth,height:viewport.pixelHeight});
+  const roi=[0,0,width,height],smallW=Math.min(width,Math.ceil(640*scaleX)),smallH=Math.min(height,Math.ceil(640*scaleY));
+  if(compactScratch&&scaleX<=1.25&&scaleY<=1.25&&finalClip[2]&&finalClip[3]&&readWrite[2]&&readWrite[3]&&
+     smallW*smallH<width*height*.8&&readWrite[2]<=smallW&&readWrite[3]<=smallH){
+   roi[0]=Math.min(readWrite[0],width-smallW);roi[1]=Math.min(readWrite[1],height-smallH);
+   roi[2]=smallW;roi[3]=smallH;
+  }
+  return {values,roi,virtual:[width,height],padX,padY,rawClip,jobs,finalClip};
+ }
+ function scratchClip(clip,roi){
+  if(!clip[2]||!clip[3])return [0,0,0,0];
+  const x=clip[0]-roi[0],y=clip[1]-roi[1];
+  if(x<0||y<0||x+clip[2]>roi[2]||y+clip[3]>roi[3])throw new Error('Legacy teleport compact scratch bounds');
+  return [x,y,clip[2],clip[3]];
+ }
+ function create({frameOwner,compactScratch=true}={}){
+
  if(frameOwner?.state!=='ready'||!frameOwner.device?.createTexture||!frameOwner.own||!frameOwner.release)throw new TypeError('Legacy teleport needs shared frame owner');
- const device=frameOwner.device,format=frameOwner.format,owned=[],slots=[],indices=new WeakMap();let destroyed=false,material=null,backing=null,scratch=null;
+ const device=frameOwner.device,format=frameOwner.format,owned=[],slots=[],framePlans=new WeakMap();let destroyed=false,material=null,backing=null,scratch=null,scratchEpoch=0,promoted=null;
  const own=x=>{frameOwner.own(x);owned.push(x);return x;};
  const release=x=>{const i=owned.indexOf(x);if(i>=0)owned.splice(i,1);if(frameOwner.release(x))x.destroy();};
  const rawModule=device.createShaderModule({label:'DVA legacy teleport raw v749',code:shader});
@@ -225,24 +265,45 @@ function create({frameOwner}={}){
    backing={source,src,texture};
   }
   // Room authority is a fresh proof even when resident immutable pixels match.
+  promoted=null;
   material=Object.freeze({source,generation,texture:backing.texture,device});return material;
  }
- function allocate(index,viewport){
-  const padX=Math.ceil(PAD_LOGICAL*viewport.pixelWidth/viewport.width),padY=Math.ceil(PAD_LOGICAL*viewport.pixelHeight/viewport.height);
-  const width=viewport.pixelWidth+padX*2,height=viewport.pixelHeight+padY*2;
-  if(width>(device.limits?.maxTextureDimension2D||8192)||height>(device.limits?.maxTextureDimension2D||8192))throw new RangeError("Legacy teleport padded viewport exceeds shared device limits");
-  let row=slots[index];if(row&&row.width===viewport.pixelWidth&&row.height===viewport.pixelHeight&&row.textures===scratch?.textures)return row;
-  if(row)for(const x of row.resources)release(x);
-  const resources=[],o=x=>{resources.push(own(x));return x;};
-  if(!scratch||scratch.width!==width||scratch.height!==height){
-   if(scratch)for(const x of scratch.textures)release(x);
-   scratch={width,height,textures:Array.from({length:7},(_,i)=>own(device.createTexture({label:`DVA legacy teleport shared scratch ${i}`,size:[width,height],format:'rgba16float',usage:0x04|0x10})))};
+
+ function allocate(index,viewport,work){
+  const scratchW=work.roi[2],scratchH=work.roi[3];
+  if(!scratch||scratch.width!==scratchW||scratch.height!==scratchH){
+   if(scratch)for(const texture of scratch.textures)release(texture);
+   scratch=null;
+   const textures=[];
+   try{
+    for(let i=0;i<7;i++)textures.push(own(device.createTexture({
+     label:'DVA legacy teleport shared scratch '+i,size:[scratchW,scratchH],format:'rgba16float',usage:0x04|0x10})));
+   }catch(error){
+    for(const texture of textures)release(texture);
+    throw error;
+   }
+   scratch={width:scratchW,height:scratchH,textures};
   }
   const textures=scratch.textures;
-  const uniform=o(device.createBuffer({size:64,usage:0x40|0x08}));
+  let row=slots[index];
+  if(row&&row.width===viewport.pixelWidth&&row.height===viewport.pixelHeight)return {...row,textures};
+  if(row)for(const x of row.resources)release(x);
+  const resources=[],o=x=>{resources.push(own(x));return x;};
+  const uniform=o(device.createBuffer({size:80,usage:0x40|0x08}));
   const finalOffset=o(device.createBuffer({size:16,usage:0x40|0x08}));
-  const blurBuffers=Array.from({length:8},()=>o(device.createBuffer({size:32,usage:0x40|0x08})));
-  row={width:viewport.pixelWidth,height:viewport.pixelHeight,resources,textures,uniform,blurBuffers,finalOffset,padX,padY,backingWidth:width,backingHeight:height};slots[index]=row;return row;
+  const blurBuffers=Array.from({length:8},()=>o(device.createBuffer({size:48,usage:0x40|0x08})));
+  row={width:viewport.pixelWidth,height:viewport.pixelHeight,resources,uniform,blurBuffers,finalOffset};
+  slots[index]=row;return {...row,textures};
+ }
+ function selectPool(batch){
+  if(batch.useFull!==null)return batch.useFull;
+  // A live effect that has needed full storage must not oscillate as it moves.
+  if(promoted?.key===batch.key&&promoted.target===batch.target){
+   for(const id of promoted.owners)if(batch.active.has(id))batch.fullOwners.add(id);
+  }
+  batch.useFull=batch.fullOwners.size>0;
+  promoted=batch.useFull?{key:batch.key,target:batch.target,owners:batch.fullOwners}:null;
+  return batch.useFull;
  }
  function record({frame,target,viewport,planned,prepared}={}){
   if(destroyed||frameOwner.state!=='ready'||frameOwner.device!==device||!frame?.addEncoder||!frame?.stage||!target)throw new Error('Legacy teleport current shared frame required');
@@ -251,32 +312,54 @@ function create({frameOwner}={}){
   if(String(prepared.source.currentSrc||prepared.source.src||'')!==backing.src ||
      !prepared.source.complete || prepared.source.naturalWidth!==SOURCE.width || prepared.source.naturalHeight!==SOURCE.height)
    throw Object.assign(new Error('Legacy teleport original image changed after prepare'),{code:'DVA_WEBGPU_STALE_SCENE'});
+  const currentScratchEpoch=scratchEpoch;
+  const key=[viewport.width,viewport.height,viewport.pixelWidth,viewport.pixelHeight].join('x');
+  let batch=framePlans.get(frame);
+  if(!batch){
+   batch={key,target,active:new Set(),fullOwners:new Set(),useFull:null,count:0};
+   framePlans.set(frame,batch);
+  }else if(batch.key!==key||batch.target!==target||batch.useFull!==null){
+   throw new Error('Legacy teleport layers need one current MAIN viewport');
+  }
+  batch.active.add(planned.effectId);
   for(const layer of planned.layers){
    if(!(layer.values instanceof Float32Array)||layer.values.length!==16||!layer.values.every(finite)||layer.values[0]!==bounds.width||layer.values[1]!==bounds.height)throw new Error('Legacy teleport invalid layer');
-   const index=indices.get(frame)||0,row=allocate(index,viewport);indices.set(frame,index+1);
-   const tex=row.textures.map(t=>t.createView());
-   const values=new Float32Array(layer.values);values[0]=row.backingWidth;values[1]=row.backingHeight;values[4]+=row.padX/values[2];values[5]+=row.padY/values[3];
-   device.queue.writeBuffer(row.uniform,0,values);device.queue.writeBuffer(row.finalOffset,0,new Float32Array([row.padX,row.padY,0,0]));
-   const rawGroup=device.createBindGroup({layout:rawPipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:row.uniform}},{binding:1,resource:prepared.texture.createView()},{binding:2,resource:sampler}]});
-   const sigmas=[layer.auraSigma,layer.outerSigma,Math.hypot(layer.auraSigma,layer.outerSigma),layer.glyphSigma];
-   const blurred=[2,3,4,5];const jobs=[],textureClip=textureScissor(values,row.backingWidth,row.backingHeight),glyphClip=glyphScissor(values,row.backingWidth,row.backingHeight);
-   sigmas.forEach((sigma,j)=>{let horizontalClip=null;for(let axis=0;axis<2;axis++){
-    const buffer=row.blurBuffers[j*2+axis],blurValues=new Float32Array([row.backingWidth,row.backingHeight,axis===0?1:0,axis===1?1:0,sigma*viewport.pixelWidth/viewport.width,sigma*viewport.pixelHeight/viewport.height,0,0]);device.queue.writeBuffer(buffer,0,blurValues);
-    const clip=axis===0?expandScissor(j===3?glyphClip:textureClip,Math.ceil(3*Math.abs(blurValues[4]))+2,2,row.backingWidth,row.backingHeight):expandScissor(horizontalClip,2,Math.ceil(3*Math.abs(blurValues[5]))+2,row.backingWidth,row.backingHeight);if(axis===0)horizontalClip=clip;
-    const source=axis===0?(j===3?tex[1]:tex[0]):tex[6];const dest=axis===0?tex[6]:tex[blurred[j]];
-    const group=device.createBindGroup({layout:blurPipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer}},{binding:1,resource:source},{binding:2,resource:sampler}]});jobs.push({group,dest,clip});
-   }});
-   const rawClip=unionClip(textureClip,glyphClip);
-   let finalPadded=rawClip;
-   for(let i=1;i<jobs.length;i+=2)finalPadded=unionClip(finalPadded,jobs[i].clip);
-   const finalClip=paddedClipToMain(finalPadded,row);
-   const finalGroup=device.createBindGroup({layout:finalPipe.getBindGroupLayout(0),entries:[...[0,2,3,4,1,5].map((n,binding)=>({binding,resource:tex[n]})),{binding:6,resource:{buffer:row.finalOffset}}]});
-   frame.stage(`world:legacy-teleport:${planned.effectId}:${layer.layer}`);
-   frame.addEncoder({label:`DVA legacy teleport ${planned.effectId}/${layer.layer}`,reads:[],writes:[target],encode(encoder,info){
-    if(info.device!==device||info.format!==format||info.size(target).width!==bounds.width||info.size(target).height!==bounds.height)throw new Error('Legacy teleport stale target');
-    // No main texel can receive this layer. The next visible layer clears
-    // each shared scratch target before reading it, so no clear is needed here.
-    if(!finalClip[2]||!finalClip[3])return;
+   const visibleWork=layerWork(layer,viewport,compactScratch,device),finalClip=visibleWork.finalClip;
+   const validate=info=>{
+    if(destroyed||frameOwner.state!=='ready'||frameOwner.device!==device||prepared!==material||currentScratchEpoch!==scratchEpoch)
+     throw Object.assign(new Error('Legacy teleport scratch or source epoch changed before encode'),{code:'DVA_WEBGPU_STALE_SCENE'});
+    if(info.device!==device||info.format!==format||info.size(target).width!==bounds.width||info.size(target).height!==bounds.height)
+     throw new Error('Legacy teleport stale target');
+   };
+   // Offscreen retains validation/ordering but allocates and submits no GPU work here.
+   if(!finalClip[2]||!finalClip[3]){
+    frame.stage('world:legacy-teleport:'+planned.effectId+':'+layer.layer);
+    frame.addEncoder({label:'DVA legacy teleport '+planned.effectId+'/'+layer.layer,reads:[],writes:[target],encode(encoder,info){validate(info);selectPool(batch);}});
+    continue;
+   }
+   if(visibleWork.roi[2]===visibleWork.virtual[0]&&visibleWork.roi[3]===visibleWork.virtual[1])
+    batch.fullOwners.add(planned.effectId);
+   const index=batch.count++;
+   frame.stage('world:legacy-teleport:'+planned.effectId+':'+layer.layer);
+   frame.addEncoder({label:'DVA legacy teleport '+planned.effectId+'/'+layer.layer,reads:[],writes:[target],encode(encoder,info){
+    validate(info);
+    const work=selectPool(batch)?{...visibleWork,roi:[0,0,...visibleWork.virtual]}:visibleWork;
+    const row=allocate(index,viewport,work),tex=row.textures.map(t=>t.createView());
+    const packed=new Float32Array(20);packed.set(work.values);packed.set(work.roi,16);
+    device.queue.writeBuffer(row.uniform,0,packed);
+    const [ox,oy]=work.roi;
+    device.queue.writeBuffer(row.finalOffset,0,new Float32Array([work.padX-ox,work.padY-oy,0,0]));
+    const rawGroup=device.createBindGroup({layout:rawPipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:row.uniform}},{binding:1,resource:prepared.texture.createView()},{binding:2,resource:sampler}]});
+    const blurred=[2,3,4,5],rawClip=scratchClip(work.rawClip,work.roi);
+    const jobs=work.jobs.map(({clip,sx,sy},i)=>{
+     const j=i>>1,axis=i%2,buffer=row.blurBuffers[i];
+     const blurValues=new Float32Array([work.virtual[0],work.virtual[1],axis===0?1:0,axis===1?1:0,sx,sy,0,0,...work.roi]);
+     device.queue.writeBuffer(buffer,0,blurValues);
+     const source=axis===0?(j===3?tex[1]:tex[0]):tex[6],dest=axis===0?tex[6]:tex[blurred[j]];
+     const group=device.createBindGroup({layout:blurPipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer}},{binding:1,resource:source},{binding:2,resource:sampler}]});
+     return {group,dest,clip:scratchClip(clip,work.roi)};
+    });
+    const finalGroup=device.createBindGroup({layout:finalPipe.getBindGroupLayout(0),entries:[...[0,2,3,4,1,5].map((n,binding)=>({binding,resource:tex[n]})),{binding:6,resource:{buffer:row.finalOffset}}]});
     const draw=(pipeline,group,attachments,label,clip=null)=>{const pass=encoder.beginRenderPass({label,colorAttachments:attachments});try{pass.setPipeline(pipeline);pass.setBindGroup(0,group);if(clip)pass.setScissorRect(...clip);pass.draw(3);}finally{pass.end();}};
     const clear=view=>({view,loadOp:'clear',storeOp:'store',clearValue:{r:0,g:0,b:0,a:0}});
     draw(rawPipe,rawGroup,[clear(tex[0]),clear(tex[1])],'Legacy teleport source + glyph',rawClip);
@@ -288,12 +371,12 @@ function create({frameOwner}={}){
  }
  function releaseTemporaryTargets(){
   if(destroyed)return;
-  const oldScratch=scratch;scratch=null;
+  const oldScratch=scratch;scratch=null;scratchEpoch++;promoted=null;
   const oldSlots=slots.splice(0);
   for(const row of oldSlots)if(row)for(const resource of row.resources)release(resource);
   for(const texture of oldScratch?.textures||[])release(texture);
  }
- return Object.freeze({device,plan,prepare,record,releaseTemporaryTargets,destroy(){if(destroyed)return;destroyed=true;for(const x of [...owned])release(x);slots.length=0;material=null;backing=null;scratch=null;}});
+ return Object.freeze({device,plan,prepare,record,releaseTemporaryTargets,destroy(){if(destroyed)return;destroyed=true;for(const x of [...owned])release(x);slots.length=0;material=null;backing=null;scratch=null;promoted=null;}});
 }
 const api=Object.freeze({SOURCE,PAD_LOGICAL,support,plan,create,shader,blurShader,finalShader});root.DvaWebGPULegacyTeleportE=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
