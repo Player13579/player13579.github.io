@@ -1,0 +1,1041 @@
+{
+  "schema": "dva-dot-gallery-evidence/v1",
+  "id": "dot-emp-cancellation-r3-rework",
+  "author": "dot",
+  "previewOnly": true,
+  "acceptance": "pending-review",
+  "adoption": "unknown",
+  "mainGameIntegration": "not-connected",
+  "baseline": "66b92f4a261afe7e92d79e32d24f594af24aba54",
+  "referenceManifests": {
+    "r1": "fc096d9f954d20b6ff97b039d7100ba968c69ed19aeeaad4cde593c781cf79cc",
+    "r3": "6df8d3e51fe0b5c9bcb52cc8e3da91f2929f06edde78b370826d54081a5adad4"
+  },
+  "sourceClosure": [
+    {
+      "path": "index.html",
+      "bytes": 2300,
+      "sha256": "a64f8b84c748d692f947111b5c54a3a6c6c50fb37c67dd0e2e13a7e78ce031da"
+    },
+    {
+      "path": "host.mjs",
+      "bytes": 16477,
+      "sha256": "5c744efb619820f40c8ae5828b843865520ae2ccec429085bbfcb68d14d4d87f"
+    },
+    {
+      "path": "plan.mjs",
+      "bytes": 1406,
+      "sha256": "200353040de708fb84edcf899a07488320337eac3d87a263eba05fafa641c148"
+    },
+    {
+      "path": "effect.mjs",
+      "bytes": 1548,
+      "sha256": "f5c8557d0ebc24a7578bc671c7832784a245d4b95c361588546d08f32f92b278"
+    },
+    {
+      "path": "mesh.mjs",
+      "bytes": 3044,
+      "sha256": "639b5e9559813ab48f30e90892ca6800f304f6995fe0cfc9b0be79b40d00d34c"
+    },
+    {
+      "path": "sfx.mjs",
+      "bytes": 716,
+      "sha256": "6dbfabc9131e329eb782fd80e464d8fc9e34b5580d5cc8cc8bc6fcd4986cea24"
+    },
+    {
+      "path": "gpu.mjs",
+      "bytes": 11115,
+      "sha256": "102ada9a69708f385a882536e164432c35c2b945e1ce124003aead5d259f9f2d"
+    },
+    {
+      "path": "plan.test.mjs",
+      "bytes": 2602,
+      "sha256": "a513acf29a78b528cfb66ab4bef3f0feb7b879f5535537f60fa0baaf23f966b2"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 1893,
+      "sha256": "15f52f143ae44f0911c5f48c235152ac12ee0d83e362294317411830469a005c"
+    }
+  ],
+  "manifestSHA256": "ab50b935551ff969db3a6adba1821cfd632b1cf409cb1131f82ddd848ce6b91b",
+  "contract": "admit() identical to original R3; existing two receipt IDs, same-axis exchange invariant, exact opposite-phase event and r922 causal key required.",
+  "cpu": {
+    "meshCases": 2004,
+    "invalidEventTests": 19,
+    "opaqueInnerBoundary": "same exact zero when panes touch at 330ms; then moves outward on both sides without extending the outer boundary",
+    "audioRates": 6,
+    "listening": "not-run"
+  },
+  "webgpu": {
+    "browser": "158.0.8127.88",
+    "launch": [
+      "--enable-unsafe-webgpu",
+      "--enable-unsafe-swiftshader",
+      "--use-webgpu-adapter=swiftshader",
+      "--enable-features=Vulkan",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--use-vulkan=swiftshader"
+    ],
+    "sandbox": true,
+    "scale": "1.7m = 64 CSS px, DPR1, same fixture angle .24 rad",
+    "mode": "Real WebGPU swapchain in synthetic same-origin iframe, Software Vulkan/ANGLE/SwiftShader; no fallback rendering.",
+    "cycles": [
+      {
+        "id": "dot-emp-cancellation-r1",
+        "presented": 60,
+        "outcome": "expired"
+      },
+      {
+        "id": "dot-emp-cancellation-r3",
+        "presented": 60,
+        "outcome": "expired"
+      },
+      {
+        "id": "dot-emp-cancellation-r3-rework",
+        "presented": 59,
+        "outcome": "expired"
+      }
+    ],
+    "firstFrames": [
+      {
+        "id": "dot-emp-cancellation-r1",
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "canvasConnected": true,
+        "passes": 4,
+        "viewportWidth": 288,
+        "viewportHeight": 208,
+        "causeId": "magic_emp_cancel_fixture_1",
+        "frame": 2,
+        "age": 0.10000000894069672,
+        "sameDevice": true
+      },
+      {
+        "id": "dot-emp-cancellation-r3",
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "canvasConnected": true,
+        "passes": 4,
+        "viewportWidth": 288,
+        "viewportHeight": 208,
+        "causeId": "magic_emp_cancel_fixture_1",
+        "frame": 3,
+        "age": 4.300000005960463,
+        "sameDevice": true
+      },
+      {
+        "id": "dot-emp-cancellation-r3-rework",
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "canvasConnected": true,
+        "passes": 4,
+        "viewportWidth": 288,
+        "viewportHeight": 208,
+        "causeId": "magic_emp_cancel_fixture_1",
+        "frame": 3,
+        "age": 7.399999991059303,
+        "sameDevice": true
+      }
+    ],
+    "offClearMatchesInitialAllVersionsModes": true,
+    "attempt": "b4437951-35ed-4283-8937-59f54c426ce6",
+    "errors": [],
+    "capturesPerVariant": 41,
+    "negativeAdmissionResults": [
+      {
+        "ok": false,
+        "reason": "invalid-or-expired"
+      },
+      {
+        "ok": false,
+        "reason": "invalid-or-expired"
+      },
+      {
+        "ok": false,
+        "reason": "invalid-or-expired"
+      },
+      {
+        "ok": false,
+        "reason": "invalid-or-expired"
+      },
+      {
+        "ok": false,
+        "reason": "invalid-or-expired"
+      }
+    ],
+    "r1ThresholdSilhouetteIoUAt330ms": 0.6879,
+    "comparisons": {
+      "r1": {
+        "dark": {
+          "175": {
+            "n": 2047,
+            "components": [
+              1025,
+              1022
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 2047,
+            "axisSpan": [
+              -46.8,
+              46.8
+            ],
+            "nearLeft": -21.7,
+            "nearRight": 21.7
+          },
+          "330": {
+            "n": 2206,
+            "components": [
+              2204
+            ],
+            "centrePeak": 203,
+            "centrePixels": 112,
+            "shellPixels": 1164,
+            "axisSpan": [
+              -25.2,
+              25.2
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "465": {
+            "n": 1615,
+            "components": [
+              1613
+            ],
+            "centrePeak": 154,
+            "centrePixels": 112,
+            "shellPixels": 882,
+            "axisSpan": [
+              -22.1,
+              22.3
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "520": {
+            "n": 905,
+            "components": [
+              451,
+              438
+            ],
+            "centrePeak": 50,
+            "centrePixels": 38,
+            "shellPixels": 541,
+            "axisSpan": [
+              -18.2,
+              18.9
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "585": {
+            "n": 374,
+            "components": [
+              198,
+              176
+            ],
+            "centrePeak": 1,
+            "centrePixels": 24,
+            "shellPixels": 130,
+            "axisSpan": [
+              -14.3,
+              14.8
+            ],
+            "nearLeft": -5.5,
+            "nearRight": 5.5
+          },
+          "650": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        },
+        "light": {
+          "175": {
+            "n": 1364,
+            "components": [
+              720,
+              644
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 1364,
+            "axisSpan": [
+              -43.9,
+              43.6
+            ],
+            "nearLeft": -24.1,
+            "nearRight": 22.9
+          },
+          "330": {
+            "n": 1218,
+            "components": [
+              1216
+            ],
+            "centrePeak": 59,
+            "centrePixels": 112,
+            "shellPixels": 276,
+            "axisSpan": [
+              -15.8,
+              17.2
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "465": {
+            "n": 761,
+            "components": [
+              375,
+              320,
+              66
+            ],
+            "centrePeak": 47,
+            "centrePixels": 82,
+            "shellPixels": 147,
+            "axisSpan": [
+              -14.1,
+              16.0
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "650": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        },
+        "reduced": {
+          "175": {
+            "n": 1563,
+            "components": [
+              786,
+              777
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 1563,
+            "axisSpan": [
+              -56.8,
+              56.5
+            ],
+            "nearLeft": -31.6,
+            "nearRight": 31.6
+          },
+          "330": {
+            "n": 1694,
+            "components": [
+              1694
+            ],
+            "centrePeak": 203,
+            "centrePixels": 112,
+            "shellPixels": 890,
+            "axisSpan": [
+              -25.0,
+              25.4
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "465": {
+            "n": 892,
+            "components": [
+              429,
+              417,
+              46
+            ],
+            "centrePeak": 151,
+            "centrePixels": 60,
+            "shellPixels": 528,
+            "axisSpan": [
+              -19.9,
+              20.3
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "520": {
+            "n": 372,
+            "components": [
+              187,
+              173
+            ],
+            "centrePeak": 50,
+            "centrePixels": 24,
+            "shellPixels": 150,
+            "axisSpan": [
+              -15.1,
+              16.0
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "585": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          },
+          "650": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        }
+      },
+      "r3": {
+        "dark": {
+          "175": {
+            "n": 1635,
+            "components": [
+              819,
+              816
+            ],
+            "centrePeak": 0,
+            "centrePixels": 2,
+            "shellPixels": 1440,
+            "axisSpan": [
+              -34.7,
+              34.0
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "330": {
+            "n": 1560,
+            "components": [
+              781,
+              779
+            ],
+            "centrePeak": 0,
+            "centrePixels": 1,
+            "shellPixels": 1409,
+            "axisSpan": [
+              -34.7,
+              34.0
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "465": {
+            "n": 1459,
+            "components": [
+              731,
+              728
+            ],
+            "centrePeak": 0,
+            "centrePixels": 1,
+            "shellPixels": 1314,
+            "axisSpan": [
+              -34.7,
+              34.0
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "520": {
+            "n": 1456,
+            "components": [
+              730,
+              726
+            ],
+            "centrePeak": 0,
+            "centrePixels": 1,
+            "shellPixels": 1311,
+            "axisSpan": [
+              -34.7,
+              34.0
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "585": {
+            "n": 1456,
+            "components": [
+              730,
+              726
+            ],
+            "centrePeak": 0,
+            "centrePixels": 1,
+            "shellPixels": 1311,
+            "axisSpan": [
+              -34.7,
+              34.0
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "650": {
+            "n": 1456,
+            "components": [
+              730,
+              726
+            ],
+            "centrePeak": 0,
+            "centrePixels": 1,
+            "shellPixels": 1311,
+            "axisSpan": [
+              -34.7,
+              34.0
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        },
+        "light": {
+          "175": {
+            "n": 1624,
+            "components": [
+              813,
+              811
+            ],
+            "centrePeak": 0,
+            "centrePixels": 2,
+            "shellPixels": 1429,
+            "axisSpan": [
+              -34.2,
+              33.8
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "330": {
+            "n": 1549,
+            "components": [
+              775,
+              774
+            ],
+            "centrePeak": 0,
+            "centrePixels": 1,
+            "shellPixels": 1398,
+            "axisSpan": [
+              -34.2,
+              33.8
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "465": {
+            "n": 1448,
+            "components": [
+              725,
+              723
+            ],
+            "centrePeak": 0,
+            "centrePixels": 1,
+            "shellPixels": 1303,
+            "axisSpan": [
+              -34.2,
+              33.8
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "650": {
+            "n": 1445,
+            "components": [
+              724,
+              721
+            ],
+            "centrePeak": 0,
+            "centrePixels": 1,
+            "shellPixels": 1300,
+            "axisSpan": [
+              -34.2,
+              33.8
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        },
+        "reduced": {
+          "175": {
+            "n": 1456,
+            "components": [
+              730,
+              726
+            ],
+            "centrePeak": 0,
+            "centrePixels": 1,
+            "shellPixels": 1311,
+            "axisSpan": [
+              -34.7,
+              34.0
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "330": {
+            "n": 1456,
+            "components": [
+              730,
+              726
+            ],
+            "centrePeak": 0,
+            "centrePixels": 1,
+            "shellPixels": 1311,
+            "axisSpan": [
+              -34.7,
+              34.0
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "465": {
+            "n": 1456,
+            "components": [
+              730,
+              726
+            ],
+            "centrePeak": 0,
+            "centrePixels": 1,
+            "shellPixels": 1311,
+            "axisSpan": [
+              -34.7,
+              34.0
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "520": {
+            "n": 1456,
+            "components": [
+              730,
+              726
+            ],
+            "centrePeak": 0,
+            "centrePixels": 1,
+            "shellPixels": 1311,
+            "axisSpan": [
+              -34.7,
+              34.0
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "585": {
+            "n": 1456,
+            "components": [
+              730,
+              726
+            ],
+            "centrePeak": 0,
+            "centrePixels": 1,
+            "shellPixels": 1311,
+            "axisSpan": [
+              -34.7,
+              34.0
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "650": {
+            "n": 1456,
+            "components": [
+              730,
+              726
+            ],
+            "centrePeak": 0,
+            "centrePixels": 1,
+            "shellPixels": 1311,
+            "axisSpan": [
+              -34.7,
+              34.0
+            ],
+            "nearLeft": -3.0,
+            "nearRight": 3.9
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        }
+      },
+      "r3-rework": {
+        "dark": {
+          "175": {
+            "n": 1709,
+            "components": [
+              857,
+              852
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 1709,
+            "axisSpan": [
+              -46.4,
+              46.5
+            ],
+            "nearLeft": -21.7,
+            "nearRight": 21.7
+          },
+          "330": {
+            "n": 1801,
+            "components": [
+              1801
+            ],
+            "centrePeak": 204,
+            "centrePixels": 112,
+            "shellPixels": 860,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "465": {
+            "n": 1765,
+            "components": [
+              1763
+            ],
+            "centrePeak": 201,
+            "centrePixels": 112,
+            "shellPixels": 856,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "520": {
+            "n": 1575,
+            "components": [
+              1575
+            ],
+            "centrePeak": 20,
+            "centrePixels": 8,
+            "shellPixels": 848,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "585": {
+            "n": 589,
+            "components": [
+              307,
+              280
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 497,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -4.4,
+            "nearRight": 4.4
+          },
+          "650": {
+            "n": 292,
+            "components": [
+              126,
+              103,
+              32,
+              31
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 237,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -5.3,
+            "nearRight": 5.3
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        },
+        "light": {
+          "175": {
+            "n": 1581,
+            "components": [
+              795,
+              786
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 1581,
+            "axisSpan": [
+              -44.7,
+              45.2
+            ],
+            "nearLeft": -21.7,
+            "nearRight": 21.7
+          },
+          "330": {
+            "n": 1640,
+            "components": [
+              1640
+            ],
+            "centrePeak": 59,
+            "centrePixels": 112,
+            "shellPixels": 736,
+            "axisSpan": [
+              -23.4,
+              23.7
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "465": {
+            "n": 1624,
+            "components": [
+              1624
+            ],
+            "centrePeak": 58,
+            "centrePixels": 112,
+            "shellPixels": 737,
+            "axisSpan": [
+              -23.4,
+              23.7
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "650": {
+            "n": 148,
+            "components": [
+              78,
+              64
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 147,
+            "axisSpan": [
+              -23.9,
+              23.9
+            ],
+            "nearLeft": -9.9,
+            "nearRight": 12.9
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        },
+        "reduced": {
+          "175": {
+            "n": 1462,
+            "components": [
+              731,
+              731
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 1462,
+            "axisSpan": [
+              -40.1,
+              40.2
+            ],
+            "nearLeft": -15.4,
+            "nearRight": 15.4
+          },
+          "330": {
+            "n": 1531,
+            "components": [
+              1531
+            ],
+            "centrePeak": 204,
+            "centrePixels": 112,
+            "shellPixels": 728,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "465": {
+            "n": 1511,
+            "components": [
+              1511
+            ],
+            "centrePeak": 200,
+            "centrePixels": 112,
+            "shellPixels": 725,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -0.0,
+            "nearRight": 0.0
+          },
+          "520": {
+            "n": 1077,
+            "components": [
+              530,
+              523,
+              12,
+              12
+            ],
+            "centrePeak": 11,
+            "centrePixels": 0,
+            "shellPixels": 688,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -0.1,
+            "nearRight": 0.1
+          },
+          "585": {
+            "n": 256,
+            "components": [
+              118,
+              102,
+              16,
+              14
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 205,
+            "axisSpan": [
+              -24.8,
+              24.9
+            ],
+            "nearLeft": -4.9,
+            "nearRight": 4.9
+          },
+          "650": {
+            "n": 188,
+            "components": [
+              82,
+              64,
+              15,
+              11
+            ],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 166,
+            "axisSpan": [
+              -24.6,
+              24.6
+            ],
+            "nearLeft": -6.8,
+            "nearRight": 6.5
+          },
+          "1000": {
+            "n": 0,
+            "components": [],
+            "centrePeak": 0,
+            "centrePixels": 0,
+            "shellPixels": 0,
+            "axisSpan": null,
+            "nearLeft": null,
+            "nearRight": null
+          }
+        }
+      }
+    },
+    "measurement": "RGB max-channel change >=18 relative to empty background. Centre peak in |axis|<1 CSSpx and |perpendicular|<5 CSSpx. Components8 >=9px.",
+    "visualRead": "Two independent glass facets approach and form one central blue seam. Darkness widens from the seam, leaving two outer edges then nothing. Original R3 never visibly touches. R1 curved panes have different material form and slimmer central opening."
+  },
+  "notVerified": [
+    "actual hosted parent switch",
+    "speaker perception",
+    "hardware Safari/iPad",
+    "in-game playback",
+    "adoption"
+  ]
+}
