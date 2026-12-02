@@ -1,0 +1,223 @@
+{
+  "id": "dot-station-greenhouse-light-r6",
+  "creator": "dot",
+  "scope": "WebGPU実行、通常再生の動き、時間固定のR5比較。ローカルの単独ギャラリー子ページ。",
+  "kind": "software-webgpu-standalone",
+  "basis": "R5の最新テクスチャ・ヘッダー再生コントロールと同じシェルを採用。Windows DVA skill要点は親の照合を参照。",
+  "comparability": {
+    "fixture": "R5 と R6 で同じ WebP 二枚・同じクロップ、UIサイズ、ブラウザ、固定時刻3.25秒。",
+    "timing": "auto と fallback は通常再生、静止画の間隔1500ms以上。低減時の手動再生は1200ms以上。",
+    "delta": "各ピクセルの最大RGBチャネル絶対差。構成境界3pxを除外。px8は差が8/255以上の画素数であってfpsではない。"
+  },
+  "measurements": {
+    "mode": "standalone textured WebGPU, SwiftShader (not hardware/game/real gallery parent)",
+    "autoReceipt": {
+      "ready": {
+        "versionId": "dot-station-greenhouse-light-r6",
+        "firstFrame": {
+          "recorded": true,
+          "submitted": true,
+          "completed": true,
+          "validationCompleted": true,
+          "canvasConnected": true,
+          "passes": 1,
+          "viewportWidth": 620,
+          "viewportHeight": 520,
+          "submissionId": 1,
+          "ageMsAtSubmission": 0
+        },
+        "adapter": null
+      },
+      "metadata": {
+        "schema": "dva-gallery-startup/v1",
+        "token": null,
+        "attemptEpoch": 0,
+        "versionId": "dot-station-greenhouse-light-r6",
+        "sequence": 5,
+        "status": "ready",
+        "stage": "playing",
+        "firstFrame": {
+          "recorded": true,
+          "submitted": true,
+          "completed": true,
+          "validationCompleted": true,
+          "canvasConnected": true,
+          "passes": 1,
+          "viewportWidth": 620,
+          "viewportHeight": 520,
+          "submissionId": 1,
+          "ageMsAtSubmission": 0
+        }
+      },
+      "errors": null,
+      "button": true
+    },
+    "autoDelta": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 7139,
+      "px4": 5866,
+      "px8": 5244,
+      "px16": 4321,
+      "px32": 2858,
+      "bounds8": [
+        22,
+        3,
+        62,
+        497
+      ]
+    },
+    "pauseDelta": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 0,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "onOff": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 11059,
+      "px4": 10576,
+      "px8": 10273,
+      "px16": 8906,
+      "px32": 6416,
+      "bounds8": [
+        20,
+        3,
+        68,
+        499
+      ]
+    },
+    "restore": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 0,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "reduced": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 0,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "reducedExplicitPlayback": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 5562,
+      "px4": 4622,
+      "px8": 3986,
+      "px16": 3050,
+      "px32": 1775,
+      "bounds8": [
+        20,
+        3,
+        62,
+        498
+      ]
+    },
+    "samePhaseVsR5": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 62971,
+      "px4": 42245,
+      "px8": 32060,
+      "px16": 22837,
+      "px32": 13278,
+      "bounds8": [
+        15,
+        3,
+        466,
+        498
+      ]
+    },
+    "r5offVsR6off": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 0,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "fallbackTemporal": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 6880,
+      "px4": 5281,
+      "px8": 4350,
+      "px16": 3027,
+      "px32": 1688,
+      "bounds8": [
+        21,
+        3,
+        62,
+        501
+      ]
+    },
+    "pageErrors": [],
+    "ok": true
+  },
+  "assertions": {
+    "runtime": "WebGPU device・WGSL検証・pipeline作成・描画submit・完了を確認。JS pageerror なし。",
+    "animation": "通常と明示再生での画面差、停止・低減の静止、OFF→ONの復元、画像エラー時フォールバックの通常運動を確認。",
+    "footprint": "エフェクトOFF時のR5/R6は比較領域で完全一致。",
+    "visual": "実温室を背景に西窓に局在する青緑の結露、露の輪郭・流跡、受け面を確認。床投影から窓本体への明確な版差。"
+  },
+  "sourceSHA256": {
+    "index.html": "00b177364fc5dfb8dfa6417cba666faa9562907dbf0726d556f1e6f43593d7aa",
+    "effect.mjs": "231b5343d83f484cf7e09387efd64c3df17f34eab2bc1a2684677763a52e48da",
+    "DESIGN.md": "e196b25546ee96078b265ca25d97173292a1e3be759551185cd405cfdd37f764"
+  },
+  "frameDigests": {
+    "auto-a": "dd31c10cbb5e6014bf2cbbe29341e8c9b5d670ac15684a613d9054457c5e6482",
+    "auto-b": "86093ac71988e2bb47622fcadd12cee116ab188f551fecb92a7a5a9c035b925f",
+    "explicit": "a895ada9a2fc60fa9f468094f5427cfbe359704a0da9db377f01edd4f4115b46",
+    "fallback-a": "e909323d4a5bce56383a7fa7fde6c3dd63fa95de3de10fb8b3545645abf4aeca",
+    "fallback-b": "4bcdc2b9a8a464213e9417c55a869847a3517f8ea1933751b2a6c4bc6134fbd5",
+    "off": "6e25833c50b8dbc9d018eb565aae46ccc797ce9c479e6434c339971ed9398cb4",
+    "paused-a": "d062e0f86746528a5b0e95fc25fc90847410d57c216431aac6461752f192781b",
+    "paused-b": "d062e0f86746528a5b0e95fc25fc90847410d57c216431aac6461752f192781b",
+    "r5-fixed": "af6c6ff0a5026996c6766f31dd569a7ed828ef0103230cbd3a13f05cd485c148",
+    "r5-off": "6e25833c50b8dbc9d018eb565aae46ccc797ce9c479e6434c339971ed9398cb4",
+    "r6-fixed": "4d0b09c9b4863d1cf3c4330c91d97c7325ac322d889fb20dd049d087c93913ef",
+    "reduced-b": "4d0b09c9b4863d1cf3c4330c91d97c7325ac322d889fb20dd049d087c93913ef",
+    "reduced": "4d0b09c9b4863d1cf3c4330c91d97c7325ac322d889fb20dd049d087c93913ef",
+    "restored": "d062e0f86746528a5b0e95fc25fc90847410d57c216431aac6461752f192781b"
+  },
+  "limits": [
+    "ソフトウェアアダプター。物理GPU・利用者の端末・実ゲーム・公開URL・ギャラリー親ページでの版選択はこの証拠の範囲外。",
+    "製作者のギャラリー比較用。ユーザーの採用・組み込みを意味しない。",
+    "動画のfps・実フレーム間隔の保証・物理モデルの精度は測定していない。"
+  ]
+}

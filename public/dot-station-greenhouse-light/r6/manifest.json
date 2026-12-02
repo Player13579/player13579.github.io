@@ -1,0 +1,44 @@
+{
+  "id": "dot-station-greenhouse-light-r6",
+  "author": "dot",
+  "label": "露を渡す窓",
+  "edition": 6,
+  "editionLimit": null,
+  "scene": {
+    "map": "station",
+    "room": "greenhouse",
+    "worldXYWH": [
+      80,
+      2400,
+      970,
+      900
+    ]
+  },
+  "authority": {
+    "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "fixtureFiles": {
+    "/assets/generated/field-aurelia-corridor-objects-v318.webp": "1d1618121e269801abe037f32ab873eb18394c7b6f4fbcffdb169dec55fec34f",
+    "/assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp": "4020d7d553c1df03eb30a8a344e6b9d598c77b1135be09a0169c1c5daae13ae5"
+  },
+  "files": {
+    "index.html": "00b177364fc5dfb8dfa6417cba666faa9562907dbf0726d556f1e6f43593d7aa",
+    "effect.mjs": "231b5343d83f484cf7e09387efd64c3df17f34eab2bc1a2684677763a52e48da",
+    "DESIGN.md": "e196b25546ee96078b265ca25d97173292a1e3be759551185cd405cfdd37f764",
+    "EVIDENCE.json": "368c060a4b6722a75308d666a854386e2efcdaf7429fb359d0826711e5a983fb"
+  },
+  "baseShellSha256": {
+    "index.html": "278d69b37f4c9999d1e083536cf353a1a956813f6965c70453d1e52c6f6d7481",
+    "effect.mjs": "015e72d193fd0e538e9f95a4f8e4d5ff2d7786fb8d43e930c5d2261a4ef96c3a"
+  },
+  "design": {
+    "source": "西窓の既存ガラスに付着した青緑の結露膜。",
+    "transport": "時間の経過で付着点から露が流下し、光が通った跡の両側に明暗が残る。",
+    "receiver": "同じ滴の到着位相で既存の桟の濡れた面へ反射が横に広がる。",
+    "boundary": "温室の固定テクスチャと配置は不変。影響はガラスと桟近傍のみ。",
+    "audio": "マップ環境Eのため無音。"
+  },
+  "gameIntegration": "not-integrated",
+  "adoption": "not-adopted"
+}
