@@ -1,0 +1,90 @@
+{
+  "schema": "dva-dot-e-source/v1",
+  "id": "dot-enhance-activation-r5-rework",
+  "group": "dot-enhance-activation",
+  "title": "エンハンス成立",
+  "authorDisplayName": "dot",
+  "edition": 5,
+  "editionCap": 5,
+  "entry": "index.html",
+  "mainGameIntegration": "not-connected",
+  "adoption": "unknown",
+  "renderer": "WebGPU-only",
+  "designReferences": [
+    {
+      "path": "基底.md",
+      "gitBlob": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "ref": "Player13579/B:Codex-honoo"
+    },
+    {
+      "path": "拡張.md",
+      "gitBlob": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606",
+      "ref": "Player13579/B:Codex-honoo"
+    }
+  ],
+  "eventAuthority": {
+    "type": "visible-enhance-head-marker",
+    "requires": "enhance-activation / radius 0 / markerCount 1 / 1200ms and visible valid actor",
+    "eventType": "enhance-activation",
+    "previewDurationMs": 1200,
+    "previewDisplayPolicy": "one-overhead-marker",
+    "mainBlob": "8e156eb0107265628491d621ae25d03de415e7fb",
+    "workerBlob": "ada6d9021d9814e01bfb4b5fdb548b70f82d5639"
+  },
+  "sources": [
+    {
+      "path": "DESIGN.md",
+      "bytes": 1929,
+      "sha256": "aac868e2ac0176cdba9a697081b3385ac25122479d8dc56b7c08bcad41a27f39"
+    },
+    {
+      "path": "EVIDENCE.json",
+      "bytes": 11713,
+      "sha256": "c23019b5b3b27be1a813dce424be70369b7013efac852e62d9e037493e4ba50b"
+    },
+    {
+      "path": "effect.mjs",
+      "bytes": 1825,
+      "sha256": "8e465369f17453f260ab60f66a8c51c2315b19bb335c6c62f9afd6bce4a26454"
+    },
+    {
+      "path": "gpu.mjs",
+      "bytes": 11115,
+      "sha256": "102ada9a69708f385a882536e164432c35c2b945e1ce124003aead5d259f9f2d"
+    },
+    {
+      "path": "host.mjs",
+      "bytes": 16479,
+      "sha256": "475f3f17d685e46667343f480882a2cfc877d38d8d84f890311800c64b625fc1"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2321,
+      "sha256": "dbb88d56d31806cdee6867c5ade393cf915b37a3ae1b1059fc232e970e594ad4"
+    },
+    {
+      "path": "mesh.mjs",
+      "bytes": 2434,
+      "sha256": "2d1c7b003cedf30680798142666c89521c7a5c5c9205e6901159ed942a998841"
+    },
+    {
+      "path": "plan.mjs",
+      "bytes": 1552,
+      "sha256": "137d580bda2dcec86f1077eb0aadc2e2988e2c59c0290b809f42c051a4270824"
+    },
+    {
+      "path": "plan.test.mjs",
+      "bytes": 3044,
+      "sha256": "a7894881379ec41d161aa8d172ee1f0d7ce25ac589cc81360c56367d1a7d4fd4"
+    },
+    {
+      "path": "sfx.mjs",
+      "bytes": 709,
+      "sha256": "a1436d55cb0d68cf61783a0973f2386e9170a2bd695b8c1f3c3e595566ba6b06"
+    }
+  ],
+  "editionTitle": "金端へ織り込む光",
+  "parentEdition": "dot-enhance-activation-r4-rework",
+  "replacesDisplayOnly": "dot-enhance-activation-r5",
+  "subjectOrigin": "dot-enhance-activation-r1"
+}

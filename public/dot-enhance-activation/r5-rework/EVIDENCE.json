@@ -1,0 +1,455 @@
+{
+  "schema": "dot-gallery-evidence/v2",
+  "version": "dot-enhance-activation-r5-rework",
+  "taskStartUtc": "2026-12-02T09:58:47Z",
+  "captureUtc": [
+    "2026-12-02T10:00:14.049Z",
+    "2026-12-02T10:00:24.270Z"
+  ],
+  "scope": "Exact R1, R4, and sealed local R5. Real Chromium/SwiftShader and actual same-origin DOM replay. Not full published parent, hardware, Safari or gameplay.",
+  "baseline": {
+    "r1PublicValidated": true,
+    "r1GitBlobs": {
+      "index.html": "21fbc16bfabb7993e37124ebf2def59b74396e01",
+      "host.mjs": "6f05266da1ace5ec22c9fc377f62f257e7951337",
+      "gpu.mjs": "eef3bba17aefba214900f3aa8f604f73b6e22f1d",
+      "effect.mjs": "bd2ed0f39219f5f258a4be91e96bfaabda5adc6c",
+      "plan.mjs": "2653f9217d31b87ed89a8dec8a1ad4051f3a8376",
+      "mesh.mjs": "472ad7b13064e453ada73fbdc9520a3b3360ceff",
+      "sfx.mjs": "977c8b8c0e23c496f460341a5cbfe1d159e27ee1",
+      "DESIGN.md": "23a6e7edac3468be85d72c6083b13afecac44868",
+      "MANIFEST.json": "0f7614211bd2968c20fbcde5429d3c9ede074a90"
+    },
+    "r4ConnectorManifestBlob": "03da64fd9a2419f1cab8dc41b508d22fc9cefdf9",
+    "exactReplaySourcesSHA256": {
+      "1/index.html": "24b97c07c331c011d0eb6b42ef457fb01e0c77feeea68a3eee221bcf4120ae20",
+      "1/host.mjs": "475f3f17d685e46667343f480882a2cfc877d38d8d84f890311800c64b625fc1",
+      "1/gpu.mjs": "102ada9a69708f385a882536e164432c35c2b945e1ce124003aead5d259f9f2d",
+      "1/effect.mjs": "a6d8d81cf69b4afed9f16dc4c079456f0816650673578bf5bb0bb88b408aeb6d",
+      "1/sfx.mjs": "50a526ddcfd494fd9d2530349226f256ad857576c9f116f75dc060ceec784ef9",
+      "1/mesh.mjs": "d39352e647963e1dbdcbe50b20dd7f42b28fbdc3747de5202543945798fa10fb",
+      "1/plan.mjs": "a5798f40f9e4272d2651222e5a17a8becacb34cca577b21a21b78ecb9fade1d7",
+      "4/index.html": "4dbf2524f3f0b22e43a709d860fca65ce78c0d64df750a267b1f1c46f0e4d62a",
+      "4/host.mjs": "475f3f17d685e46667343f480882a2cfc877d38d8d84f890311800c64b625fc1",
+      "4/gpu.mjs": "102ada9a69708f385a882536e164432c35c2b945e1ce124003aead5d259f9f2d",
+      "4/effect.mjs": "7f1618e0c4b976d06b29e8943f594e7a78ac6ffec24a7da3d2362253537f0d17",
+      "4/sfx.mjs": "a1436d55cb0d68cf61783a0973f2386e9170a2bd695b8c1f3c3e595566ba6b06",
+      "4/mesh.mjs": "73792b3d0b5d1852bc8e8a63f60dedd297980497f725a0bcdeedb28b44cf9b95",
+      "4/plan.mjs": "9d2356ca88e8b4944aa3b06f0e609b407a19641efd9e2952c61cd968f405a8cc",
+      "5/index.html": "dbb88d56d31806cdee6867c5ade393cf915b37a3ae1b1059fc232e970e594ad4",
+      "5/host.mjs": "475f3f17d685e46667343f480882a2cfc877d38d8d84f890311800c64b625fc1",
+      "5/gpu.mjs": "102ada9a69708f385a882536e164432c35c2b945e1ce124003aead5d259f9f2d",
+      "5/effect.mjs": "8e465369f17453f260ab60f66a8c51c2315b19bb335c6c62f9afd6bce4a26454",
+      "5/sfx.mjs": "a1436d55cb0d68cf61783a0973f2386e9170a2bd695b8c1f3c3e595566ba6b06",
+      "5/mesh.mjs": "2d1c7b003cedf30680798142666c89521c7a5c5c9205e6901159ed942a998841",
+      "5/plan.mjs": "137d580bda2dcec86f1077eb0aadc2e2988e2c59c0290b809f42c051a4270824"
+    }
+  },
+  "gpu": {
+    "adapter": {
+      "vendor": "google",
+      "architecture": "swiftshader",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": true
+    },
+    "shaders": [
+      {
+        "name": "geometry",
+        "bytes": 1828,
+        "sha256": "0c64495200b8982ffbcb9b2437f9f41710faf7d3a6054f3d2139a4488332f253",
+        "messages": []
+      },
+      {
+        "name": "optics",
+        "bytes": 2068,
+        "sha256": "6dc0ee316fe3b2057b6aa878354caa1a1da4c96e40bde84ef5ca0d0aede3f412",
+        "messages": []
+      }
+    ],
+    "capturesPerEdition": 62,
+    "projection": {
+      "H": 64,
+      "offscreen": [
+        128,
+        128
+      ],
+      "DPR": 1
+    },
+    "frameEndpointsEqualInactiveBothBackgroundsBothMotionOptions": true,
+    "actorAndGroundRegionsByteMatchInactiveAtAllMatchedTimes": true,
+    "upwardTealExcessYCentroidAgainstMatchedReducedFrame": {
+      "0": {
+        "220": 48.983,
+        "280": 44.46,
+        "350": 41.345,
+        "410": 39.639
+      },
+      "1": {
+        "220": 48.95,
+        "280": 44.454,
+        "350": 41.452,
+        "410": 39.522
+      }
+    },
+    "goldTopThenBottomWarmChannelsAbovePreTransfer350ms": {
+      "0": {
+        "350": [
+          0,
+          0
+        ],
+        "410": [
+          0,
+          134
+        ],
+        "500": [
+          0,
+          740
+        ],
+        "550": [
+          1378,
+          1603
+        ],
+        "620": [
+          1995,
+          1608
+        ],
+        "720": [
+          1795,
+          857
+        ]
+      },
+      "1": {
+        "350": [
+          0,
+          0
+        ],
+        "410": [
+          0,
+          47
+        ],
+        "500": [
+          0,
+          267
+        ],
+        "550": [
+          412,
+          614
+        ],
+        "620": [
+          600,
+          615
+        ],
+        "720": [
+          539,
+          328
+        ]
+      }
+    },
+    "differenceOver8Channels": {
+      "0": {
+        "120": {
+          "vsR1": 135,
+          "vsR4": 21
+        },
+        "160": {
+          "vsR1": 149,
+          "vsR4": 29
+        },
+        "220": {
+          "vsR1": 143,
+          "vsR4": 59
+        },
+        "280": {
+          "vsR1": 123,
+          "vsR4": 121
+        },
+        "350": {
+          "vsR1": 97,
+          "vsR4": 184
+        },
+        "410": {
+          "vsR1": 100,
+          "vsR4": 223
+        },
+        "450": {
+          "vsR1": 127,
+          "vsR4": 229
+        },
+        "500": {
+          "vsR1": 124,
+          "vsR4": 262
+        },
+        "550": {
+          "vsR1": 132,
+          "vsR4": 220
+        },
+        "620": {
+          "vsR1": 159,
+          "vsR4": 185
+        },
+        "720": {
+          "vsR1": 143,
+          "vsR4": 87
+        },
+        "850": {
+          "vsR1": 92,
+          "vsR4": 19
+        }
+      },
+      "1": {
+        "120": {
+          "vsR1": 112,
+          "vsR4": 1
+        },
+        "160": {
+          "vsR1": 117,
+          "vsR4": 6
+        },
+        "220": {
+          "vsR1": 106,
+          "vsR4": 19
+        },
+        "280": {
+          "vsR1": 88,
+          "vsR4": 39
+        },
+        "350": {
+          "vsR1": 84,
+          "vsR4": 69
+        },
+        "410": {
+          "vsR1": 94,
+          "vsR4": 83
+        },
+        "450": {
+          "vsR1": 102,
+          "vsR4": 82
+        },
+        "500": {
+          "vsR1": 102,
+          "vsR4": 109
+        },
+        "550": {
+          "vsR1": 107,
+          "vsR4": 86
+        },
+        "620": {
+          "vsR1": 119,
+          "vsR4": 76
+        },
+        "720": {
+          "vsR1": 114,
+          "vsR4": 36
+        },
+        "850": {
+          "vsR1": 81,
+          "vsR4": 0
+        }
+      }
+    },
+    "goldCentroidAt500ms": [
+      63.454,
+      36.512
+    ]
+  },
+  "native": {
+    "sameOriginParentOriginalHost": true,
+    "viewport": [
+      320,
+      240
+    ],
+    "states": [
+      {
+        "edition": 1,
+        "ready": {
+          "type": "dva-gallery-startup",
+          "schema": "dva-gallery-startup/v1",
+          "token": "0123456789abcdef0123456789abcdef",
+          "startupToken": "0123456789abcdef0123456789abcdef",
+          "versionId": "dot-enhance-activation-r1",
+          "attemptEpoch": 1,
+          "sequence": 7,
+          "stage": "playing",
+          "status": "ready",
+          "firstFrame": {
+            "recorded": true,
+            "submitted": true,
+            "completed": true,
+            "canvasConnected": true,
+            "passes": 4,
+            "viewportWidth": 320,
+            "viewportHeight": 240,
+            "causeId": "magic_enhance_fixture_1",
+            "frame": 3,
+            "age": 4.100000005960467,
+            "sameDevice": true
+          },
+          "at": 245.09999999403954
+        },
+        "frames": 4
+      },
+      {
+        "edition": 4,
+        "ready": {
+          "type": "dva-gallery-startup",
+          "schema": "dva-gallery-startup/v1",
+          "token": "0123456789abcdef0123456789abcdef",
+          "startupToken": "0123456789abcdef0123456789abcdef",
+          "versionId": "dot-enhance-activation-r4-rework",
+          "attemptEpoch": 1,
+          "sequence": 7,
+          "stage": "playing",
+          "status": "ready",
+          "firstFrame": {
+            "recorded": true,
+            "submitted": true,
+            "completed": true,
+            "canvasConnected": true,
+            "passes": 4,
+            "viewportWidth": 320,
+            "viewportHeight": 240,
+            "causeId": "magic_enhance_fixture_1",
+            "frame": 3,
+            "age": 102.40000000298022,
+            "sameDevice": true
+          },
+          "at": 152.40000000596046
+        },
+        "frames": 3
+      },
+      {
+        "edition": 5,
+        "ready": {
+          "type": "dva-gallery-startup",
+          "schema": "dva-gallery-startup/v1",
+          "token": "0123456789abcdef0123456789abcdef",
+          "startupToken": "0123456789abcdef0123456789abcdef",
+          "versionId": "dot-enhance-activation-r5-rework",
+          "attemptEpoch": 1,
+          "sequence": 7,
+          "stage": "playing",
+          "status": "ready",
+          "firstFrame": {
+            "recorded": true,
+            "submitted": true,
+            "completed": true,
+            "canvasConnected": true,
+            "passes": 4,
+            "viewportWidth": 320,
+            "viewportHeight": 240,
+            "causeId": "magic_enhance_fixture_1",
+            "frame": 3,
+            "age": 5.6999999910593,
+            "sameDevice": true
+          },
+          "at": 140.6000000089407
+        },
+        "frames": 3
+      }
+    ],
+    "standaloneNormalAndReduced": [
+      {
+        "reduced": false,
+        "completedFrames": 37,
+        "audioStarts": 1,
+        "liveAfterExpiry": 0,
+        "leftoverVisible": false
+      },
+      {
+        "reduced": true,
+        "completedFrames": 36,
+        "audioStarts": 0,
+        "liveAfterExpiry": 0,
+        "leftoverVisible": false
+      }
+    ],
+    "errors": []
+  },
+  "cpu": {
+    "rejected": 17,
+    "stationaryFrameMeshes": 94,
+    "triangles": 624,
+    "times": [
+      175,
+      220,
+      280,
+      350,
+      410,
+      438
+    ],
+    "trackPhase": [
+      [
+        0.01560473098789944,
+        0.09230898974238935
+      ],
+      [
+        0.17260164609053497,
+        0.26895390946502057
+      ],
+      [
+        0.4916576653718892,
+        0.4985727573332211
+      ],
+      [
+        0.851213159875539,
+        0.7655900713392152
+      ],
+      [
+        1.0123279312391245,
+        0.9777619803409865
+      ],
+      [
+        1.0390168259794588,
+        1.033564879116869
+      ]
+    ],
+    "goldTime": [
+      440,
+      500,
+      550,
+      600,
+      690,
+      760,
+      850
+    ],
+    "goldProfile": [
+      [
+        0,
+        0
+      ],
+      [
+        0.8967702896696272,
+        0
+      ],
+      [
+        1,
+        0.6982432156177816
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        0.6127667863205053
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "audioRates": 6,
+    "oneContact": true,
+    "noBodyOrGameChanges": true
+  },
+  "visualObservation": "Two compact teal packets advance along the original fixed tracks, leaving muted teal behind, unlike the full-length light of R4. The existing fixed gold cap warms from its lower contacts through its upper facet, then clears from the lower half. One response and no character/ground effect.",
+  "soundListening": "SFX bytes inherited from R4; now one triggered/zero after expiry. Listening not independently accepted.",
+  "adoption": "unknown",
+  "mainGameIntegration": "not-connected",
+  "qualityAcceptance": "pending user review"
+}
