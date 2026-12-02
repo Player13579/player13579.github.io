@@ -218,7 +218,7 @@ async function start(){
   await device.queue.onSubmittedWorkDone();
   const drawError=await device.popErrorScope();if(drawError)throw Error(drawError.message);
   if(dead)return;
-  const firstFrame={recorded:true,submitted:true,completed:true,validationCompleted:true,canvasConnected:ui.canvas.isConnected,passes:1,width:ui.canvas.width,height:ui.canvas.height,submissionId:proof.submissionId,ageMsAtSubmission:proof.t*1000};
+  const firstFrame={recorded:true,submitted:true,completed:true,validationCompleted:true,canvasConnected:ui.canvas.isConnected,passes:1,width:ui.canvas.width,height:ui.canvas.height,viewportWidth:ui.canvas.width,viewportHeight:ui.canvas.height,submissionId:proof.submissionId,ageMsAtSubmission:proof.t*1000};
   window.__greenhouseReady={versionId,firstFrame,adapter:adapter.info?.description||null};
   message('ready','playing',{firstFrame});
   const visibleFrame=(now)=>{if(dead||parked||document.hidden)return;draw(now);if(effect&&canAnimate())raf=requestAnimationFrame(visibleFrame);};

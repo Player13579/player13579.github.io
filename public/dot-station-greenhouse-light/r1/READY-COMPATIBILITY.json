@@ -1,0 +1,27 @@
+{
+  "schema": "dot-effect-technical-provenance-v1",
+  "versionId": "dot-station-greenhouse-light-r1",
+  "baseCommit": "069b6e5cdd180aa88c259d2fa4d3384ef1530362",
+  "baselineVerifiedAgainst": "r7-rework/manifest.json#baseShellSha256",
+  "historicalManifestUnchangedSha256": "5ac0e5646652d2079f652388b290556560e98fe767f69606b6ee1862953ce6a5",
+  "before": {
+    "index.html": "623456b244743ba02007e39b1ab338c426630c1eed7994c20cee950ef7563455",
+    "effect.mjs": "625b14a3a1d510d4280392e0e80304268b0f33bce1d389360fb5d95f1bbc6b20"
+  },
+  "after": {
+    "effect.mjs": "9b6687b277f6a8d98ba9b91007e98a2fef7d2d9f77d8ab1ee07f2a99fd779744",
+    "index.html": "4e31d795f704bbada470bd37511f2e3c6ce7995914481b8b177502e482d1b89a"
+  },
+  "scope": "Add actual viewport dimensions to the gallery ready receipt; preserve render code, asset URLs, original manifest, creative edition and registration.",
+  "verification": {
+    "environment": "Linux Chromium headless with SwiftShader WebGPU; exact gallery files except local R1 candidate",
+    "stockReadyButLoadingRemains": true,
+    "candidateSequence": [
+      "dot-station-greenhouse-light-r1",
+      "dot-station-greenhouse-light-r2-rework",
+      "dot-station-greenhouse-light-r1"
+    ],
+    "candidateAllReadyAndLoadingCleared": true,
+    "noMissingRequestsOrExceptions": true
+  }
+}
