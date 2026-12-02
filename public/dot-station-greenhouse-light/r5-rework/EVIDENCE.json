@@ -1,0 +1,404 @@
+{
+  "id": "dot-station-greenhouse-light-r5-rework",
+  "creator": "dot",
+  "kind": "software-webgpu-standalone",
+  "scope": "現行R1・修正R2〜R4と同じ場面で、通常再生、明示再生、OFF、固定時刻と斜光・粒子・ガラスの縁の独立確認。",
+  "method": {
+    "renderer": "Chromium headless shell + SwiftShader、localhost。比較は背景二枚のデコード・初回合成後。バックバッファ620×520・撮影シーン610×510。",
+    "comparison": "同じ背景二枚、配置、ビューポート、ブラウザ、音声オフ。R1～R5を2.7秒に固定。",
+    "time": "通常再生で最短1.5秒おいた2フレーム、一時停止、低減静止→明示再生、OFF→ONからの復元。",
+    "delta": "境界3pxを除いた最大RGBチャネル絶対差。px8とは8/255以上の差がある画素で、fpsや粒子の個数ではない。",
+    "isolation": "診断用のレスポンス限定で粒子、周囲に広がる斜光、古ガラスの青い縁／琥珀の肩を切り分けた。斜光と粒子の持続、縁の単独運動を比較。診断用改変は公開ソースに含めない。"
+  },
+  "checks": {
+    "sameMap": "実マップ画像二枚のSHA256と配置は共通。R1/R5のOFF画像が完全一致。三つの西窓光の入口、基準軸、初期幅は同一。",
+    "shaft": "西窓から入る暖かな芯を幅のある斜光として目視確認。青い縁で斜光全体を塗り替えない。縁なし診断像でも斜光が残る。",
+    "glazing": "広い金色の光の中に青い細い縁と琥珀色の面が重なり、その境界が斜光の軸に沿う。R2の桟で全体を二分割せず、R4の気流のように横切らない。",
+    "particles": "粒子なしの像との差、および粒子だけの時間変化を確認。背景の静止画や光の縁の模様とは別に、光中を漂う粒が存在する。",
+    "control": "自動WebGPU再生、低減の静止、ヘッダーの明示再生、ON/OFFの復元、テクスチャ失敗時の簡易背景上での動き。音は初期OFF・R1の既存音のみ。"
+  },
+  "measurements": {
+    "mode": "standalone textured WebGPU, SwiftShader (not hardware/game/real gallery parent)",
+    "autoReceipt": {
+      "ready": {
+        "versionId": "dot-station-greenhouse-light-r5-rework",
+        "firstFrame": {
+          "recorded": true,
+          "submitted": true,
+          "completed": true,
+          "validationCompleted": true,
+          "canvasConnected": true,
+          "passes": 1,
+          "width": 620,
+          "height": 520,
+          "submissionId": 1,
+          "ageMsAtSubmission": 0
+        },
+        "adapter": null
+      },
+      "metadata": {
+        "schema": "dva-gallery-startup/v1",
+        "token": null,
+        "attemptEpoch": 0,
+        "versionId": "dot-station-greenhouse-light-r5-rework",
+        "sequence": 5,
+        "status": "ready",
+        "stage": "playing",
+        "firstFrame": {
+          "recorded": true,
+          "submitted": true,
+          "completed": true,
+          "validationCompleted": true,
+          "canvasConnected": true,
+          "passes": 1,
+          "width": 620,
+          "height": 520,
+          "submissionId": 1,
+          "ageMsAtSubmission": 0
+        }
+      },
+      "errors": null,
+      "button": true
+    },
+    "autoDelta": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 82219,
+      "px4": 37230,
+      "px8": 23095,
+      "px16": 10385,
+      "px32": 1799,
+      "bounds8": [
+        62,
+        71,
+        406,
+        386
+      ]
+    },
+    "pauseDelta": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 0,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "onOff": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 107244,
+      "px4": 95708,
+      "px8": 88857,
+      "px16": 81189,
+      "px32": 67982,
+      "bounds8": [
+        30,
+        41,
+        426,
+        424
+      ]
+    },
+    "restore": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 0,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "reduced": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 548,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "reducedExplicitPlayback": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 80593,
+      "px4": 32132,
+      "px8": 18928,
+      "px16": 6802,
+      "px32": 1554,
+      "bounds8": [
+        66,
+        66,
+        400,
+        404
+      ]
+    },
+    "samePhaseVsR1": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 109557,
+      "px4": 97275,
+      "px8": 86158,
+      "px16": 70983,
+      "px32": 52517,
+      "bounds8": [
+        31,
+        42,
+        461,
+        445
+      ]
+    },
+    "samePhaseVsR2": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 111290,
+      "px4": 93811,
+      "px8": 79791,
+      "px16": 58732,
+      "px32": 35561,
+      "bounds8": [
+        34,
+        42,
+        422,
+        424
+      ]
+    },
+    "samePhaseVsR3": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 105724,
+      "px4": 78388,
+      "px8": 60162,
+      "px16": 40691,
+      "px32": 23127,
+      "bounds8": [
+        48,
+        47,
+        422,
+        424
+      ]
+    },
+    "samePhaseVsR4": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 101181,
+      "px4": 68300,
+      "px8": 53146,
+      "px16": 29567,
+      "px32": 6947,
+      "bounds8": [
+        41,
+        52,
+        400,
+        404
+      ]
+    },
+    "r1offVsR5off": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 0,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "qaAblationVisibleMotes": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 3282,
+      "px4": 990,
+      "px8": 562,
+      "px16": 284,
+      "px32": 139,
+      "bounds8": [
+        88,
+        75,
+        400,
+        404
+      ]
+    },
+    "qaAblationShaftsVsOff": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 107251,
+      "px4": 95729,
+      "px8": 88876,
+      "px16": 81210,
+      "px32": 68215,
+      "bounds8": [
+        30,
+        41,
+        427,
+        424
+      ]
+    },
+    "qaAblationMotesVsOff": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 2410,
+      "px4": 1033,
+      "px8": 603,
+      "px16": 329,
+      "px32": 214,
+      "bounds8": [
+        89,
+        75,
+        400,
+        404
+      ]
+    },
+    "qaAblationMoteMotion": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 4948,
+      "px4": 2151,
+      "px8": 1266,
+      "px16": 707,
+      "px32": 438,
+      "bounds8": [
+        76,
+        68,
+        400,
+        404
+      ]
+    },
+    "qaAblationGlazingVsFinished": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 75420,
+      "px4": 50051,
+      "px8": 40878,
+      "px16": 29004,
+      "px32": 13082,
+      "bounds8": [
+        60,
+        65,
+        406,
+        406
+      ]
+    },
+    "qaGlazingMotion": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 67870,
+      "px4": 33930,
+      "px8": 21507,
+      "px16": 8337,
+      "px32": 2475,
+      "bounds8": [
+        64,
+        67,
+        391,
+        392
+      ]
+    },
+    "fallbackTemporal": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 79579,
+      "px4": 36797,
+      "px8": 22310,
+      "px16": 8031,
+      "px32": 546,
+      "bounds8": [
+        63,
+        72,
+        401,
+        405
+      ]
+    },
+    "pageErrors": [],
+    "ok": true
+  },
+  "sourceSha256": {
+    "index.html": "59738554a9da4e8e58016aa803ec8e4a8374a993e56d73ea890aed64f8187b91",
+    "effect.mjs": "3515f11354b298f1011917cd7f3043355dbc394d0a5cecd9d28d5a2e93f2c61e",
+    "DESIGN.md": "723ca1faedfa0a3c1ec02c15b6fefd1534715e658b4ee2014aebc86b2e7f9e67"
+  },
+  "comparatorsSha256": {
+    "R1": {
+      "index.html": "623456b244743ba02007e39b1ab338c426630c1eed7994c20cee950ef7563455",
+      "effect.mjs": "625b14a3a1d510d4280392e0e80304268b0f33bce1d389360fb5d95f1bbc6b20"
+    },
+    "R2Rework": {
+      "index.html": "c8e72cfc4e215153b76b494588889f171ad1eaddf81a2bb48c35072bb708a47c",
+      "effect.mjs": "4349984158f4a1eaf788600540acc2f6a9278bee76200ddec16251b0731cddcf"
+    },
+    "R3Rework": {
+      "index.html": "bca989193885a5872c283bbf9d6c007758568fde0b47e3e9ed95e70d5e9d588e",
+      "effect.mjs": "6e4a5fb580eeeac104bad0776a6c8f3327909adc115384fe8a6206df925b379c"
+    },
+    "R4Rework": {
+      "index.html": "84b14017eab8a7529e3ee99db19f2ff7d103dad316c0c1e5d7452e0d5ac32f59",
+      "effect.mjs": "bdd9a71cc4d5353f632c5e611dafa0abec2229eb2df2158293ca627583c2e080"
+    }
+  },
+  "frameDigests": {
+    "auto-a": "bcb072d7561a7180469630e7c1801e383ec971af86ae25429967e5cc89f189d3",
+    "auto-b": "6e143571dbf100a97080d8df2c475f5acf06b9ebd0e90399e419c4ed297c040e",
+    "explicit": "735ee3b57931c603267cf20adb027125ffeedda6fd4eba289584924074d931c1",
+    "fallback-a": "ed465bb0257016bb9073b767f6bf61a85b22f5cf6233efff89009fb9663c1424",
+    "fallback-b": "a6224c9d90a94157083763a2e31391d4fa28a04be73982aebf922a320871b34f",
+    "off": "6e25833c50b8dbc9d018eb565aae46ccc797ce9c479e6434c339971ed9398cb4",
+    "paused-a": "41e0045a652127c6ce88202c5e6d6e69e6492883ab8722fcdc013126d64da4fe",
+    "paused-b": "41e0045a652127c6ce88202c5e6d6e69e6492883ab8722fcdc013126d64da4fe",
+    "qa-glazing-only-a": "f4a76c7e5df03355313e7f4b4d4e0a2615dab70c70fafd3158e012684d00d0cc",
+    "qa-glazing-only-b": "7b484e8a3b4a91e186ffd914f1f57ac5448e9d00c4a358ef34556aea372e7445",
+    "qa-motes-t2.7": "8e605a927a1d0d0c6f64cfd53ed1767931389271e04439b64b2eabe53727681d",
+    "qa-motes-t4.2": "63e726d560df55ee457412fe5388d4fc28e5db9a727e28ff6bb78e395ca68c53",
+    "qa-no-glass": "07d854286cd9be97bf82f479f5eafc2cfd907d63dd85df1e528409164fa3dc15",
+    "qa-shafts-only": "6eb6eca3bcc91871d772b99fdfb9819f32ad925b636d5153086453377fb18125",
+    "r1-fixed": "e98b699335317454e3a5b448456e945c4fc16a13450f765f68a6ce5121d6bbba",
+    "r1-off": "6e25833c50b8dbc9d018eb565aae46ccc797ce9c479e6434c339971ed9398cb4",
+    "r2-fixed": "4b57d472b2d8728a67a6cf9e98409a06071a08735d70a1b42159b8d241a8e7f9",
+    "r3-fixed": "f6a886db163d4f8c63be867ad5bd41d8254b87695206246b015696c47b615844",
+    "r4-fixed": "6dfca3a2dcda29617062df54fbfee315b7b1933a9ab6fe2a8a6b42a885769ed9",
+    "r5-fixed": "55837203ccc9a8bb9fd8fd1a45179d8c353eab1da56cac885ef777970e7b4377",
+    "reduced-b": "878bb8960b3db4442863a8ee8866f8a5b3908afeab213fa097cadd1f0836d5b0",
+    "reduced": "55837203ccc9a8bb9fd8fd1a45179d8c353eab1da56cac885ef777970e7b4377",
+    "restored": "41e0045a652127c6ce88202c5e6d6e69e6492883ab8722fcdc013126d64da4fe"
+  },
+  "limitations": [
+    "これはローカルのギャラリー子ページ。公開URL、親ページの版選択、利用者端末、ゲームは検証対象外。",
+    "光学シミュレーション、動作fps、採用、ゲームへの組み込みは証明しない。"
+  ]
+}
