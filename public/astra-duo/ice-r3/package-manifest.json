@@ -1,0 +1,64 @@
+{
+  "schema": "dva-astra-effect-package/v1",
+  "title": "投擲氷の着弾 · GPT-6.2-Sol R3",
+  "groupId": "quantum-ice-impact",
+  "versionId": "quantum-ice-impact-astra62-r3",
+  "creator": "GPT-6.2-Sol",
+  "creatorModelId": "gpt-6.2-sol",
+  "creatorDisplayName": "GPT-6.2-Sol",
+  "creativeEdition": 3,
+  "creativeEditionLimit": 5,
+  "adoption": "unknown",
+  "userAdopted": false,
+  "qualityStatus": "not-reviewed",
+  "qualityReviewStatus": "not-reviewed",
+  "qualityAccepted": false,
+  "wholeEffectQualityAccepted": false,
+  "technicalReplayStatus": "pending-public-verification",
+  "normalAudioListening": "not_run",
+  "safariReplayStatus": "unverified",
+  "gameIntegrationStatus": "not-connected",
+  "publicationEligible": true,
+  "publicationStatus": "published",
+  "entry": "index.html",
+  "adapterRevision": "ice-r3-startup-contract-r1",
+  "durationSeconds": 1.32,
+  "uniformBytes": 16,
+  "preservesPriorVersions": [
+    "quantum-ice-impact-astra62-r1",
+    "quantum-ice-impact-astra62-r2"
+  ],
+  "source": {
+    "creativeExecution": "Codex direct after authorized OpenAI Responses API credit exhaustion",
+    "createdAtUTC": "2026-12-02T12:27:27+00:00",
+    "shaderSha256": "9173395325aeb46a761856902cdb13d980fdda405b3385c1c3724e68223bb2f7",
+    "preservedR1EffectSha256": "fb2b36e2d05f4928a5ee017e2a9cade4a1328a376dfc6804cbccc4568c17b383",
+    "preservedR2EffectSha256": "2ad008c4c8d0a150c0e8bf647b43373732c0b88cf9d9e65a41804bbc75a3bdbb",
+    "technicalHost": "R2 startup and retirement adapter, version-retarget; standalone verify cycle indicator shows only after an actual submitted and size-matching frame fence."
+  },
+  "design": {
+    "visual_ja": "着弾した青緑の氷塊が三片に割れ、向きの異なる面を見せながら低く跳ねて床に落ちる。各片の足元を基準に、厚い縁の外へ青緑の照りが広がる。着地の直下には濃い影が接し、周りの床面との明暗差が残る。",
+    "phases_ja": "48 msに分裂、338/388/498 msの個別接地と同じ時刻に接触音。落ちるにつれて床の照りが足元へ狭まり、破片と影とともに930–1320 msで減衰。動きと音声の既存コードを保持。",
+    "comparison_ja": "R2で観察済みの三片・白い稜・個別の影を保ち、同じ破片の足元から周囲の床への受光を実寸で読み取りやすくする比較版。連続接地、発光品質、通常の音は品質未審査。"
+  },
+  "files": [
+    {
+      "route": "/public/astra-duo/ice-r3/index.html",
+      "bytes": 941,
+      "sha256": "9af6b87092727ffa28e3ee331765e7be70bef82233c9c8c53968df799ce84f16",
+      "gitBlob": "32f66614d693be52c2072a6d3d77fcd9a7c6e225"
+    },
+    {
+      "route": "/public/astra-duo/ice-r3/gallery-adapter.mjs",
+      "bytes": 11451,
+      "sha256": "83de6324904951ccb814413bdf8eedc6bd21d225ffbca285cd19cc3415c6d9b1",
+      "gitBlob": "cd46e8e5071c178e70a87a90c77c6b976c0a81d2"
+    },
+    {
+      "route": "/public/astra-duo/ice-r3/effect.mjs",
+      "bytes": 6290,
+      "sha256": "6172a3dedb018b66e7987aee7262161399fceb8decbbf7b7878a9dada6853285",
+      "gitBlob": "7444e025982c3f572ee0ac1934de2cc37282a5b0"
+    }
+  ]
+}
