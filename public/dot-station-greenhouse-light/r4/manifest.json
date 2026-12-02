@@ -1,0 +1,39 @@
+{
+  "id": "dot-station-greenhouse-light-r4",
+  "author": "dot",
+  "edition": 4,
+  "editionLimit": 5,
+  "scene": {
+    "map": "station",
+    "room": "greenhouse",
+    "worldXYWH": [
+      80,
+      2400,
+      970,
+      900
+    ]
+  },
+  "authority": {
+    "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "files": {
+    "index.html": "a6ab749373246bb429f2cfa36bdc052b7be7e61e28d74bf7cd0dc7725430c092",
+    "effect.mjs": "e654448c8f2f89f84931dd137e16dee2b7d133f57cb42941666d5a8f86d3fa24",
+    "DESIGN.md": "d2e5313b482ec7d35bfa32a0bed44e09242d54bac405a453d846c8fa58452a8c",
+    "EVIDENCE.json": "7ea2c0c8c7142f82f2a4a312cac513933550535f291756b05bb47363143aa363"
+  },
+  "fixtureFiles": {
+    "/assets/generated/field-aurelia-corridor-objects-v318.webp": "1d1618121e269801abe037f32ab873eb18394c7b6f4fbcffdb169dec55fec34f",
+    "/assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp": "4020d7d553c1df03eb30a8a344e6b9d598c77b1135be09a0169c1c5daae13ae5"
+  },
+  "design": {
+    "source": "既存の西ガラス3開口。中央の主光束は植栽と作業台の間の通路まで、上下は開口近傍のみ。",
+    "time": "薄い湿気の散乱帯が18秒連続で往復。低減時は代表位相へ固定。原画固定。",
+    "boundary": "既存原画・world crop 80,2400,970,900。植物・設備と開口外への漏れをGPU画素検査。",
+    "brightness": "固定された窓の影、暖色床、光を横切る散乱の層、狭い余光。ライト漏れ・露出増幅なし。",
+    "audio": "マップ環境のため無音。"
+  },
+  "gameIntegration": "not-integrated",
+  "parentEdition": "dot-station-greenhouse-light-r3"
+}

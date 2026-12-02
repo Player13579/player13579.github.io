@@ -1,0 +1,217 @@
+{
+  "scope": "Actual Chromium software-WebGPU plus observed same-origin isolated parent iframe HTMLCanvasElement. Not the published gallery parent, not hardware/Safari/gameplay.",
+  "softwareOnly": true,
+  "filesUnderTest": {
+    "index.html": "a6ab749373246bb429f2cfa36bdc052b7be7e61e28d74bf7cd0dc7725430c092",
+    "effect.mjs": "e654448c8f2f89f84931dd137e16dee2b7d133f57cb42941666d5a8f86d3fa24"
+  },
+  "identicalFixtureFiles": {
+    "/assets/generated/field-aurelia-corridor-objects-v318.webp": "1d1618121e269801abe037f32ab873eb18394c7b6f4fbcffdb169dec55fec34f",
+    "/assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp": "4020d7d553c1df03eb30a8a344e6b9d598c77b1135be09a0169c1c5daae13ae5"
+  },
+  "gpuReadback": {
+    "stats": [
+      {
+        "t": 0,
+        "vsR2": 60674,
+        "vsR3": 62385,
+        "coverageAbove20": 23528,
+        "coverageAbove100": 7140,
+        "pixelsOutsideAisleOrWindowAndProtectedOnes": 0,
+        "premultiplyViolations": 0,
+        "sha256": "91a5e6c8a48c8d503a99e152a8f40b4d11c871a7998a32baa6e853fe825a9076"
+      },
+      {
+        "t": 4.5,
+        "vsR2": 60648,
+        "vsR3": 62736,
+        "coverageAbove20": 23387,
+        "coverageAbove100": 8659,
+        "pixelsOutsideAisleOrWindowAndProtectedOnes": 0,
+        "premultiplyViolations": 0,
+        "sha256": "d854faa077fc239b8f2aa59a25edbbe01e4f6d9dde9b0d03ba1345295c1ac11e"
+      },
+      {
+        "t": 9,
+        "vsR2": 60017,
+        "vsR3": 61431,
+        "coverageAbove20": 24010,
+        "coverageAbove100": 5612,
+        "pixelsOutsideAisleOrWindowAndProtectedOnes": 0,
+        "premultiplyViolations": 0,
+        "sha256": "6443a390688564fbc9fcf88d228b7e7e5b0610dfbebee7416caaabf166f6f79f"
+      },
+      {
+        "t": 13.5,
+        "vsR2": 60341,
+        "vsR3": 61665,
+        "coverageAbove20": 24146,
+        "coverageAbove100": 7160,
+        "pixelsOutsideAisleOrWindowAndProtectedOnes": 0,
+        "premultiplyViolations": 0,
+        "sha256": "ba83caa9853525ac815b042c825bcdda07b035155a3e423866b7283de6be4b77"
+      }
+    ],
+    "offNonzero": 0,
+    "static18sRepeat": true,
+    "temporalPixels": 10807,
+    "brightFeatureCentroid": [
+      136.9855888906864,
+      319.88780737704917
+    ],
+    "reducedStartsEqual": true,
+    "validation": null,
+    "adapter": {
+      "vendor": "google",
+      "architecture": "swiftshader",
+      "software": true
+    }
+  },
+  "parentModeFlags": [
+    "--enable-unsafe-webgpu",
+    "--enable-unsafe-swiftshader",
+    "--use-webgpu-adapter=swiftshader",
+    "--enable-features=Vulkan",
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--use-vulkan=swiftshader"
+  ],
+  "parent": {
+    "headlessBackend": {
+      "vendor": "google",
+      "architecture": "swiftshader",
+      "fallback": true
+    },
+    "shaderMessages": [],
+    "firstCompletedFrame": {
+      "recorded": true,
+      "submitted": true,
+      "completed": true,
+      "validationCompleted": true,
+      "canvasConnected": true,
+      "passes": 1,
+      "viewportWidth": 970,
+      "viewportHeight": 900,
+      "submissionId": 1,
+      "ageMsAtSubmission": 0
+    },
+    "parentReceivesReady": true,
+    "desktopCss": [
+      597,
+      553
+    ],
+    "narrowCss": [
+      342,
+      318
+    ],
+    "backingDimensions": [
+      970,
+      900
+    ],
+    "pageErrors": [],
+    "screenMetrics": {
+      "r4-0 vs r4-9": {
+        "dimensions": [
+          597,
+          553
+        ],
+        "changedPixels": 6149,
+        "deltaAbove8": 2218,
+        "peakChannelDelta": 147
+      },
+      "r4-0 vs r4-18": {
+        "dimensions": [
+          597,
+          553
+        ],
+        "changedPixels": 407,
+        "deltaAbove8": 0,
+        "peakChannelDelta": 1
+      },
+      "r4-9 vs r2-9": {
+        "dimensions": [
+          597,
+          553
+        ],
+        "changedPixels": 190634,
+        "deltaAbove8": 10564,
+        "peakChannelDelta": 144
+      },
+      "r4-mobile vs r3-mobile": {
+        "dimensions": [
+          342,
+          318
+        ],
+        "changedPixels": 10131,
+        "deltaAbove8": 3912,
+        "peakChannelDelta": 147
+      },
+      "r4-9 vs r4-direct-off": {
+        "dimensions": [
+          597,
+          553
+        ],
+        "changedPixels": 12038,
+        "deltaAbove8": 6217,
+        "peakChannelDelta": 159
+      },
+      "r4-direct-off vs r4-button-off": {
+        "dimensions": [
+          597,
+          553
+        ],
+        "changedPixels": 0,
+        "deltaAbove8": 0,
+        "peakChannelDelta": 0
+      },
+      "r4-button-on vs r4-button-off": {
+        "dimensions": [
+          597,
+          553
+        ],
+        "changedPixels": 12038,
+        "deltaAbove8": 6217,
+        "peakChannelDelta": 159
+      },
+      "reduced0 vs reduced9": {
+        "dimensions": [
+          597,
+          553
+        ],
+        "changedPixels": 0,
+        "deltaAbove8": 0,
+        "peakChannelDelta": 0
+      },
+      "r4-normal-a vs r4-normal-b": {
+        "dimensions": [
+          597,
+          553
+        ],
+        "changedPixels": 3677,
+        "deltaAbove8": 1786,
+        "peakChannelDelta": 89
+      }
+    },
+    "screenshots": {
+      "r2-9": "93b2af93ab8bdfb8d803ace87ea9e6301eef8b1f40c766d43e106005ed09c9b2",
+      "r3-mobile": "a452c6f8acb7fa861b73eddc71cdfdb108f8dbc5e7d9671896c3b0f58083ae80",
+      "r4-0": "ed2604308cb5afd817251d319c403794834095f86f71a136303750e1786b8787",
+      "r4-18": "1f701e9c0845561179cf980389b92279469505264b7d703f84a85382ab5ece5e",
+      "r4-9": "fe2163661f7c855669ff39ce287993e24a7466efc50fb256ebfa44acf637b2c8",
+      "r4-button-off": "6d1cbb7b4f8e7a8cbf5a65081a53da689dd901078a2015e0456eb7c6ba4a5576",
+      "r4-button-on": "fe2163661f7c855669ff39ce287993e24a7466efc50fb256ebfa44acf637b2c8",
+      "r4-direct-off": "6d1cbb7b4f8e7a8cbf5a65081a53da689dd901078a2015e0456eb7c6ba4a5576",
+      "r4-mobile": "c40bd7ef5e160fa5557032369d4d1d8618d8849874c9e2db826395f5c441fe8f",
+      "r4-normal-a": "92b1d927f5cddf2dabb40c7422c5dbf18f463f089a1511b994e84deec7ce13c3",
+      "r4-normal-b": "b6209a4d95c6e2e34a7a344813debc40b678f0fe5371a4f58d5d08f16a7e7001",
+      "reduced0": "a82ddc2b460a05163997e6d8457768e9d30ea35dbb815403a23ff54be61ac006",
+      "reduced9": "a82ddc2b460a05163997e6d8457768e9d30ea35dbb815403a23ff54be61ac006"
+    },
+    "scope": "Local same-origin real preview. Chrom(e) raster sample rounding can cause 1-channel floor differences after a navigation; exact GPU raw loop still byte-identical."
+  },
+  "listening": "not-applicable-no-sound",
+  "gameIntegration": "not-integrated",
+  "adoption": "not-adopted",
+  "qualityReview": "pending user review",
+  "observed": "R4 is connected warm window light crossed by a soft advancing retreating sheet; R2 foliage traces and R3 branch silhouettes are distinct in actual frames. Light does not mark the map beyond openings and center aisle."
+}
