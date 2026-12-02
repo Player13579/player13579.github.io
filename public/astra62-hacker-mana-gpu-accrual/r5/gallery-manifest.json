@@ -1,0 +1,95 @@
+{
+  "schema": "dva-gallery-embedded-package/v1",
+  "groupId": "hacker-mana-gpu-accrual-astra62",
+  "versionId": "hacker-mana-gpu-accrual-astra62-r5",
+  "creativeEdition": 5,
+  "creativeEditionLimit": 5,
+  "creativeAuthor": "GPT-6.2-Sol",
+  "creatorModelId": "gpt-6.2-sol",
+  "creativeExecution": "Codex chat. Direct creation authorized following confirmed Responses API credit exhaustion.",
+  "entry": "gallery.html",
+  "originalStandalone": "index.html",
+  "page": "gallery.html?embed=1&galleryAutoLoop=1&galleryVersionId=hacker-mana-gpu-accrual-astra62-r5",
+  "protocol": "dva-gallery-startup/v1",
+  "standardFixture": "single",
+  "manualReview": false,
+  "automaticIframe": true,
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "lifetimeMs": 1380,
+  "interCauseRestMs": 500,
+  "uniform": {
+    "bytes": 32,
+    "values": [
+      "width",
+      "height",
+      "ageMs",
+      "scale",
+      "reduced",
+      "live",
+      "live ? 1 : 0",
+      0
+    ]
+  },
+  "audio": {
+    "originalFunctionUnchanged": true,
+    "delegation": "makeCue(rate,1)",
+    "singleSecondTap": "silent"
+  },
+  "source": {
+    "creativeRoot": "hacker-mana-gpu-accrual-astra62-r1",
+    "rootDesignSha256": "686f102fe18839f95911be60ab69bab8f96b3babf54945ad5c903bb1613d8cfb",
+    "previousEdition": "hacker-mana-gpu-accrual-astra62-r4",
+    "previousManifestSha256": "16b6810ce64371930ea4b789f70eef1ed906978653dfebb2e857040b7e4c26e2",
+    "basis": {
+      "repository": "Player13579/B",
+      "ref": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+      "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+    }
+  },
+  "design": {
+    "continuity": "左のシアン入力管から中央の演算ダイを経由し、銅の導体で右の蓄積窓1/2個を琥珀色に点灯。1窓200ms、点灯順・1380ms寿命・通常/軽減・PCMを継承。",
+    "changeHypothesis": "電荷の先端から水平線と縦の引き込み線をたどった距離で、銅の反射と基板への受光を減衰させる。水平線から上向きの曲がり角に至るまで、受光は進行済みの経路と同じ窓に結び付く。R4と同条件で曲がり角の視認、619/814msの着座、隣窓の暗さ、窓下の暖色受光を比較する。",
+    "evidenceScope": "R4の単独再生では中央の暖色から右の1窓へ、隣の窓は暗く、点灯窓下に暖色の受光を観察。二窓条件は両窓の点灯を確認。これは中間経路を読むためのR5比較仮説で、R4の全寿命または中間経路を不合格と判定した結果ではない。通常音と本編は別評価。"
+  },
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 2129,
+      "sha256": "2a7b805d1403f1525c587d3dfffd55bcff692e436866359bca5097c74e02f971"
+    },
+    {
+      "path": "preview.mjs",
+      "bytes": 7847,
+      "sha256": "514d7430d0792e7948902190bf2f37db65c7a49c18a17bb9afaefe8ba98e89b4"
+    },
+    {
+      "path": "accrual.mjs",
+      "bytes": 2638,
+      "sha256": "ed21ce84308096c57e82b85dac5c279424213bbfa7d693533aae68b044061892"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 1438,
+      "sha256": "5257f23ba601ba592a90d1cb436a0d9ab6083cc05df761c188d126a3ba11a5ac"
+    },
+    {
+      "path": "gallery-effect.mjs",
+      "bytes": 300,
+      "sha256": "23e692e92400427200734bf8beb37b37a611e1f7f19ad12fcef7090c332d42a8"
+    },
+    {
+      "path": "effect.wgsl",
+      "bytes": 8643,
+      "sha256": "d7adc26792ae73db73936fa46d865f3b3163f29137d9f295192dcbc876da460c"
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "bytes": 17797,
+      "sha256": "6227453cd354adfbed5b04326d597433eba511ecd67c542702185a0e1949ec19"
+    }
+  ]
+}
