@@ -30042,9 +30042,10 @@ function buildWebGPUAuthoredPlayerSpriteCommand(sourcePlayer, data, view) {
       const idleEntry = authoredModeEntry(baseEntry, 'walk');
       const idleImage = authoredModeImage(state.textures.authoredCharacterMotion?.[identity]?.[direction], 'walk');
       if (!idleEntry || !authoredEntryReady(idleEntry, idleImage)) {
-        retryBrokenVisibleWalkSheet(idleEntry, idleImage);
-        if (idleEntry?.assetPath && idleImage && idleImage.complete === false &&
-            idleImage.getAttribute?.('src') && !webgpuMainApp.visible) {
+        const started = startUnrequestedVisibleWalkSheet(idleEntry, idleImage);
+        if (!started) retryBrokenVisibleWalkSheet(idleEntry, idleImage);
+        if (idleEntry?.assetPath && idleImage && (started ||
+            (idleImage.complete === false && idleImage.getAttribute?.('src')))) {
           throw Object.assign(new Error('Idle dash is waiting for the authored walk sprite'),
             { code: 'DVA_WEBGPU_INCOMPLETE_SCENE' });
         }
