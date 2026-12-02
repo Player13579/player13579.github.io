@@ -1,0 +1,37 @@
+{
+  "id": "dot-station-greenhouse-light-r7",
+  "author": "dot",
+  "edition": 7,
+  "scene": {
+    "map": "station",
+    "room": "greenhouse",
+    "worldXYWH": [
+      80,
+      2400,
+      970,
+      900
+    ]
+  },
+  "authority": {
+    "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "files": {
+    "index.html": "f18b6c67e327f62b98edc71deed4c8df55d84c7b6772b48f01b8df90f019da3b",
+    "effect.mjs": "9be0541ef2fc1cd23fb1f754a87718a129d48598b09f50071a69a6791423cce2",
+    "DESIGN.md": "9a014b46b365bc8d30361f64719a6750475cafd4bbf9374b9b3b2a15f67507ed",
+    "EVIDENCE.json": "cae066f5757285c9d593b4a7b546d3869fceeba97fdf27d6a9aa91d01c3142f7"
+  },
+  "fixtureFiles": {
+    "/assets/generated/field-aurelia-corridor-objects-v318.webp": "1d1618121e269801abe037f32ab873eb18394c7b6f4fbcffdb169dec55fec34f",
+    "/assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp": "4020d7d553c1df03eb30a8a344e6b9d598c77b1135be09a0169c1c5daae13ae5"
+  },
+  "design": {
+    "source": "風で屈曲する枝と葉身の表裏の反射。木桟を避け、西窓のガラスと入口の石に受ける。",
+    "time": "親枝から遅れて葉がしなり、床も連動。低減は静止、明示再生可。",
+    "boundary": "テクスチャ・受光位置のほか、地形と備品・本編は保持。",
+    "audio": "無音。"
+  },
+  "gameIntegration": "not-integrated",
+  "label": "風映る窓辺"
+}

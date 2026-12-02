@@ -1,0 +1,144 @@
+{
+  "schema": "dva-local-webgpu-comparison-v1",
+  "edition": 7,
+  "renderer": "real local Chromium software WebGPU; physical GPU not claimed",
+  "versionId": "dot-station-greenhouse-light-r7",
+  "scope": "local standalone preview on same compositor, same map, same map patch, zoom and viewport for each comparison. Parent gallery and hosted version not checked in this evidence.",
+  "firstFrame": {
+    "recorded": true,
+    "submitted": true,
+    "completed": true,
+    "validationCompleted": true,
+    "canvasConnected": true,
+    "passes": 1,
+    "viewportWidth": 620,
+    "viewportHeight": 520,
+    "submissionId": 1,
+    "ageMsAtSubmission": 0
+  },
+  "fallbackFirstFrame": {
+    "recorded": true,
+    "submitted": true,
+    "completed": true,
+    "validationCompleted": true,
+    "canvasConnected": true,
+    "passes": 1,
+    "viewportWidth": 620,
+    "viewportHeight": 520,
+    "submissionId": 1,
+    "ageMsAtSubmission": 4800
+  },
+  "runtimeErrors": [],
+  "pixelRule": "per-pixel maximum absolute 8-bit RGB-channel change, scene only including identical 1px border; browser viewport 980x620 CSS; no page labels or changing UI sampled",
+  "metrics": {
+    "visible-vs-off": {
+      "width": 604,
+      "height": 506,
+      "pixelsDelta4": 15026,
+      "pixelsDelta8": 13616,
+      "pixelsDelta16": 10603,
+      "boundingBoxDelta8": [
+        17,
+        1,
+        191,
+        505
+      ],
+      "sameRightHalf": true
+    },
+    "time-0-vs-4.8s": {
+      "width": 604,
+      "height": 506,
+      "pixelsDelta4": 9874,
+      "pixelsDelta8": 8351,
+      "pixelsDelta16": 5967,
+      "boundingBoxDelta8": [
+        17,
+        1,
+        173,
+        505
+      ],
+      "sameRightHalf": true
+    },
+    "live-playback-made-visible-motion": {
+      "width": 604,
+      "height": 506,
+      "pixelsDelta4": 10152,
+      "pixelsDelta8": 8570,
+      "pixelsDelta16": 6230,
+      "boundingBoxDelta8": [
+        17,
+        1,
+        180,
+        505
+      ],
+      "sameRightHalf": true
+    },
+    "r5-vs-r7-at-0s": {
+      "width": 604,
+      "height": 506,
+      "pixelsDelta4": 42688,
+      "pixelsDelta8": 32997,
+      "pixelsDelta16": 22922,
+      "boundingBoxDelta8": [
+        14,
+        1,
+        461,
+        505
+      ],
+      "sameRightHalf": false
+    },
+    "reduced-motion-stays-still": {
+      "width": 604,
+      "height": 506,
+      "pixelsDelta4": 0,
+      "pixelsDelta8": 0,
+      "pixelsDelta16": 0,
+      "boundingBoxDelta8": null,
+      "sameRightHalf": true
+    },
+    "explicit-replay-works": {
+      "width": 604,
+      "height": 506,
+      "pixelsDelta4": 7666,
+      "pixelsDelta8": 5742,
+      "pixelsDelta16": 3387,
+      "boundingBoxDelta8": [
+        18,
+        1,
+        166,
+        505
+      ],
+      "sameRightHalf": true
+    }
+  },
+  "receivers": [
+    {
+      "anchor": "upper window",
+      "region": "upper left existing glazing"
+    },
+    {
+      "anchor": "south window",
+      "region": "lower left long greenhouse glass"
+    },
+    {
+      "anchor": "threshold",
+      "region": "bounded rough entry paving"
+    }
+  ],
+  "knownLimits": [
+    "software WebGPU on a local preview only, not physical device or in-game",
+    "R6 comparison handled by publisher, not asserted by this standalone harness"
+  ],
+  "imageHashes": {
+    "at0": "376815d78650859ca1d1cfdc92bab4f4e3995563a177c976ed0456254832dc6f",
+    "at4p8": "25073ab21ce3e7806c7667313cc3058db8c0b69cc69455c24e593beed3d84527",
+    "off": "0acba22df20b1f6df9c0abac569c9605949b8b52c90cb4d620bd9a29f9dcea28",
+    "r5": "0f6feaf05ed4f383124e089b9cf956e6cdd7324efe502d1d52d4c98a9bd8b445",
+    "liveA": "97017cf881218301e32ca199bba532244da56b22092459ba29804f3828b749d9",
+    "liveB": "f2e811c26027c6fe9934527af6087cf1c844dd5fabb73c587619bf26f14e8212",
+    "reducedA": "4fa66c70e9ff9b7644f8400ae94a3e4add23e017189ddae6cf2c0422740c4520",
+    "reducedB": "4fa66c70e9ff9b7644f8400ae94a3e4add23e017189ddae6cf2c0422740c4520",
+    "resumed": "a448db4995a0c37899a50cb1f76f14f718ebc52ae0a2702029f864992ca565df",
+    "fallback": "7fd97ef0acd388dcc849f81cc67f56add2536e62e835ea4a88813782381664a5"
+  }
+}
