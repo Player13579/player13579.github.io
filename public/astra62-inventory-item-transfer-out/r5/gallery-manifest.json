@@ -1,0 +1,88 @@
+{
+  "schema": "dva-item-transfer-inline/v1",
+  "groupId": "inventory-item-transfer-out-astra62",
+  "versionId": "inventory-item-transfer-out-astra62-r5",
+  "title": "所持アイテムの譲渡・送り手 R5",
+  "creativeEdition": 5,
+  "creativeEditionLimit": 5,
+  "creativeIterationStopped": true,
+  "additionalCreativeEditionsRemaining": 0,
+  "userReviewStatus": "waiting",
+  "userReviewReason": "creative-edition-limit",
+  "creativeAuthor": "GPT-6.2-Astra",
+  "creatorModelId": "gpt-6.2-astra",
+  "creativeAuthorModelReturned": "gpt-6.2-astra",
+  "creativeAuthorReasoningEffort": "high",
+  "creativeExecution": "OpenAI Responses API",
+  "creativeInputSha256": "96dae3bc897a218e8d11bc1d14b996a39a2a7159400d9a23aad4efe59420e7d0",
+  "source": {
+    "publicBase": "66b92f4a261afe7e92d79e32d24f594af24aba54",
+    "creativeRoot": "inventory-item-transfer-out-astra62-r1",
+    "previousEdition": "inventory-item-transfer-out-astra62-r4",
+    "rootShaderSha256": "fbe0f08ee41585829460b223f0b746193f8110ddd0fb8d4247ef1b5dd0c70518",
+    "previousShaderSha256": "37ae4615c777ea894fe824bc2791a39f622d162bcdc908163c5fcdf0bde5dc43",
+    "basisRepository": "Player13579/B",
+    "basisCommit": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+    "basisBaseBlob": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "basisExtensionBlob": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "design": {
+    "designJa": "所持アイテムの譲渡・送り手 R5（inventory-item-transfer-out-astra62-r5、通常版5作中の第5作）。見せたいのは、包み一個分の幅を持つ光が、出口では細い壁一面の光に変わるところ。出発時は紙の折り面を淡く起こし、そのすぐ下には、縦帯のところだけ少し暗い藤色の照りを置く。右壁に近づくと、床の照りを少し抑えて壁の手前面に冷色を受ける。紙が隠れ始めてからは、その面と足元の床が杏色を返す。包みを大きくしたり画面全体を明るくしたりせず、色を受ける面積と向きを変える設計である。通常寸法で、紙・床・壁を別々の材質として見分けながら、一回の送り出しとして目で追えるかが今回の仮説となる。",
+    "retainedJa": "R1の本人用収納部、薄紫の折り包み、紫の縦帯、暖色の札、出口の右向き山形を残す。中央投影、幅112の外枠、包み幅16.6、元の中心x＝−41／−18／5、遮蔽境界x＝39は共通。静止時はR4の形と面色を使う。縮尺は既存ホストが渡す max(0.1, min(backing幅/292, backing高/135, 実効DPR)) のまま。右端から送出数だけ、各包みが自分の枠を115 msで出発し、366 msで前端、450 msで後端が境界に達する。次の包みは260 ms遅れる。軽減時に変えるのは持ち上げ幅（4.5→0.4）だけ。停止時も1310 ms経過時も、左からafter個だけを元の位置に描く。残数ゼロは収納部と出口だけで、空き枠を足さない。\n変更対象はシェーダーと版配線のみ。JavaScriptの入力判定、操作、表示マスク、PCMを差し替えない。既存gateが、成立済み・current・本人所有の対象itemの送出、新しい単調増加の正の安全整数ID、整数の 1≦amount≦before≦3 および before−amount＝after を照合する。不成立・不正値・同一または古いID・本人以外・credits・受取からは送り手の動作も音も開始しない。fixtureの項目はこの照合の例で、生のゲームイベントの仕様ではない。GPUはreceiptを再構築せず、48バイトのViewの描画値を検査し、selfVisibleが1でなければ背景だけを返す。受取人、ワールド座標、到着、生成・消滅を表す絵はない。",
+    "causalOpticsJa": "R4では、見えている丸い下端を6点で拾って床の影と反射を作り、84 msの部分遮蔽と168 msの減衰で敷居と壁を暖めていた。R5では床を点の集まりでなく、露出した裾の「区間」で扱う。紙・縦帯・紙に分け、床の各位置から見た寄与を有限幅の三角形の重みで積分する。縦帯からの返りは弱く、右側の紙からの返りは広く明るい。立ち上がりの位置は丸い下端に合わせ、影をその直下、照りを少し右下に置く。持ち上がるにつれて両者は離れる。包みはこの床の後に描くので、手前にある紙や札を床色で塗り替えない。\n壁に対しては、同じ高さで実際に露出している紙幅のうち、境界まで16.5単位以内の部分だけを冷色の入力とする。遮蔽中は露出幅が縮む一方、覆われた割合に応じて暖色が立ち上がる。暖色の受け面は二つある。壁では下角の高さから上に立ち上がる細長い面、床ではそこから左に最大20単位、奥行き方向にも幅を持ち、先ほど細くなる敷居際の面である。山形は動かさず面色だけを少し返す。後端が隠れた瞬間に紙とその冷色の入力を切り、既存の乾いた接触音に壁の応答の山を合わせる。以後168 msは接触位置を固定したまま色を戻す。壁の向こうを動く光は計算しない。\nたとえばbatchの534 msでは、式の上で1個目の暖色応答が半分まで引き、2個目は自分の出発から移動中の段階（個別時刻274 ms）にある。先の一個は出口の面色、次の一個は可視の紙とその下の床で示し、二個とも出口を光らせない。これは送り手表示内での光の配分であり、照度の実測モデルではない。合成は線形色で床、包み、壁、山形の順。最後に一度だけsRGBに変換し、不透明で出力する。",
+    "comparisonJa": "これまでの観察：R1のレビュー条件では一個減ったことは読めたが、動作域の光が弱いとの報告だった。R3単体では3→2、出口の山形、一標本で明るい右の包みが見えた。R4単体では3→2、移動の開始と完了、再生し直した状態、停止状態が確認された。R4の公開親画面では正しいR3→R4切替、収納部・包み・出口の一部、別々の標本での位置までが根拠である。全時間にわたる連続運動、親画面の全景、実寸での光の改善、通常音量の聴感までは判定できない。\n比較手順：R1・R4・R5を同じ292×135 CSS px、DPR 1、scale 1、通常速度にそろえる。まず無音でも、partialは右の1個（5）だけが出て左の2個が残るか、lastは左の1個（−41）から空になるか、batchは右・中央・左の順に3個が出て空になるかを数える。次に出口を見る。R1では山形のある壁、R4では下端に沿う床反射から短い暖色への移り、R5では紙の直下から縦の壁面と手前の床へ色の受け場所が変わるかを、拡大せず見比べる。R5の式上の目安は、個別時刻408 msで露出幅8.3、batchの後端遮蔽が450／710／970 ms、出口が通常色に戻るのが618／878／1138 ms。時刻は照合の目安で、観察済みフレームの主張ではない。\n軽減時の水平移動、途中停止と期限後の残数・残光なし、新IDでの再生、拒否例での無反応も照合する。verifyの無音確認とは別に、通常音量では送出数に応じた滑走音と接触音の順・間隔を聴く。R5のコンパイル、実GPU提出、実寸での見え方、フレームレート、聴感、端末別の受入れは未検証。第5作という通番は品質評価ではなく、公開後のユーザーレビューを待つ。"
+  },
+  "entry": "gallery.html",
+  "originalStandalone": "index.html",
+  "lifetimeMs": 1310,
+  "uniformBytes": 48,
+  "fixture": "partial",
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "audioDesign": "Existing confirmed sender gate and PCM synthesis are identical after the version export; the gallery uses the partial fixture.",
+  "thresholds": {
+    "motionStartMs": 115,
+    "exitContactMs": 450,
+    "parcelStaggerMs": 260,
+    "expiresMs": 1310
+  },
+  "files": [
+    {
+      "path": "effect.wgsl",
+      "bytes": 8253,
+      "sha256": "7f42b395451837e2f5bed94b1dd070b3d09ceba780022946f086fd6bcd0544ae"
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "bytes": 17797,
+      "sha256": "6227453cd354adfbed5b04326d597433eba511ecd67c542702185a0e1949ec19"
+    },
+    {
+      "path": "gallery-effect.mjs",
+      "bytes": 231,
+      "sha256": "8bd0da96a741db3fa9a7e299557722b835e928ae6ee36f5635ceaeb6f9a45dbf"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 1404,
+      "sha256": "a9b9fe44785677460e30ec8cd7f77920378d0f05ec7ada9cf726652ab9990065"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1999,
+      "sha256": "5a2b1a82a56427e0ace8da585cfd1cbc916afcd2ac428a6028948dd209ae4b84"
+    },
+    {
+      "path": "preview.mjs",
+      "bytes": 8181,
+      "sha256": "b74852423f3503a3dd82174503035846bc03b2d7669a74ece993bcd3d7734a59"
+    },
+    {
+      "path": "transfer.mjs",
+      "bytes": 2043,
+      "sha256": "f2858c5513aa8b8b0c9e434ccba3baf68a3779d1559435c0f2aae78ae9638a19"
+    }
+  ]
+}
