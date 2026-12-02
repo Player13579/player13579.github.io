@@ -1,0 +1,1576 @@
+{
+  "schema": "dva-dot-gallery-evidence/v1",
+  "id": "dot-emp-resonance-r3-rework",
+  "author": "dot",
+  "previewOnly": true,
+  "acceptance": "pending-review",
+  "adoption": "unknown",
+  "mainGameIntegration": "not-connected",
+  "workStartedUtc": "2026-12-02T09:13:46+00:00",
+  "priorExactManifests": {
+    "R1": "ba3269affe8db04e95fefbe3956870ea06acad146aa864fddff8d48d171d5b75",
+    "R2_rework": "ac2f28c8300ccd8617cb2a52fe28b52e54eb85d880084dbd46fe2d6b78a0f39a"
+  },
+  "sourceClosure": [
+    {
+      "path": "index.html",
+      "bytes": 2306,
+      "sha256": "56742cb9c9cf6b82e5cfdd5111d38760d151ad5c77c7d5b91d25940e835482f3"
+    },
+    {
+      "path": "host.mjs",
+      "bytes": 16474,
+      "sha256": "d86692fcb811796cc61cbe213fb24343bf4e15311553944dfff397e8fd690611"
+    },
+    {
+      "path": "plan.mjs",
+      "bytes": 1544,
+      "sha256": "dae76382cd2d8c0a0a88908bdc9f2caa8f764d6689fdb4dbc8513700b763b18b"
+    },
+    {
+      "path": "effect.mjs",
+      "bytes": 1483,
+      "sha256": "76147de2c37b2e8040c1a44a5b6fd399582fc524de57f5ced1e607627798c311"
+    },
+    {
+      "path": "mesh.mjs",
+      "bytes": 3749,
+      "sha256": "31736c5a72cd91a9e1fc026ace92ceacb4d6949d1e41a2ec070fc19c7ca75724"
+    },
+    {
+      "path": "sfx.mjs",
+      "bytes": 723,
+      "sha256": "399ec5944ad8d3a2f1c54dd9b006397cde35b5915d0d3e048af1df36f24779c8"
+    },
+    {
+      "path": "gpu.mjs",
+      "bytes": 11134,
+      "sha256": "a31351893a0b9518fe94f4a975f0a04072997c268e206db3a2c89ce41339f1a3"
+    },
+    {
+      "path": "plan.test.mjs",
+      "bytes": 2940,
+      "sha256": "5f308c7ce1ed8326fcafa5621cd9f5d47e42611aba8db2ddffdb90b3a3136c77"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 2590,
+      "sha256": "279680bda07389fa62be9b313cd206d835ed9debb85afa6c74fec226d6093280"
+    }
+  ],
+  "manifestSHA256": "119df646d2b6822fcd053f614c1e4d1ca3de471fdfaf750d562e1063e218099c",
+  "contract": {
+    "sameAdmitBodyAcrossAll": true,
+    "sameHostAcrossAll": true,
+    "sameAudioSourceAsR1": true,
+    "sameGpuAsR2Rework": true,
+    "rejectedPolicyCases": 12,
+    "equivalentSwappedIdsVariantAndAxis": true
+  },
+  "cpu": {
+    "meshCases": 580,
+    "envelopeSamples": 2006,
+    "pcmTestRates": [
+      8000,
+      22050,
+      24000,
+      44100,
+      48000,
+      96000
+    ],
+    "listening": "not-run"
+  },
+  "webgpu": {
+    "browser": "158.0.8127.88",
+    "timestamp": "2026-12-02T09:15:23.331Z",
+    "args": [
+      "--enable-unsafe-webgpu",
+      "--enable-unsafe-swiftshader",
+      "--use-webgpu-adapter=swiftshader",
+      "--enable-features=Vulkan",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--use-vulkan=swiftshader"
+    ],
+    "sandbox": true,
+    "scale": "fixture height 1.7m = 64 CSS px, DPR1, viewport 288x208, same seed and event axis 0.24 rad",
+    "path": "Native WebGPU, SwiftShader through local sandboxed Chromium, rendered through same-origin synthetic parent, first-frame receipt emitted. No GPU alternative.",
+    "firstFrames": [
+      {
+        "id": "dot-emp-resonance-r1",
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "canvasConnected": true,
+        "passes": 4,
+        "viewportWidth": 288,
+        "viewportHeight": 208,
+        "causeId": "magic_emp_resonance_fixture_1",
+        "frame": 3,
+        "age": 11,
+        "sameDevice": true
+      },
+      {
+        "id": "dot-emp-resonance-r2-rework",
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "canvasConnected": true,
+        "passes": 4,
+        "viewportWidth": 288,
+        "viewportHeight": 208,
+        "causeId": "magic_emp_resonance_fixture_1",
+        "frame": 3,
+        "age": 14.300000005960463,
+        "sameDevice": true
+      },
+      {
+        "id": "dot-emp-resonance-r3-rework",
+        "recorded": true,
+        "submitted": true,
+        "completed": true,
+        "canvasConnected": true,
+        "passes": 4,
+        "viewportWidth": 288,
+        "viewportHeight": 208,
+        "causeId": "magic_emp_resonance_fixture_1",
+        "frame": 3,
+        "age": 83.40000000596046,
+        "sameDevice": true
+      }
+    ],
+    "cycles": [
+      {
+        "id": "dot-emp-resonance-r1",
+        "presented": 59,
+        "outcome": "expired"
+      },
+      {
+        "id": "dot-emp-resonance-r2-rework",
+        "presented": 58,
+        "outcome": "expired"
+      },
+      {
+        "id": "dot-emp-resonance-r3-rework",
+        "presented": 55,
+        "outcome": "expired"
+      }
+    ],
+    "cleanup": [
+      {
+        "id": "dot-emp-resonance-r1",
+        "state": "disposed",
+        "gpu": null,
+        "active": [],
+        "audioVoices": 0,
+        "triangles": 0,
+        "staleAccepted": false
+      },
+      {
+        "id": "dot-emp-resonance-r2-rework",
+        "state": "disposed",
+        "gpu": null,
+        "active": [],
+        "audioVoices": 0,
+        "triangles": 0,
+        "staleAccepted": false
+      },
+      {
+        "id": "dot-emp-resonance-r3-rework",
+        "state": "disposed",
+        "gpu": null,
+        "active": [],
+        "audioVoices": 0,
+        "triangles": 0,
+        "staleAccepted": false
+      }
+    ],
+    "errors": [],
+    "metric": "largest absolute difference per RGB channel vs. 0ms >=18; 8-neighbour components ignore less than 9 px; positions in source-axis and perpendicular axes. Bright ridge by bandwise upper quartile of G-channel rise over idle.",
+    "comparisons": {
+      "r1": {
+        "dark": {
+          "175": {
+            "pixels": 326,
+            "components8": [
+              163,
+              163
+            ],
+            "axis18": [
+              -22.5,
+              22.5
+            ],
+            "crossAxis18": [
+              -18.0,
+              18.0
+            ],
+            "coreWidth18": 42.4,
+            "frontCrossAxisAbsPx": [
+              4,
+              4
+            ],
+            "clip": false
+          },
+          "315": {
+            "pixels": 94,
+            "components8": [
+              94
+            ],
+            "axis18": [
+              -3.5,
+              3.5
+            ],
+            "crossAxis18": [
+              -7.9,
+              7.9
+            ],
+            "coreWidth18": 7.0,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "390": {
+            "pixels": 207,
+            "components8": [
+              207
+            ],
+            "axis18": [
+              -4.5,
+              4.5
+            ],
+            "crossAxis18": [
+              -14.9,
+              14.9
+            ],
+            "coreWidth18": 8.9,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "465": {
+            "pixels": 622,
+            "components8": [
+              622
+            ],
+            "axis18": [
+              -7.3,
+              7.3
+            ],
+            "crossAxis18": [
+              -33.4,
+              33.4
+            ],
+            "coreWidth18": 13.3,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "550": {
+            "pixels": 1380,
+            "components8": [
+              1380
+            ],
+            "axis18": [
+              -10.9,
+              10.9
+            ],
+            "crossAxis18": [
+              -54.9,
+              54.9
+            ],
+            "coreWidth18": 18.1,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "650": {
+            "pixels": 1746,
+            "components8": [
+              1746
+            ],
+            "axis18": [
+              -12.3,
+              12.3
+            ],
+            "crossAxis18": [
+              -63.2,
+              63.2
+            ],
+            "coreWidth18": 19.1,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "740": {
+            "pixels": 1727,
+            "components8": [
+              1727
+            ],
+            "axis18": [
+              -12.3,
+              12.3
+            ],
+            "crossAxis18": [
+              -62.2,
+              62.0
+            ],
+            "coreWidth18": 19.1,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "1000": {
+            "pixels": 0,
+            "components8": []
+          }
+        },
+        "light": {
+          "175": {
+            "pixels": 168,
+            "components8": [
+              86,
+              82
+            ],
+            "axis18": [
+              -20.7,
+              20.7
+            ],
+            "crossAxis18": [
+              -12.1,
+              11.4
+            ],
+            "coreWidth18": 41.4,
+            "frontCrossAxisAbsPx": [
+              4,
+              2
+            ],
+            "clip": false
+          },
+          "315": {
+            "pixels": 50,
+            "components8": [
+              50
+            ],
+            "axis18": [
+              -2.5,
+              2.5
+            ],
+            "crossAxis18": [
+              -6.7,
+              6.7
+            ],
+            "coreWidth18": 5.1,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "390": {
+            "pixels": 115,
+            "components8": [
+              115
+            ],
+            "axis18": [
+              -3.5,
+              3.3
+            ],
+            "crossAxis18": [
+              -12.7,
+              12.7
+            ],
+            "coreWidth18": 6.8,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "465": {
+            "pixels": 346,
+            "components8": [
+              346
+            ],
+            "axis18": [
+              -5.4,
+              5.4
+            ],
+            "crossAxis18": [
+              -27.0,
+              26.8
+            ],
+            "coreWidth18": 9.4,
+            "frontCrossAxisAbsPx": [
+              14,
+              14
+            ],
+            "clip": false
+          },
+          "550": {
+            "pixels": 740,
+            "components8": [
+              740
+            ],
+            "axis18": [
+              -7.8,
+              7.6
+            ],
+            "crossAxis18": [
+              -46.2,
+              46.2
+            ],
+            "coreWidth18": 12.3,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "650": {
+            "pixels": 915,
+            "components8": [
+              915
+            ],
+            "axis18": [
+              -8.7,
+              8.7
+            ],
+            "crossAxis18": [
+              -54.5,
+              52.3
+            ],
+            "coreWidth18": 13.3,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "740": {
+            "pixels": 881,
+            "components8": [
+              881
+            ],
+            "axis18": [
+              -8.7,
+              8.5
+            ],
+            "crossAxis18": [
+              -52.3,
+              52.3
+            ],
+            "coreWidth18": 12.3,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "1000": {
+            "pixels": 0,
+            "components8": []
+          }
+        },
+        "reduced": {
+          "175": {
+            "pixels": 376,
+            "components8": [
+              189,
+              187
+            ],
+            "axis18": [
+              -32.3,
+              32.3
+            ],
+            "crossAxis18": [
+              -20.4,
+              20.4
+            ],
+            "coreWidth18": 58.9,
+            "frontCrossAxisAbsPx": [
+              4,
+              2
+            ],
+            "clip": false
+          },
+          "315": {
+            "pixels": 94,
+            "components8": [
+              94
+            ],
+            "axis18": [
+              -3.5,
+              3.5
+            ],
+            "crossAxis18": [
+              -7.9,
+              7.9
+            ],
+            "coreWidth18": 7.0,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "390": {
+            "pixels": 144,
+            "components8": [
+              144
+            ],
+            "axis18": [
+              -4.2,
+              4.2
+            ],
+            "crossAxis18": [
+              -10.8,
+              10.8
+            ],
+            "coreWidth18": 8.5,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "465": {
+            "pixels": 333,
+            "components8": [
+              333
+            ],
+            "axis18": [
+              -6.2,
+              6.2
+            ],
+            "crossAxis18": [
+              -20.0,
+              20.0
+            ],
+            "coreWidth18": 12.3,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "550": {
+            "pixels": 725,
+            "components8": [
+              725
+            ],
+            "axis18": [
+              -9.5,
+              9.5
+            ],
+            "crossAxis18": [
+              -31.2,
+              31.2
+            ],
+            "coreWidth18": 16.7,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "650": {
+            "pixels": 1136,
+            "components8": [
+              1136
+            ],
+            "axis18": [
+              -11.9,
+              11.9
+            ],
+            "crossAxis18": [
+              -41.4,
+              41.4
+            ],
+            "coreWidth18": 20.6,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "740": {
+            "pixels": 1168,
+            "components8": [
+              1168
+            ],
+            "axis18": [
+              -12.2,
+              12.2
+            ],
+            "crossAxis18": [
+              -42.6,
+              42.6
+            ],
+            "coreWidth18": 20.6,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "1000": {
+            "pixels": 0,
+            "components8": []
+          }
+        }
+      },
+      "r2-rework": {
+        "dark": {
+          "175": {
+            "pixels": 559,
+            "components8": [
+              280,
+              279
+            ],
+            "axis18": [
+              -27.8,
+              27.9
+            ],
+            "crossAxis18": [
+              -19.9,
+              19.9
+            ],
+            "coreWidth18": 53.4,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "315": {
+            "pixels": 126,
+            "components8": [
+              126
+            ],
+            "axis18": [
+              -4.3,
+              4.7
+            ],
+            "crossAxis18": [
+              -8.9,
+              8.9
+            ],
+            "coreWidth18": 9.0,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "390": {
+            "pixels": 843,
+            "components8": [
+              843
+            ],
+            "axis18": [
+              -13.4,
+              13.4
+            ],
+            "crossAxis18": [
+              -24.1,
+              23.2
+            ],
+            "coreWidth18": 26.9,
+            "frontCrossAxisAbsPx": [
+              10,
+              6
+            ],
+            "clip": false
+          },
+          "465": {
+            "pixels": 1901,
+            "components8": [
+              1901
+            ],
+            "axis18": [
+              -16.6,
+              16.6
+            ],
+            "crossAxis18": [
+              -42.6,
+              42.8
+            ],
+            "coreWidth18": 33.2,
+            "frontCrossAxisAbsPx": [
+              28,
+              28
+            ],
+            "clip": false
+          },
+          "550": {
+            "pixels": 2612,
+            "components8": [
+              2612
+            ],
+            "axis18": [
+              -16.6,
+              16.6
+            ],
+            "crossAxis18": [
+              -62.2,
+              61.2
+            ],
+            "coreWidth18": 33.2,
+            "frontCrossAxisAbsPx": [
+              44,
+              46
+            ],
+            "clip": false
+          },
+          "650": {
+            "pixels": 2819,
+            "components8": [
+              2819
+            ],
+            "axis18": [
+              -16.8,
+              16.8
+            ],
+            "crossAxis18": [
+              -67.3,
+              67.3
+            ],
+            "coreWidth18": 33.2,
+            "frontCrossAxisAbsPx": [
+              44,
+              44
+            ],
+            "clip": false
+          },
+          "740": {
+            "pixels": 2730,
+            "components8": [
+              2730
+            ],
+            "axis18": [
+              -16.3,
+              16.3
+            ],
+            "crossAxis18": [
+              -66.3,
+              66.3
+            ],
+            "coreWidth18": 32.7,
+            "frontCrossAxisAbsPx": [
+              46,
+              46
+            ],
+            "clip": false
+          },
+          "1000": {
+            "pixels": 0,
+            "components8": []
+          }
+        },
+        "light": {
+          "175": {
+            "pixels": 413,
+            "components8": [
+              208,
+              205
+            ],
+            "axis18": [
+              -27.1,
+              27.4
+            ],
+            "crossAxis18": [
+              -19.2,
+              18.9
+            ],
+            "coreWidth18": 51.7,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "315": {
+            "pixels": 86,
+            "components8": [
+              86
+            ],
+            "axis18": [
+              -3.8,
+              3.8
+            ],
+            "crossAxis18": [
+              -7.6,
+              7.6
+            ],
+            "coreWidth18": 7.5,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "390": {
+            "pixels": 729,
+            "components8": [
+              729
+            ],
+            "axis18": [
+              -12.0,
+              11.7
+            ],
+            "crossAxis18": [
+              -22.0,
+              22.2
+            ],
+            "coreWidth18": 23.5,
+            "frontCrossAxisAbsPx": [
+              6,
+              4
+            ],
+            "clip": false
+          },
+          "465": {
+            "pixels": 1649,
+            "components8": [
+              1649
+            ],
+            "axis18": [
+              -14.4,
+              13.9
+            ],
+            "crossAxis18": [
+              -40.4,
+              40.6
+            ],
+            "coreWidth18": 27.9,
+            "frontCrossAxisAbsPx": [
+              28,
+              28
+            ],
+            "clip": false
+          },
+          "550": {
+            "pixels": 2229,
+            "components8": [
+              2229
+            ],
+            "axis18": [
+              -14.1,
+              14.2
+            ],
+            "crossAxis18": [
+              -57.9,
+              59.1
+            ],
+            "coreWidth18": 28.1,
+            "frontCrossAxisAbsPx": [
+              44,
+              42
+            ],
+            "clip": false
+          },
+          "650": {
+            "pixels": 2401,
+            "components8": [
+              2401
+            ],
+            "axis18": [
+              -14.4,
+              14.2
+            ],
+            "crossAxis18": [
+              -64.2,
+              64.2
+            ],
+            "coreWidth18": 28.1,
+            "frontCrossAxisAbsPx": [
+              46,
+              46
+            ],
+            "clip": false
+          },
+          "740": {
+            "pixels": 2329,
+            "components8": [
+              2329
+            ],
+            "axis18": [
+              -14.1,
+              13.9
+            ],
+            "crossAxis18": [
+              -62.9,
+              63.2
+            ],
+            "coreWidth18": 27.4,
+            "frontCrossAxisAbsPx": [
+              42,
+              46
+            ],
+            "clip": false
+          },
+          "1000": {
+            "pixels": 0,
+            "components8": []
+          }
+        },
+        "reduced": {
+          "175": {
+            "pixels": 602,
+            "components8": [
+              303,
+              299
+            ],
+            "axis18": [
+              -20.8,
+              20.7
+            ],
+            "crossAxis18": [
+              -19.6,
+              19.6
+            ],
+            "coreWidth18": 40.8,
+            "frontCrossAxisAbsPx": [
+              4,
+              4
+            ],
+            "clip": false
+          },
+          "315": {
+            "pixels": 89,
+            "components8": [
+              89
+            ],
+            "axis18": [
+              -3.8,
+              4.3
+            ],
+            "crossAxis18": [
+              -6.7,
+              6.7
+            ],
+            "coreWidth18": 8.0,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "390": {
+            "pixels": 428,
+            "components8": [
+              428
+            ],
+            "axis18": [
+              -10.8,
+              10.8
+            ],
+            "crossAxis18": [
+              -14.9,
+              14.9
+            ],
+            "coreWidth18": 21.5,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "465": {
+            "pixels": 919,
+            "components8": [
+              919
+            ],
+            "axis18": [
+              -13.7,
+              13.7
+            ],
+            "crossAxis18": [
+              -25.1,
+              24.4
+            ],
+            "coreWidth18": 26.9,
+            "frontCrossAxisAbsPx": [
+              12,
+              12
+            ],
+            "clip": false
+          },
+          "550": {
+            "pixels": 1291,
+            "components8": [
+              1291
+            ],
+            "axis18": [
+              -13.2,
+              13.2
+            ],
+            "crossAxis18": [
+              -36.5,
+              36.5
+            ],
+            "coreWidth18": 26.4,
+            "frontCrossAxisAbsPx": [
+              24,
+              24
+            ],
+            "clip": false
+          },
+          "650": {
+            "pixels": 1529,
+            "components8": [
+              1529
+            ],
+            "axis18": [
+              -13.4,
+              13.4
+            ],
+            "crossAxis18": [
+              -44.7,
+              44.7
+            ],
+            "coreWidth18": 26.9,
+            "frontCrossAxisAbsPx": [
+              28,
+              30
+            ],
+            "clip": false
+          },
+          "740": {
+            "pixels": 1474,
+            "components8": [
+              1474
+            ],
+            "axis18": [
+              -13.2,
+              13.2
+            ],
+            "crossAxis18": [
+              -44.7,
+              44.7
+            ],
+            "coreWidth18": 26.4,
+            "frontCrossAxisAbsPx": [
+              28,
+              32
+            ],
+            "clip": false
+          },
+          "1000": {
+            "pixels": 0,
+            "components8": []
+          }
+        }
+      },
+      "r3-rework": {
+        "dark": {
+          "175": {
+            "pixels": 396,
+            "components8": [
+              197,
+              197
+            ],
+            "axis18": [
+              -40.9,
+              40.9
+            ],
+            "crossAxis18": [
+              -16.3,
+              16.3
+            ],
+            "coreWidth18": 81.3,
+            "frontCrossAxisAbsPx": [
+              10,
+              10
+            ],
+            "clip": false
+          },
+          "315": {
+            "pixels": 215,
+            "components8": [
+              215
+            ],
+            "axis18": [
+              -6.9,
+              6.9
+            ],
+            "crossAxis18": [
+              -9.6,
+              9.6
+            ],
+            "coreWidth18": 13.8,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "390": {
+            "pixels": 585,
+            "components8": [
+              585
+            ],
+            "axis18": [
+              -9.0,
+              9.1
+            ],
+            "crossAxis18": [
+              -21.5,
+              21.5
+            ],
+            "coreWidth18": 17.4,
+            "frontCrossAxisAbsPx": [
+              8,
+              6
+            ],
+            "clip": false
+          },
+          "465": {
+            "pixels": 1055,
+            "components8": [
+              1055
+            ],
+            "axis18": [
+              -10.5,
+              10.5
+            ],
+            "crossAxis18": [
+              -41.1,
+              41.1
+            ],
+            "coreWidth18": 14.8,
+            "frontCrossAxisAbsPx": [
+              22,
+              22
+            ],
+            "clip": false
+          },
+          "550": {
+            "pixels": 1549,
+            "components8": [
+              1549
+            ],
+            "axis18": [
+              -11.1,
+              11.3
+            ],
+            "crossAxis18": [
+              -62.5,
+              62.2
+            ],
+            "coreWidth18": 14.8,
+            "frontCrossAxisAbsPx": [
+              42,
+              42
+            ],
+            "clip": false
+          },
+          "650": {
+            "pixels": 1858,
+            "components8": [
+              1858
+            ],
+            "axis18": [
+              -10.9,
+              11.1
+            ],
+            "crossAxis18": [
+              -74.6,
+              74.6
+            ],
+            "coreWidth18": 14.7,
+            "frontCrossAxisAbsPx": [
+              60,
+              58
+            ],
+            "clip": false
+          },
+          "740": {
+            "pixels": 1813,
+            "components8": [
+              1813
+            ],
+            "axis18": [
+              -10.9,
+              11.1
+            ],
+            "crossAxis18": [
+              -74.8,
+              74.8
+            ],
+            "coreWidth18": 14.7,
+            "frontCrossAxisAbsPx": [
+              66,
+              66
+            ],
+            "clip": false
+          },
+          "1000": {
+            "pixels": 0,
+            "components8": []
+          }
+        },
+        "light": {
+          "175": {
+            "pixels": 236,
+            "components8": [
+              118,
+              118
+            ],
+            "axis18": [
+              -40.2,
+              40.2
+            ],
+            "crossAxis18": [
+              -15.3,
+              15.3
+            ],
+            "coreWidth18": 80.3,
+            "frontCrossAxisAbsPx": [
+              10,
+              10
+            ],
+            "clip": false
+          },
+          "315": {
+            "pixels": 134,
+            "components8": [
+              134
+            ],
+            "axis18": [
+              -5.0,
+              5.0
+            ],
+            "crossAxis18": [
+              -7.6,
+              7.6
+            ],
+            "coreWidth18": 9.9,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "390": {
+            "pixels": 474,
+            "components8": [
+              474
+            ],
+            "axis18": [
+              -7.4,
+              7.4
+            ],
+            "crossAxis18": [
+              -21.0,
+              21.0
+            ],
+            "coreWidth18": 14.7,
+            "frontCrossAxisAbsPx": [
+              6,
+              6
+            ],
+            "clip": false
+          },
+          "465": {
+            "pixels": 880,
+            "components8": [
+              880
+            ],
+            "axis18": [
+              -8.7,
+              8.7
+            ],
+            "crossAxis18": [
+              -39.9,
+              39.7
+            ],
+            "coreWidth18": 14.5,
+            "frontCrossAxisAbsPx": [
+              20,
+              20
+            ],
+            "clip": false
+          },
+          "550": {
+            "pixels": 1317,
+            "components8": [
+              1317
+            ],
+            "axis18": [
+              -9.7,
+              9.7
+            ],
+            "crossAxis18": [
+              -60.3,
+              60.3
+            ],
+            "coreWidth18": 14.7,
+            "frontCrossAxisAbsPx": [
+              40,
+              40
+            ],
+            "clip": false
+          },
+          "650": {
+            "pixels": 1572,
+            "components8": [
+              1572
+            ],
+            "axis18": [
+              -10.4,
+              10.4
+            ],
+            "crossAxis18": [
+              -72.6,
+              72.4
+            ],
+            "coreWidth18": 14.7,
+            "frontCrossAxisAbsPx": [
+              60,
+              60
+            ],
+            "clip": false
+          },
+          "740": {
+            "pixels": 1573,
+            "components8": [
+              1573
+            ],
+            "axis18": [
+              -10.4,
+              10.4
+            ],
+            "crossAxis18": [
+              -73.6,
+              73.6
+            ],
+            "coreWidth18": 14.7,
+            "frontCrossAxisAbsPx": [
+              66,
+              66
+            ],
+            "clip": false
+          },
+          "1000": {
+            "pixels": 0,
+            "components8": []
+          }
+        },
+        "reduced": {
+          "175": {
+            "pixels": 342,
+            "components8": [
+              170,
+              170
+            ],
+            "axis18": [
+              -27.8,
+              27.8
+            ],
+            "crossAxis18": [
+              -17.0,
+              17.0
+            ],
+            "coreWidth18": 55.6,
+            "frontCrossAxisAbsPx": [
+              10,
+              10
+            ],
+            "clip": false
+          },
+          "315": {
+            "pixels": 170,
+            "components8": [
+              170
+            ],
+            "axis18": [
+              -6.2,
+              6.2
+            ],
+            "crossAxis18": [
+              -8.1,
+              8.1
+            ],
+            "coreWidth18": 12.3,
+            "frontCrossAxisAbsPx": [
+              2,
+              2
+            ],
+            "clip": false
+          },
+          "390": {
+            "pixels": 386,
+            "components8": [
+              386
+            ],
+            "axis18": [
+              -8.1,
+              8.3
+            ],
+            "crossAxis18": [
+              -15.2,
+              15.2
+            ],
+            "coreWidth18": 16.4,
+            "frontCrossAxisAbsPx": [
+              4,
+              4
+            ],
+            "clip": false
+          },
+          "465": {
+            "pixels": 629,
+            "components8": [
+              629
+            ],
+            "axis18": [
+              -9.3,
+              9.3
+            ],
+            "crossAxis18": [
+              -25.8,
+              25.6
+            ],
+            "coreWidth18": 14.7,
+            "frontCrossAxisAbsPx": [
+              16,
+              16
+            ],
+            "clip": false
+          },
+          "550": {
+            "pixels": 919,
+            "components8": [
+              919
+            ],
+            "axis18": [
+              -9.7,
+              9.7
+            ],
+            "crossAxis18": [
+              -39.4,
+              39.4
+            ],
+            "coreWidth18": 14.7,
+            "frontCrossAxisAbsPx": [
+              28,
+              28
+            ],
+            "clip": false
+          },
+          "650": {
+            "pixels": 1146,
+            "components8": [
+              1146
+            ],
+            "axis18": [
+              -10.0,
+              10.2
+            ],
+            "crossAxis18": [
+              -50.8,
+              50.8
+            ],
+            "coreWidth18": 14.7,
+            "frontCrossAxisAbsPx": [
+              42,
+              42
+            ],
+            "clip": false
+          },
+          "740": {
+            "pixels": 1143,
+            "components8": [
+              1143
+            ],
+            "axis18": [
+              -10.2,
+              10.2
+            ],
+            "crossAxis18": [
+              -53.0,
+              53.0
+            ],
+            "coreWidth18": 14.7,
+            "frontCrossAxisAbsPx": [
+              44,
+              44
+            ],
+            "clip": false
+          },
+          "1000": {
+            "pixels": 0,
+            "components8": []
+          }
+        }
+      }
+    },
+    "verified": [
+      "capped support with two distinct components at 175ms then one through 550–650ms in dark/light/reduced",
+      "one connected band propagates in both directions perpendicular to the event axis",
+      "luminance ridge in candidate moves to both band tips, not two detached cells",
+      "healthy charted lifetime, no edge clipping, full pixel equality 0ms vs 1000ms",
+      "stale event refused, muted, complete readiness receipt and resources cleared on dispose"
+    ],
+    "candidateFrameSHA256": {
+      "r3-rework-dark-0.png": "f8dd651001600e7f6a212d529bf2bf515159577eca32868d3b7ea9b79ff916d1",
+      "r3-rework-dark-100.png": "4c8bb901806da6746c0e8fdc862f5d4c3820f154f5fc5e7a3f6601556350af41",
+      "r3-rework-dark-1000.png": "f8dd651001600e7f6a212d529bf2bf515159577eca32868d3b7ea9b79ff916d1",
+      "r3-rework-dark-175.png": "b99f2426cbc788ac5960b06f710306f1e237bc69db632c106687e155b9db2928",
+      "r3-rework-dark-245.png": "4e7d1d25b62665e083bda1833c66f23a82ee2d056395b855fd79328d9aea70ed",
+      "r3-rework-dark-315.png": "d8a9256c8eda50f9942bebbc99a3cfad08122a5dca811e93a2e98ab9999219cc",
+      "r3-rework-dark-390.png": "c28ac9fda1581c38eb4a8fd619ed28228fd8435d39f2aab97d18760f25c71a8e",
+      "r3-rework-dark-465.png": "93f668cc0816d9856122e76cb57b3fa33d19da31373f7e0264e29bedd66a1993",
+      "r3-rework-dark-550.png": "c24fcee6efae4ab3a5a5f98718d597a40dc82d3cf1859729d8fb4f25db3e0b5f",
+      "r3-rework-dark-650.png": "eec79e8c6a62ffcb3edce830a125e96543df9db2e687b66a895d2040130629ef",
+      "r3-rework-dark-740.png": "f2f7d8cddec1d9514d33f04c89ecc8d725178a52ec86027b6add5da303a7cdeb",
+      "r3-rework-dark-800.png": "7fa7c63e9209462851940e1f127874da14044a24cc73b2deee8109ffba867f0d",
+      "r3-rework-dark-930.png": "9f9c1d13da7e79852e061d86b94f3159d27fd26f7d22a9c72c7f02d061c06519",
+      "r3-rework-light-0.png": "e820e708594c050c84bd773d46042982043d6052d09b80dea78bb0bf350e547b",
+      "r3-rework-light-1000.png": "e820e708594c050c84bd773d46042982043d6052d09b80dea78bb0bf350e547b",
+      "r3-rework-light-175.png": "ecca778cc7276b9a5efd598fe17ff24ec9936afc2fc6cd0ea269fc3ffd7aea51",
+      "r3-rework-light-315.png": "2d138be059bd33988ee7ad1baa309a8d6b123b66480848384425f48bc65c458a",
+      "r3-rework-light-390.png": "89cbcd6272b8e92893800c3e69d1395b513167ea4e42a81902d42ffe43645e15",
+      "r3-rework-light-465.png": "b48c51b7c51fe2367b48fc7f385ef21ef3a80dace4c0cb6199143eed1033d017",
+      "r3-rework-light-550.png": "3467d4cb441f9bf14dff7a855628b926bfb4c5faf7cfd2decfcf8cebd3a28ac9",
+      "r3-rework-light-650.png": "1601466cff5e01dc568aec7fa28a6922d0d4d6f9d21a8034a43b8fb95dc3aa5b",
+      "r3-rework-light-740.png": "7c2b6dac2cffa77b86ea871df8a61f1a576c8faa0f75268e51d31278730f876c",
+      "r3-rework-light-800.png": "3b5f94a9f0a89fccba6d0c1a3c5cba429868a67fe9d4825663827cd8c4912f46",
+      "r3-rework-reduced-0.png": "f8dd651001600e7f6a212d529bf2bf515159577eca32868d3b7ea9b79ff916d1",
+      "r3-rework-reduced-100.png": "98c315c20e5b35117a552490eea78086e8fed11d02648e172c48c0ebe0b236bd",
+      "r3-rework-reduced-1000.png": "f8dd651001600e7f6a212d529bf2bf515159577eca32868d3b7ea9b79ff916d1",
+      "r3-rework-reduced-175.png": "36b2d3542c6b0d8c6163d698ee3489015dcf65c4f89f794f6c7cf857cdd7fd5b",
+      "r3-rework-reduced-245.png": "0be268efe08a1e3b2ba4c36f467b6ea0e2149b881ab2a1447072a0e8ff1f55d7",
+      "r3-rework-reduced-315.png": "2c3e06e8af2aaa3036f48b0fdae712f884bca5a6ed975af85ffea2418ff2424f",
+      "r3-rework-reduced-390.png": "878b2ced9c8a015ecaa2b5b90e6ff4a4ea95b35b6f18f361721002efb53e1613",
+      "r3-rework-reduced-465.png": "2aa316dc0f45ca26290c06656132a9bbcda3a558af249e94e2c0a93101b983f6",
+      "r3-rework-reduced-550.png": "d20c7955f1262aed7f13ad0cf39106fef6621177a9278c084141165f2e02e888",
+      "r3-rework-reduced-650.png": "9549b6d418cd3359bae90d33514cf9e79269f00c3d2f4ac5f16ca8f7a4838e0f",
+      "r3-rework-reduced-740.png": "b85ba11ed761ee7f4ea8c2c0d056f6578a48c248d6abe43c1127017202ba3698",
+      "r3-rework-reduced-800.png": "1d8d7783234091aa6772d9f05ee7c76ded1c8cb12825b2903a190e6fad01e615",
+      "r3-rework-reduced-930.png": "010a32164f08ef776946eb189304b173921465690a0e8fecea0fd6a513e146e1"
+    },
+    "contactSheetSHA256": "e5058f34a49f21eb68b9d68b2573857923e4e716a500bf626c0bb9b183777a8f"
+  },
+  "visualDelta": "Curved approach, then a thin undivided warm ribbon with an amber front travelling from midpoint to both ends: in dark its bright ridge moves 8/6 to 60/58px at 390/650ms. R2 rework is a broad swelling band, not this thin S-curve with a travelling wavefront.",
+  "notVerified": [
+    "hosted parent selector and hosted renderer",
+    "hardware / Safari / iPad",
+    "speaker perception",
+    "game playback or integration",
+    "user adoption"
+  ]
+}
