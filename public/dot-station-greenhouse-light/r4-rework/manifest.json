@@ -1,0 +1,50 @@
+{
+  "id": "dot-station-greenhouse-light-r4-rework",
+  "author": "dot",
+  "label": "ひだまりの気流",
+  "edition": 4,
+  "editionLimit": null,
+  "baseline": "dot-station-greenhouse-light-r1",
+  "comparators": [
+    "dot-station-greenhouse-light-r1",
+    "dot-station-greenhouse-light-r2-rework",
+    "dot-station-greenhouse-light-r3-rework"
+  ],
+  "scene": {
+    "map": "station",
+    "room": "greenhouse",
+    "worldXYWH": [
+      80,
+      2400,
+      970,
+      900
+    ]
+  },
+  "authority": {
+    "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "fixtureFiles": {
+    "/assets/generated/field-aurelia-corridor-objects-v318.webp": "1d1618121e269801abe037f32ab873eb18394c7b6f4fbcffdb169dec55fec34f",
+    "/assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp": "4020d7d553c1df03eb30a8a344e6b9d598c77b1135be09a0169c1c5daae13ae5"
+  },
+  "baseShellSha256": {
+    "index.html": "623456b244743ba02007e39b1ab338c426630c1eed7994c20cee950ef7563455",
+    "effect.mjs": "625b14a3a1d510d4280392e0e80304268b0f33bce1d389360fb5d95f1bbc6b20"
+  },
+  "files": {
+    "index.html": "84b14017eab8a7529e3ee99db19f2ff7d103dad316c0c1e5d7452e0d5ac32f59",
+    "effect.mjs": "bdd9a71cc4d5353f632c5e611dafa0abec2229eb2df2158293ca627583c2e080",
+    "DESIGN.md": "8286cf55293abb3420285b41c2437ecf752257a432774c350b3ac2e832b6a13f",
+    "EVIDENCE.json": "322d35f382e4a0353548f9fd80dcb2ec65a22b99e78ac39e96a95a2be69172bb"
+  },
+  "design": {
+    "source": "同じ西窓から差し込む、芯と半影を持つ幅のある暖かな斜光。",
+    "transport": "日向で温まる局所の空気層が光を横切り、光の中で大小の浮遊微粒子もその流れに沿って軌道を変える。",
+    "receiver": "既存の石床に補助的な弱い光を返す。背景の熱による歪みは使わない。",
+    "boundary": "実マップを背景とするのはギャラリーの例外。素材、形状、判定は不変。",
+    "audio": "R1の既存任意音声のみ、初期OFF。"
+  },
+  "gameIntegration": "not-integrated",
+  "adoption": "not-adopted"
+}

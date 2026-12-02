@@ -1,0 +1,381 @@
+{
+  "id": "dot-station-greenhouse-light-r4-rework",
+  "creator": "dot",
+  "kind": "software-webgpu-standalone",
+  "scope": "現行R1・修正R2/R3と同じ場面で、通常再生、明示再生、OFF、固定時刻と斜光・粒子・気流の独立確認。",
+  "method": {
+    "renderer": "Chromium headless shell + SwiftShader、localhost。静止比較は背景二枚のデコード・初回合成後。バックバッファ620×520・撮影シーン610×510。",
+    "comparison": "同じ背景二枚、配置、ビューポート、ブラウザ、音声オフ。R1～R4を2.7秒に固定。",
+    "time": "通常再生で最短1.5秒おいた2フレーム、一時停止、低減静止→明示再生、OFF→ONからの復元。",
+    "delta": "境界3pxを除いた最大RGBチャネル絶対差。px8とは8/255以上の差がある画素で、fpsや粒子の個数ではない。",
+    "isolation": "診断用のレスポンス限定で粒子、幅のある斜光、暖かな横流れを切り分けた。粒子だけの像でも暖気の影響を描画上で確認。診断用改変は公開ソースに含めない。"
+  },
+  "checks": {
+    "sameMap": "実マップ画像二枚のSHA256とCSS配置は共通。R1/R4のOFF画像は完全一致。三つの西窓光の入口、基準軸、初期幅は同一。",
+    "shaft": "西窓から入る暖かな芯を幅のある斜光として目視確認。思い切り暖気層のみを強くして斜光が弱くなる初案を避け、下の光の主張を上げた。",
+    "warmDraft": "輪郭の近い層と丸い層は斜光範囲の内側を横切り、全画面の霧を作らない。層を外す確認像でも光の方向と粒子は残る。",
+    "particles": "個別の粒子の時間変化を確認。流れを外した比較像との差で、気流が粒の軌道へ反映されることを確認。",
+    "control": "自動WebGPU再生、低減の静止、ヘッダーの明示再生、ON/OFFの復元、テクスチャ失敗時の簡易背景上の動き。音は初期OFF・R1の既存音のみ。"
+  },
+  "measurements": {
+    "mode": "standalone textured WebGPU, SwiftShader (not hardware/game/real gallery parent)",
+    "autoReceipt": {
+      "ready": {
+        "versionId": "dot-station-greenhouse-light-r4-rework",
+        "firstFrame": {
+          "recorded": true,
+          "submitted": true,
+          "completed": true,
+          "validationCompleted": true,
+          "canvasConnected": true,
+          "passes": 1,
+          "width": 620,
+          "height": 520,
+          "submissionId": 1,
+          "ageMsAtSubmission": 0
+        },
+        "adapter": null
+      },
+      "metadata": {
+        "schema": "dva-gallery-startup/v1",
+        "token": null,
+        "attemptEpoch": 0,
+        "versionId": "dot-station-greenhouse-light-r4-rework",
+        "sequence": 5,
+        "status": "ready",
+        "stage": "playing",
+        "firstFrame": {
+          "recorded": true,
+          "submitted": true,
+          "completed": true,
+          "validationCompleted": true,
+          "canvasConnected": true,
+          "passes": 1,
+          "width": 620,
+          "height": 520,
+          "submissionId": 1,
+          "ageMsAtSubmission": 0
+        }
+      },
+      "errors": null,
+      "button": true
+    },
+    "autoDelta": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 38472,
+      "px4": 16879,
+      "px8": 10114,
+      "px16": 4279,
+      "px32": 844,
+      "bounds8": [
+        83,
+        82,
+        382,
+        384
+      ]
+    },
+    "pauseDelta": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 0,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "onOff": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 107089,
+      "px4": 96393,
+      "px8": 89620,
+      "px16": 81435,
+      "px32": 68376,
+      "bounds8": [
+        30,
+        41,
+        432,
+        424
+      ]
+    },
+    "restore": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 0,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "reduced": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 0,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "reducedExplicitPlayback": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 36410,
+      "px4": 12143,
+      "px8": 4486,
+      "px16": 1030,
+      "px32": 235,
+      "bounds8": [
+        81,
+        77,
+        397,
+        386
+      ]
+    },
+    "samePhaseVsR1": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 109428,
+      "px4": 96699,
+      "px8": 85618,
+      "px16": 71782,
+      "px32": 54438,
+      "bounds8": [
+        30,
+        43,
+        461,
+        445
+      ]
+    },
+    "samePhaseVsR2": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 111662,
+      "px4": 94859,
+      "px8": 82264,
+      "px16": 64290,
+      "px32": 40288,
+      "bounds8": [
+        33,
+        41,
+        429,
+        424
+      ]
+    },
+    "samePhaseVsR3": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 105524,
+      "px4": 82861,
+      "px8": 60980,
+      "px16": 39958,
+      "px32": 22147,
+      "bounds8": [
+        41,
+        48,
+        429,
+        422
+      ]
+    },
+    "r1offVsR4off": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 0,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "qaAblationVisibleMotes": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 2041,
+      "px4": 672,
+      "px8": 395,
+      "px16": 222,
+      "px32": 117,
+      "bounds8": [
+        106,
+        77,
+        397,
+        369
+      ]
+    },
+    "qaAblationShaftsVsOff": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 107082,
+      "px4": 96388,
+      "px8": 89593,
+      "px16": 81422,
+      "px32": 68352,
+      "bounds8": [
+        30,
+        41,
+        432,
+        424
+      ]
+    },
+    "qaAblationMotesVsOff": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 1456,
+      "px4": 663,
+      "px8": 393,
+      "px16": 243,
+      "px32": 162,
+      "bounds8": [
+        107,
+        77,
+        397,
+        369
+      ]
+    },
+    "qaAblationMoteMotion": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 2988,
+      "px4": 1328,
+      "px8": 814,
+      "px16": 488,
+      "px32": 303,
+      "bounds8": [
+        84,
+        77,
+        397,
+        388
+      ]
+    },
+    "qaMoteDraftCoupling": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 755,
+      "px4": 342,
+      "px8": 215,
+      "px16": 138,
+      "px32": 90,
+      "bounds8": [
+        135,
+        112,
+        314,
+        351
+      ]
+    },
+    "qaAblationDraftVsFinished": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 35266,
+      "px4": 22347,
+      "px8": 17400,
+      "px16": 9615,
+      "px32": 2214,
+      "bounds8": [
+        127,
+        99,
+        316,
+        340
+      ]
+    },
+    "fallbackTemporal": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 37256,
+      "px4": 18428,
+      "px8": 11786,
+      "px16": 4928,
+      "px32": 591,
+      "bounds8": [
+        93,
+        76,
+        396,
+        381
+      ]
+    },
+    "pageErrors": [],
+    "ok": true
+  },
+  "sourceSha256": {
+    "index.html": "84b14017eab8a7529e3ee99db19f2ff7d103dad316c0c1e5d7452e0d5ac32f59",
+    "effect.mjs": "bdd9a71cc4d5353f632c5e611dafa0abec2229eb2df2158293ca627583c2e080",
+    "DESIGN.md": "8286cf55293abb3420285b41c2437ecf752257a432774c350b3ac2e832b6a13f"
+  },
+  "comparatorsSha256": {
+    "R1": {
+      "index.html": "623456b244743ba02007e39b1ab338c426630c1eed7994c20cee950ef7563455",
+      "effect.mjs": "625b14a3a1d510d4280392e0e80304268b0f33bce1d389360fb5d95f1bbc6b20"
+    },
+    "R2Rework": {
+      "index.html": "c8e72cfc4e215153b76b494588889f171ad1eaddf81a2bb48c35072bb708a47c",
+      "effect.mjs": "4349984158f4a1eaf788600540acc2f6a9278bee76200ddec16251b0731cddcf"
+    },
+    "R3Rework": {
+      "index.html": "bca989193885a5872c283bbf9d6c007758568fde0b47e3e9ed95e70d5e9d588e",
+      "effect.mjs": "6e4a5fb580eeeac104bad0776a6c8f3327909adc115384fe8a6206df925b379c"
+    }
+  },
+  "frameDigests": {
+    "auto-a": "f7d56893dfa502b05b05cc8a306240607d55404581fd634ddea4ea2ec3aaa7a7",
+    "auto-b": "aec4684c5382569a761a433d95c0e5a0df1cf35439d805788d2cbf0bb8b61708",
+    "explicit": "ebd52ed4cf5560076550297630125c1ea33590bb8635547b82e52154d4893e57",
+    "fallback-a": "f5c894e3536ed932977ca4f9d5f22f4de92b5a302f04b627b015acd72bda681d",
+    "fallback-b": "34dd5d6fedb741a0e40f58fe99a06a05215799d47a0e0225b0bff3a22a64423a",
+    "off": "6e25833c50b8dbc9d018eb565aae46ccc797ce9c479e6434c339971ed9398cb4",
+    "paused-a": "898d18e80cddf23e5f51fe29635b9542b17ccb2db56bc60281846fd779608f96",
+    "paused-b": "898d18e80cddf23e5f51fe29635b9542b17ccb2db56bc60281846fd779608f96",
+    "qa-motes-no-current": "87f3fecdae1da428f8f093c421707654d94f247cac18ad548dde1ffe8df18e01",
+    "qa-motes-t2.7": "2d2e51348a36ac9377a56baf8b2e68894eeca92e002383f8b4768f9bb97804e6",
+    "qa-motes-t4.2": "b98656cd150685f754652c34fbd602ea833e6fd2e5ab27778b780b81ec5a2a7e",
+    "qa-no-current": "590461de8068d5fe7831348f035f00ef0175b075e2bb69d09ef1ab2141b9f0bf",
+    "qa-shafts-only": "b1fbe2385ed7df9d8e27b50dedada1242113834206b3b18b2c85d57a52c75cd1",
+    "r1-fixed": "e98b699335317454e3a5b448456e945c4fc16a13450f765f68a6ce5121d6bbba",
+    "r1-off": "6e25833c50b8dbc9d018eb565aae46ccc797ce9c479e6434c339971ed9398cb4",
+    "r2-fixed": "4b57d472b2d8728a67a6cf9e98409a06071a08735d70a1b42159b8d241a8e7f9",
+    "r3-fixed": "f6a886db163d4f8c63be867ad5bd41d8254b87695206246b015696c47b615844",
+    "r4-fixed": "6dfca3a2dcda29617062df54fbfee315b7b1933a9ab6fe2a8a6b42a885769ed9",
+    "reduced-b": "6dfca3a2dcda29617062df54fbfee315b7b1933a9ab6fe2a8a6b42a885769ed9",
+    "reduced": "6dfca3a2dcda29617062df54fbfee315b7b1933a9ab6fe2a8a6b42a885769ed9",
+    "restored": "898d18e80cddf23e5f51fe29635b9542b17ccb2db56bc60281846fd779608f96"
+  },
+  "limitations": [
+    "これはローカルのギャラリー子ページ。公開URL、親ページの版選択、利用者実機、ゲームは検証対象外。",
+    "物理シミュレーション、動作fps、採用、実ゲームへの組み込みは証明しない。"
+  ]
+}
