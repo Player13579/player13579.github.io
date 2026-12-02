@@ -1,0 +1,75 @@
+{
+  "schema": "dva-pennant-inline/v1",
+  "groupId": "match-opening-pennant-astra62",
+  "versionId": "match-opening-pennant-astra62-r4",
+  "title": "初回バトルフェーズ開始 R4",
+  "creativeAuthor": "GPT-6.2-Sol",
+  "creatorModelId": "gpt-6.2-sol",
+  "creativeExecution": "Codex chat, high",
+  "creativeRouting": "Astra Responses reported credit_balance_exhausted and produced no output. Used the existing instruction for direct creation after credit exhaustion.",
+  "creativeEdition": 4,
+  "creativeEditionLimit": 5,
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "entry": "gallery.html",
+  "originalStandalone": "index.html",
+  "lifetimeMs": 1270,
+  "uniformBytes": 32,
+  "fixture": "opening",
+  "source": {
+    "creativeRoot": "match-opening-pennant-astra62-r1",
+    "previousEdition": "match-opening-pennant-astra62-r3",
+    "rootWgslSha256": "3ca90eacc067c22ea8e5a79c508fa249100691b560465c1c0673628881e5a77f",
+    "previousWgslSha256": "2a73d5acffa97d767c0b600b60d2ee96bdb6684ee6a7a5cc2206a201ec901027",
+    "basis": {
+      "repository": "Player13579/B",
+      "ref": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+      "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+    }
+  },
+  "design": {
+    "retained": "固定の短い支柱と真鍮の飾り、淡いセージ色に藍の帯が一本ある旗、固定された旗竿側と垂れた自由端、展開後の減衰する布の波、静かな背景への消失を保持。本人の現在の通常試合で初回の開始確定時だけ発動し、会議後の再開や準備時間終了に反応しない。",
+    "changeHypothesis": "布の波が支柱側から自由端に到達するのと同じ時相で、開いた折り目に一時的な光の山を与える。旗面・近傍・支柱は同じ布片の開きと透過光を使う。藍の染め目は暗さと色相を保つ。光の伝わり方の改善は実時間比較で判定する。",
+    "comparison": "R1/R3/R4を同じ表示寸法・DPR・通常速度・初回開始条件で再生し、支柱側と自由端への到達順、旗面の受光と藍帯の見え方、整定・減光を比較。動きを抑えた設定、対象外条件、既存490ms留め音の聴感は別々に確認する。"
+  },
+  "files": [
+    {
+      "path": "effect.wgsl",
+      "sha256": "3ebd8da1776ba3d9b96aa6a186dd822d9632c89b88c12f8092e839c79596ff9c",
+      "bytes": 5737
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "sha256": "e864ee08b67e4f114b33ad42b1a0d744ea45cd6d0710b33a8386eeee10c9d625",
+      "bytes": 17790
+    },
+    {
+      "path": "gallery-effect.mjs",
+      "sha256": "ad0b0b5ebb774a8fc9a8e976458f0974facf6c8feea8dcf1c7258ab25a86a196",
+      "bytes": 372
+    },
+    {
+      "path": "gallery.html",
+      "sha256": "69de3d1efad92bff655cdcab5979e1dc04545b34e64dc9312c162351e54585de",
+      "bytes": 1363
+    },
+    {
+      "path": "opening.mjs",
+      "sha256": "8a78b6e13ded16c8a398333b24f778f4daf8d6741fb7d8695bff880418c97380",
+      "bytes": 2307
+    },
+    {
+      "path": "index.html",
+      "sha256": "1cca3d5e2d01fde1167742a06fde9c96bfadea2eb732c3f8518e6e66d53a1427",
+      "bytes": 1927
+    },
+    {
+      "path": "preview.mjs",
+      "sha256": "dc1af229991377f8e140c3d1414c9a1323ea32f84113a5f02b2aae6d7313562b",
+      "bytes": 7791
+    }
+  ]
+}
