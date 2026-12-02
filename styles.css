@@ -14725,3 +14725,10 @@ html.game-open.dva-ipad-installed-game > body.game-open {
 html.game-open.dva-ipad-installed-game > body.game-open.dva-full-canvas #gameApp.app-shell {
   height: 100% !important;
 }
+
+/* Keep the one-page panel clear of the mounted command row on fine-pointer landscape viewports. */
+@media (pointer: fine) and (orientation: landscape) and (min-width: 701px) and (min-height: 501px) {
+  body.game-open.dva-full-canvas.dva-match-ui-open.dva-unified-panel-active:has(#tabletPanel:not([hidden]) #tabletQuickActions:not([hidden])):not(:has(#meetingPanel:not([hidden]))) #matchPanelContentSlot:not([hidden]) {
+    margin-block-end: 86px;
+  }
+}
