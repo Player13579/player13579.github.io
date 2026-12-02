@@ -1,0 +1,83 @@
+{
+  "schema": "dva-emergency-meeting-inline/v1",
+  "groupId": "emergency-meeting-convened-astra62",
+  "versionId": "emergency-meeting-convened-astra62-r3",
+  "title": "緊急会議の開催 R3",
+  "creativeEdition": 3,
+  "creativeEditionLimit": 5,
+  "creativeAuthor": "GPT-6.2-Astra",
+  "creatorModelId": "gpt-6.2-astra",
+  "creativeAuthorModelReturned": "gpt-6.2-astra",
+  "creativeAuthorReasoningEffort": "high",
+  "creativeExecution": "OpenAI Responses API",
+  "creativeInputSha256": "fa2d69fc715c08c821a75255b7014e64537c1ad2412b4ef9d51fd5ec802a9716",
+  "source": {
+    "publicBase": "7981a4ad15788a14603113b3e735fdd6c5bcd806",
+    "creativeRoot": "emergency-meeting-convened-astra62-r1",
+    "previousEdition": "emergency-meeting-convened-astra62-r2",
+    "rootShaderSha256": "a6685561b5ba8375df5fb4ca60886d56d217a9764cea767dfb5ba2ea67a89871",
+    "previousShaderSha256": "78b8e9554b4fdec768cc8c7f19d5bf6b1bc2d6a9936916da1f1ca85be126fa45",
+    "basisRepository": "Player13579/B",
+    "basisCommit": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+    "basisBaseBlob": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "basisExtensionBlob": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "design": {
+    "designJa": "「緊急会議の開催」／emergency-meeting-convened-astra62-r3。左の内縁を一度打ち、そこで生じた小さな蜜色の明部が、裾では横に広がり、肩から頂部では面の向きに沿って持ち上がるよう設計した。先に通る明るい帯と、その後に残る鈍い琥珀色の面を分けた。R2の全面増光を強めるのではなく、実寸・自然速でも「どこを打ったために、どの面が次に明るくなったか」を追いやすくするのが今回の仮説。",
+    "retainedJa": "R1の固定軸受、吊り下げた真鍮の鐘、暗い楕円開口、舌の接近・単打・減衰反動、少し遅れて揺れる鐘体を継承した。投影、外形、静止時の舌先、真鍮の基調はR2と同じ。口幅は既存の投影で68.4ローカル単位（公称約68 CSS px）。舌の支点だけを外板の裏で調整した。195 msの球中心は鐘座標で (−24.7, 55.5)、半径6.8なので、球の左端が内楕円の左端 (−31.5, 55.5) に一致する。接近中の水平変位は単調増加し、反動の振幅は接触値未満になる。reducedでは鐘体角度のみ通常の27%とし、この接点を変えない。1140 msで静止し、1170 msで失効する。カメラは固定。明示的な emergencyMeetingStarted、phase=meeting、未処理のmeetingIdという既存ゲート、ホスト、未採用状態は変更しない。版文字列の配線以外にホスト変更は不要。音声改訂なし。既存の非調和4モードが195 msに一度だけ入る。",
+    "causalOpticsJa": "表示光の起点は舌が届く左内縁そのもの。接触前には増光を評価しない。接触後は、正面に見える経度と口からの高さで各点の到達時刻を決める。同じ波頭でも、外に開いた裾、丸い肩、上向きの頂部では法線が異なるため、幅のある反射明部の強さが異なる。右端へ進むほど縁の寄与を減らし、周回や二度目の閃光を作らない。後続の面応答は波頭より長く残す。開口・軸・球を合成した後の可視寄与だけを滲みの入力とし、輪郭のすぐ外側の背景に限って5×5の有限核で広げる。暗い口や舌の前には滲みを重ねない。これは打撃の因果を示すUI表示演出であり、実物の真鍮が打撃で可視光を放つというモデルではない。",
+    "comparisonJa": "R2とR3を同じviewport・DPR・fixture・表示サイズ（公称68 CSS pxの口幅）で、まず自然速で一巡ずつ比較する。0–194 ms：舌だけが左へ近づき、光が先行しないか。195 ms：左内縁の接触と一度の発音が一つの出来事に感じられるか。196–310 ms：舌が離れても最初の明部は舌について行かず、打った縁から裾へ移るか。310–485 ms：明部の幅と傾きが変わり、反対側がもう一度打たれたように見えないか。485–635 ms：縁のアクセントが消える一方、肩から頂部の丸みと輪郭外の短い滲みが読めるか。635–1139 ms：淡い面応答と減衰する揺れを最後まで追い、総じて白い鐘に見えないか。1140–1169 msと1170+ ms：静止姿勢・色・背景をidleと比較する。reducedでも同じ条件で接点と開口を比較する。195 msの幾何は時刻固定でも照合できるが、それで自然速の判読性を代用しない。既知のR1/R2観察は鐘・口・舌と再生・停止・再再生までで、旧版の品質不良を示すものではない。R3のコンパイル、実機表示、聴感、改善の成否は未確認。"
+  },
+  "entry": "gallery.html",
+  "originalStandalone": "index.html",
+  "lifetimeMs": 1170,
+  "uniformBytes": 32,
+  "fixture": "emergencyMeetingStarted",
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "audioDesign": "R2 gate and PCM synthesis retained byte-for-byte after version export.",
+  "thresholds": {
+    "contactMs": 195,
+    "expiresMs": 1170,
+    "nominalLipCssPx": 68.4
+  },
+  "files": [
+    {
+      "path": "announcement.mjs",
+      "bytes": 1407,
+      "sha256": "2af7a991cbafee9b547d36a66b57fcacce20c932e128fa9d1898d199ec6b4dd4"
+    },
+    {
+      "path": "effect.wgsl",
+      "bytes": 7876,
+      "sha256": "ac9b0f63a6208860f12f5ce42e2fac939cefe1f5278571573cf2704b6a3b35bc"
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "bytes": 17797,
+      "sha256": "806af533bd0467b591749260ecb920c73b8c858d396fece0024079732d3edc77"
+    },
+    {
+      "path": "gallery-effect.mjs",
+      "bytes": 637,
+      "sha256": "2cee6961f727ed3aeeb5a25d769589a788212bf947964799c9c1d39d7c17152d"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 1368,
+      "sha256": "e1a2f866b42aa3cff2f330b45795481f3c6de91034e4665bd1d2d2df2a306422"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1494,
+      "sha256": "15a113132461e46eb71bb80a635cfb972efd724f31ca2c5ee0750de38274f82e"
+    },
+    {
+      "path": "preview.mjs",
+      "bytes": 7630,
+      "sha256": "867729200b636e54ee901d14a8a8cf173674a9e55be5384b7d97cae676317d0d"
+    }
+  ]
+}
