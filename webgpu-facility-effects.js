@@ -208,9 +208,25 @@ fn inside(point: vec2f) -> bool {
       }
       const resolved = commands.map(command => command.kind === 'material' ? textureFor(command.image) : null);
       const buffers = [], batches = [];
+      let materials = [];
+      function flushMaterials() {
+        if (!materials.length) return;
+        const run = materials;
+        materials = [];
+        frame.add({ target, label: 'world:facility-effects:material', encode(pass, context) {
+          if (context.device !== device || context.width !== viewport.pixelWidth ||
+              context.height !== viewport.pixelHeight || context.format !== format) {
+            throw new Error('Facility pass target/device mismatch');
+          }
+          for (const { material, group } of run) {
+            pass.setPipeline(material); pass.setBindGroup(0, group); pass.draw(6);
+          }
+        } });
+      }
       frame.stage('world:facility-effects');
       try {
         commands.forEach((command, index) => {
+          if (command.kind !== 'material') flushMaterials();
           if (command.kind === 'rect') frame.rect(target, { x: command.x, y: command.y,
             w: command.w, h: command.h, color: command.color, mode: 'additive' });
           else if (command.kind === 'arc') batches.push(shapes.enqueue(frame, {
@@ -234,15 +250,10 @@ fn inside(point: vec2f) -> bool {
               { binding: 1, resource: resolved[index].createView() },
               { binding: 2, resource: sampler }
             ] });
-            frame.add({ target, label: 'world:facility-effects:material', encode(pass, context) {
-              if (context.device !== device || context.width !== viewport.pixelWidth ||
-                  context.height !== viewport.pixelHeight || context.format !== format) {
-                throw new Error('Facility pass target/device mismatch');
-              }
-              pass.setPipeline(material); pass.setBindGroup(0, group); pass.draw(6);
-            } });
+            materials.push({ material, group });
           }
         });
+        flushMaterials();
       } catch (error) {
         buffers.forEach(buffer => buffer.destroy());
         batches.forEach(batch => batch.destroy());
