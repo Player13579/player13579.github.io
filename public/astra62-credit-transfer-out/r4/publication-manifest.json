@@ -1,0 +1,68 @@
+{
+  "schema": "dva-gallery-manual-candidate/v1",
+  "title": "クレジット譲渡成立・送り手側 R4",
+  "groupId": "credit-transfer-out-astra62",
+  "versionId": "credit-transfer-out-astra62-r4",
+  "creatorModelId": "gpt-6.2-sol",
+  "creatorDisplayName": "GPT-6.2-Sol",
+  "creativeEdition": 4,
+  "creativeEditionLimit": 5,
+  "entry": "index.html",
+  "path": "/public/astra62-credit-transfer-out/r4/index.html",
+  "adoption": "unknown",
+  "userAdopted": false,
+  "qualityStatus": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "source": {
+    "creativeExecution": "Codex direct after authorized OpenAI Responses API credit exhaustion",
+    "creatorModelId": "gpt-6.2-sol",
+    "createdAtUTC": "2026-12-02T11:49:13+00:00",
+    "creativeRoot": "credit-transfer-out-astra62-r1",
+    "previousEdition": "credit-transfer-out-astra62-r3",
+    "creativeShaderSha256": "e396617b8888fedd8e5b48ee8714032845c40541dca8cf88bc9999bb94b2a2c0",
+    "rootShaderSha256": "573ddfe51cc79699b2ba8b5bb94d3dd5121f38b9a540f375c6c909a958b8cd97",
+    "previousShaderSha256": "5353e29e14fe49f6f87e61a109b1f70b8c3db15a16e2f768479561da5bfd9e89",
+    "basis": {
+      "repository": "Player13579/B",
+      "ref": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+      "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+    }
+  },
+  "productionMeaning": {
+    "repo": "Player13579/player13579.github.io",
+    "commit": "3282f678c978d4142ed4e7c065fb41e2149ead92",
+    "path": "offline-server-main.js",
+    "blob": "7d2fe14c98638049bf3d5b79dcaba137394d7d00",
+    "function": "transferOwnedResource L12190–12240 (credit branch L12200 and outgoing event L12215); separate donateCredits L8503.",
+    "meaning": "Sender debit and grantCredits to the recipient precede the transfer-out event with variant credits. Its raw event does not carry the amount or before/after balance. No amount, balance, counterparty, world position or receiver action is needed to depict the receipt.",
+    "scope": "One synthetic current, successful owner-correlated sender receipt, kind transfer-out and variant credits. Item sends, credits received, donation, unsuccessful, foreign, stale or duplicate notifications are excluded. The projection is only a gallery fixture. This does not wire producer, serializer, or shared receiving effects."
+  },
+  "design": {
+    "visual_ja": "銅面の押し型と一組の C・外向き矢印を同じ幅関係にした。離型で露出した凹みに沿う下側の銅縁と、手前のガラス棒に面する台帳の紙・真鍮面に暖色の照りが残る。発光源は接触後に点灯する同じ棒で、少ない動きでも同じ押印と照りを出す。",
+    "phases_ja": "105–465 msで降下。465–483 msで一度だけ型を押し、670–1005 msで離型。接触時に点いた横の棒からの光が近い紙面と真鍮面に届き、型が上がるとCと矢印の縁が見える。1410–1750 msで台帳が消え、1800 msで再生が終了する。既存の押印音と離型音を使用する。",
+    "comparison_ja": "R3実画面の途中で確認されたCと矢印、温色の横棒と基部の照りを維持する。同じ大きさで、R4では型が離れた後に刻印の輪郭と台帳面に届く照りの関係が読みやすくなるかを比較する。通常速度での品質は未審査。"
+  },
+  "files": {
+    "index.html": {
+      "bytes": 1974,
+      "sha256": "d4311252767871886d9d53075a066d02669817fa27d94fddd5e812634e218053",
+      "gitBlob": "972134ee4801daadc60f8c4c9c2813f94d4cf114"
+    },
+    "preview.mjs": {
+      "bytes": 7798,
+      "sha256": "ad4b59dd80f766c513d43e434422f5ee0247108329aec326fb3408cc6cbaa39a",
+      "gitBlob": "2ef5ddef41c2bcf1f3f7658f64d4372f8b3fc383"
+    },
+    "credit.mjs": {
+      "bytes": 1342,
+      "sha256": "5b8179b9bce7b2e0f89f15e064a50d7bacdbcf498d95a85ac43f6e838bf54b34",
+      "gitBlob": "901539b07b037fdc63826b21e6050c99a5bbc2e9"
+    },
+    "effect.wgsl": {
+      "bytes": 7748,
+      "sha256": "e396617b8888fedd8e5b48ee8714032845c40541dca8cf88bc9999bb94b2a2c0",
+      "gitBlob": "6cfa6ebd2768f0473b2dd5187f9eac96e14a97d9"
+    }
+  }
+}
