@@ -1,0 +1,38 @@
+{
+  "id": "dot-station-greenhouse-light-r2",
+  "author": "dot",
+  "edition": 2,
+  "editionLimit": 5,
+  "scene": {
+    "map": "station",
+    "room": "greenhouse",
+    "worldXYWH": [
+      80,
+      2400,
+      970,
+      900
+    ]
+  },
+  "authority": {
+    "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "files": {
+    "index.html": "7c3cff8061ad8adf45018d64a574117cfe55864a2ccffc59d74d38d7c2f14dcc",
+    "effect.mjs": "83673b1e1402e85b1b6d7da49dc84e79d786b44b87fbc2c76ead8de62d57055c",
+    "DESIGN.md": "d0675fc1ffa964009663e01aeb04bf2448dc0fa4f4c57eb6192dbb6ad846d52f",
+    "EVIDENCE.json": "9632421eebd5a6503662f8e6afea9900fe6a301025b0c1d6d3147d929af334e9"
+  },
+  "fixtureFiles": {
+    "/assets/generated/field-aurelia-corridor-objects-v318.webp": "1d1618121e269801abe037f32ab873eb18394c7b6f4fbcffdb169dec55fec34f",
+    "/assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp": "4020d7d553c1df03eb30a8a344e6b9d598c77b1135be09a0169c1c5daae13ae5"
+  },
+  "design": {
+    "source": "西ガラス３開口の投影と床の受光。R1の空中光束と粒子を、石床に流れる窓桟と葉影に置換。",
+    "time": "葉影の連続的な揺れ。低減モーション時は代表位相、明示OFFで無出力。",
+    "boundary": "同じ温室プレビューの世界座標・設備遮蔽を維持。",
+    "brightness": "光が受け手へ届き減衰し、窓の局所ソフトネスだけを追加。背景別補正なし。",
+    "audio": "マップ環境効果のため無音。"
+  },
+  "gameIntegration": "not-integrated"
+}

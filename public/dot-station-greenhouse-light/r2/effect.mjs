@@ -1,0 +1,140 @@
+export const versionId = 'dot-station-greenhouse-light-r2';
+export const shader = /* wgsl */`
+struct Scene { time: f32, enabled: f32, reduced: f32, unused: f32 };
+@group(0) @binding(0) var<uniform> scene:Scene;
+@vertex fn vertex(@builtin(vertex_index) i:u32) -> @builtin(position) vec4f {
+ let triangle=array(vec2f(-1,-1),vec2f(3,-1),vec2f(-1,3));
+ return vec4f(triangle[i],0,1);
+}
+fn box(p:vec2f,lo:vec2f,hi:vec2f,f:f32)->f32 {
+ let inside=min(p-lo,hi-p);
+ return smoothstep(0,f,min(inside.x,inside.y));
+}
+fn leaf(xy:vec2f, a:f32, size:vec2f, feather:f32)->f32 {
+ let p=vec2f(dot(xy,vec2f(cos(a),sin(a))),dot(xy,vec2f(-sin(a),cos(a))))/size;
+ let form=abs(p.x)+abs(p.y)*.28+p.y*p.y*.61;
+ return 1.-smoothstep(1.-feather,1.+feather,form);
+}
+fn transmission(p:vec2f,origin:vec2f,t:f32, lane:f32)->vec3f {
+ let axis=normalize(vec2f(.97,.25)); let normal=vec2f(-axis.y,axis.x);
+ let r=p-origin; let u=dot(r,axis);let v=dot(r,normal);
+ let w=26.+max(u,0.)*.055; let edge=abs(v)/w;
+ let sunlight=smoothstep(-3.,14.,u)*(1.-smoothstep(365.,540.,u))
+   *(1.-smoothstep(.80,1.02,edge))*exp(-max(0.,u)*.00175);
+ let drift=sin(t*.62+lane*.94+u*.009)*11.+sin(t*.26+lane)*5.;
+ let x=(u+drift*.6)*.023; let tile=floor(x);
+ let rel=vec2f((fract(x)-.5)*43.,v-drift);
+ let skew=sin(tile*1.7+lane)*20.;
+ let feather=.11+clamp(u/520.,0.,1.)*.23;
+ let shadeA=leaf(rel-vec2f(-9.,skew+9.),.65+sin(t*.68+tile)*.23,vec2f(12.,6.6),feather);
+ let shadeB=leaf(rel-vec2f(9.,skew-5.),-.90+sin(t*.47+tile)*.22,vec2f(12.,6.8),feather);
+ let shade=max(shadeA,shadeB);
+ let beamSplit=smoothstep(1.4,4.6+max(0.,u)*.012,abs(v-4.));
+ let realLight=sunlight*mix(.22,1.,beamSplit)*mix(.23,1.,1.-shade);
+ let nearSky=sunlight*(1.-smoothstep(9.,112.,u))*.18;
+ let aperture=(1.-smoothstep(0.,1.,length(vec2f(u/34.,v/(w+9.)))))*.077;
+ return vec3f(realLight,nearSky,aperture);
+}
+@fragment fn fragment(@builtin(position) f:vec4f)->@location(0) vec4f {
+ if(scene.enabled<.5){return vec4f(0);}
+ let p=f.xy;
+ let t=select(scene.time,2.7,scene.reduced>.5);
+ let lit=transmission(p,vec2f(43,288),t,0.)+transmission(p,vec2f(36,375),t,1.)
+         +transmission(p,vec2f(41,463),t,2.);
+ let floorMask=max(box(p,vec2f(104,341),vec2f(891,470),10.),
+   box(p,vec2f(407,125),vec2f(498,800),10.));
+ let protect=1.-max(box(p,vec2f(111,449),vec2f(404,591),4.),
+   box(p,vec2f(491,361),vec2f(876,492),4.));
+ let diffuse=lit.x*floorMask*protect*.48;
+ let scattered=lit.y*.64;
+ let localSoftness=lit.z*protect;
+ let finalAlpha=clamp(diffuse+scattered+localSoftness,0.,.82);
+ let warm=vec3f(1.,.86,.53)*diffuse+vec3f(.91,.94,.71)*scattered+
+   vec3f(1.,.96,.80)*localSoftness;
+ return vec4f(min(warm,vec3f(finalAlpha)),finalAlpha);
+}
+`;
+
+const ui=typeof document==='undefined'?null:{
+ canvas:document.querySelector('canvas'),status:document.getElementById('status'),
+ toggle:document.getElementById('toggle')
+};
+if(ui){start().catch(e=>{ ui.status.textContent='描画エラー: '+e.message; window.__greenhouseError=e.message;});}
+async function start(){
+ const q=new URLSearchParams(location.search); const token=q.get('galleryStartupToken');
+ const epoch=Number(q.get('galleryAttemptEpoch'));
+ const id=q.get('galleryVersionId'); let seq=0,dead=false,metadata=null;
+ const identity=token&&id===versionId&&Number.isSafeInteger(epoch)&&epoch>0&&parent!==window;
+ const message=(status,stage,extra={})=>{
+  const data={schema:'dva-gallery-startup/v1',token,attemptEpoch:epoch,versionId,sequence:++seq,status,stage,...extra};
+  metadata=data; if(identity)parent.postMessage(data,location.origin);
+ };
+ window.__dvaGalleryStartupSnapshot=()=>metadata;
+ let parked=false,restart=()=>{};
+ let raf=0,s=0,device=null, ctx=null, effect=q.get('effect')!=='off';
+ const safeTime=()=>{const x=Number(q.get('hold'));return q.has('hold')&&Number.isFinite(x)?Math.max(0,Math.min(120,x)):null;};
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const cleanup=()=>{
+  if(dead)return;dead=true;cancelAnimationFrame(raf);ctx?.unconfigure();device?.destroy();
+ };
+ addEventListener('pagehide',event=>{
+  if(!event.persisted){cleanup();return;}
+  parked=true;cancelAnimationFrame(raf);
+ });
+ addEventListener('pageshow',event=>{
+  if(!event.persisted||dead||!parked)return;
+  parked=false;restart();
+ });
+ window.addEventListener('message',event=>{
+  const data=event.data;
+  if(!identity||event.source!==parent||event.origin!==location.origin||data?.schema!=='dva-gallery-startup/v1'||data.token!==token||data.versionId!==versionId||data.attemptEpoch!==epoch||data.action!=='retire')return;
+  cleanup();message('cancelled','playing',{action:'retired'});
+ });
+ try{
+  message('pending','adapter');
+  if(!navigator.gpu)throw Error('WebGPU を利用できません');
+  const adapter=await navigator.gpu.requestAdapter();
+  if(!adapter||dead)throw Error('WebGPU アダプターがありません');
+  message('pending','device');device=await adapter.requestDevice();if(dead){device.destroy();return;}
+  device.lost.then(info=>{if(!dead){dead=true;cancelAnimationFrame(raf);message('error','playing',{code:'DEVICE_LOST',message:info.message});ui.status.textContent='描画を停止しました';}});
+  message('pending','pipelines');
+  const format=navigator.gpu.getPreferredCanvasFormat();
+  ctx=ui.canvas.getContext('webgpu');if(!ctx)throw Error('WebGPUキャンバスを開けません');
+  ctx.configure({device,format,alphaMode:'premultiplied'});
+  const module=device.createShaderModule({code:shader});
+  const bad=(await module.getCompilationInfo()).messages.filter(m=>m.type==='error');
+  if(bad.length)throw Error(bad.map(m=>m.message).join(' / '));
+  const pipeline=await device.createRenderPipelineAsync({layout:'auto',vertex:{module,entryPoint:'vertex'},
+   fragment:{module,entryPoint:'fragment',targets:[{format}]},primitive:{topology:'triangle-list'}});
+  const input=device.createBuffer({size:16,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
+  const bind=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:input}}]});
+  const fixture=[...document.querySelectorAll('#scene img')];
+  await Promise.all(fixture.map(i=>i.decode()));
+  if(fixture[0].naturalWidth!==4800||fixture[0].naturalHeight!==3400||fixture[1].naturalWidth!==372||fixture[1].naturalHeight!==647)throw Error('温室マップ寸法が一致しません');
+  if(dead)return;
+  const t0=performance.now(), u=new Float32Array(4);
+  const draw=(now)=>{
+   const t=safeTime()??Math.max(0,(now-t0)/1000);
+   u.set([t,effect?1:0,motion.matches?1:0,0]);device.queue.writeBuffer(input,0,u);
+   const enc=device.createCommandEncoder();
+   const pass=enc.beginRenderPass({colorAttachments:[{view:ctx.getCurrentTexture().createView(),loadOp:'clear',storeOp:'store',clearValue:[0,0,0,0]}]});
+   pass.setPipeline(pipeline);pass.setBindGroup(0,bind);pass.draw(3);pass.end();device.queue.submit([enc.finish()]);
+   return {t,submissionId:++s};
+  };
+  message('pending','first-frame');
+  device.pushErrorScope('validation');
+  const proof=draw(performance.now());
+  await device.queue.onSubmittedWorkDone();
+  const drawError=await device.popErrorScope();if(drawError)throw Error(drawError.message);
+  if(dead)return;
+  const firstFrame={recorded:true,submitted:true,completed:true,validationCompleted:true,canvasConnected:ui.canvas.isConnected,passes:1,viewportWidth:ui.canvas.width,viewportHeight:ui.canvas.height,submissionId:proof.submissionId,ageMsAtSubmission:proof.t*1000};
+  window.__greenhouseReady={versionId,firstFrame,adapter:adapter.info?.description||null};
+  message('ready','playing',{firstFrame});
+  ui.status.textContent='WebGPU 描画中 · 石床をわたる葉影';
+  const visibleFrame=(now)=>{if(dead||parked||document.hidden)return;draw(now);if(safeTime()===null&&!motion.matches)raf=requestAnimationFrame(visibleFrame);};
+  restart=()=>{cancelAnimationFrame(raf);if(!dead&&!parked&&!document.hidden)raf=requestAnimationFrame(visibleFrame);};
+  restart();motion.addEventListener('change',restart);
+  document.addEventListener('visibilitychange',()=>{restart();});
+  ui.toggle.addEventListener('click',()=>{effect=!effect;ui.toggle.textContent=effect?'環境E オン':'環境E オフ';ui.toggle.setAttribute('aria-pressed',String(effect));restart();});
+ }catch(e){if(!dead){message('error','pipelines',{code:'START_FAILED',message:e.message});cleanup();}throw e;}
+}
