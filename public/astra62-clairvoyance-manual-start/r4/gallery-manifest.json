@@ -1,0 +1,86 @@
+{
+  "schema": "dva-gallery-embedded-package/v1",
+  "groupId": "clairvoyance-manual-start-astra62",
+  "versionId": "clairvoyance-manual-start-astra62-r4",
+  "creativeIdentity": "clairvoyance-manual-start-astra62-r4",
+  "creativeEdition": 4,
+  "creativeEditionLimit": 5,
+  "creativeAuthor": "GPT-6.2-Sol",
+  "creatorModelId": "gpt-6.2-sol",
+  "creativeExecution": "Direct Codex work under the standing authorization following confirmed Responses API credit exhaustion.",
+  "source": {
+    "creativeRoot": "clairvoyance-manual-start-astra62-r1",
+    "rootDesignSha256": "08c9fdb6addb6c7b0854d9347d32cc498180a0d8392f5c5c32e779ded66b937a",
+    "previousEdition": "clairvoyance-manual-start-astra62-r3",
+    "previousManifestSha256": "aca61a1455420ff4a681bfe3f51de57d4bd0fa7efb556462282a82980932db47",
+    "basis": {
+      "repository": "Player13579/B",
+      "ref": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+      "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+    }
+  },
+  "entry": "gallery.html",
+  "originalStandalone": "index.html",
+  "page": "gallery.html?embed=1&galleryAutoLoop=1&galleryVersionId=clairvoyance-manual-start-astra62-r4",
+  "protocol": "dva-gallery-startup/v1",
+  "standardFixture": "start",
+  "lifetimeMs": 1080,
+  "interCauseRestMs": 500,
+  "uniform": {
+    "bytes": 32,
+    "values": [
+      "width",
+      "height",
+      "ageMs",
+      "scale",
+      "reduced",
+      "live",
+      0,
+      0
+    ]
+  },
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "manualReview": false,
+  "automaticIframe": true,
+  "design": {
+    "continuity": "本人の手動OFF→ONが成立した時だけ、真鍮の六枚羽根が接線方向に開き、琥珀ガラスと中央のキャッチライトが現れ、暗い状態へ戻る。86 px外径、1080ms、515msの留め音と全PCMを継承。",
+    "changeHypothesis": "開口につれて固定外輪の内側の段が琥珀光を受ける。中央の留め点灯で内輪の受光を少し強め、動く羽根の反射と区別できるか比較する。中央芯、ハロー、羽根の輪郭はR3から継承する。",
+    "evidenceScope": "R3の単体撮影で閉じた六枚の真鍮羽根、開口後の琥珀色の光と周囲の暖色、再生終了を観察。R4は固定外輪の受光と動的な羽根反射の見分けやすさを比べる案。R3の反射不良や連続品質を断定しない。"
+  },
+  "files": [
+    {
+      "path": "effect.wgsl",
+      "sha256": "68384a68e968928303aeed6a73140f3e47272c767511791979eb8d43521e1167",
+      "bytes": 5602
+    },
+    {
+      "path": "activation.mjs",
+      "sha256": "460865d8dea987c136ea90c383ef2d3cd148dbd05e34e5543932e68883ee18b8",
+      "bytes": 1906
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "sha256": "e864ee08b67e4f114b33ad42b1a0d744ea45cd6d0710b33a8386eeee10c9d625",
+      "bytes": 17790
+    },
+    {
+      "path": "gallery.html",
+      "sha256": "3a70313523eaf88ab39a5867e2958023f0fcfc6c20205c6122fa5892598c5c7a",
+      "bytes": 1392
+    },
+    {
+      "path": "preview.mjs",
+      "sha256": "91ae531d50c9624710bd0acf8dd20474fbeda70234fac2a9a455be4984fab379",
+      "bytes": 7805
+    },
+    {
+      "path": "index.html",
+      "sha256": "6d500cde49a9a266efcfd52962aacf7a12b79fee922948c7819a51061081c3ef",
+      "bytes": 1967
+    }
+  ]
+}
