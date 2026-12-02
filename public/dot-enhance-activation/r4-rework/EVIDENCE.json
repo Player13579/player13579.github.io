@@ -1,0 +1,405 @@
+{
+  "schema": "dot-gallery-evidence/v2",
+  "version": "dot-enhance-activation-r4-rework",
+  "taskStartUtc": "2026-12-02T09:53:42Z",
+  "captureUtc": [
+    "2026-12-02T09:54:58.720Z",
+    "2026-12-02T09:55:08.352Z"
+  ],
+  "scope": "Exact R1, R3 and sealed local R4. Real Chromium/SwiftShader, actual pixels and same-origin real DOM replay. Not full published parent, hardware, Safari, or gameplay.",
+  "baseline": {
+    "r1PublicValidated": true,
+    "r1GitBlobs": {
+      "index.html": "21fbc16bfabb7993e37124ebf2def59b74396e01",
+      "host.mjs": "6f05266da1ace5ec22c9fc377f62f257e7951337",
+      "gpu.mjs": "eef3bba17aefba214900f3aa8f604f73b6e22f1d",
+      "effect.mjs": "bd2ed0f39219f5f258a4be91e96bfaabda5adc6c",
+      "plan.mjs": "2653f9217d31b87ed89a8dec8a1ad4051f3a8376",
+      "mesh.mjs": "472ad7b13064e453ada73fbdc9520a3b3360ceff",
+      "sfx.mjs": "977c8b8c0e23c496f460341a5cbfe1d159e27ee1",
+      "DESIGN.md": "23a6e7edac3468be85d72c6083b13afecac44868",
+      "MANIFEST.json": "0f7614211bd2968c20fbcde5429d3c9ede074a90"
+    },
+    "r3ConnectorManifestBlob": "b457bd015cf623d42607f0bb57163fc83cd0c263",
+    "exactReplaySourcesSHA256": {
+      "1/index.html": "24b97c07c331c011d0eb6b42ef457fb01e0c77feeea68a3eee221bcf4120ae20",
+      "1/host.mjs": "475f3f17d685e46667343f480882a2cfc877d38d8d84f890311800c64b625fc1",
+      "1/gpu.mjs": "102ada9a69708f385a882536e164432c35c2b945e1ce124003aead5d259f9f2d",
+      "1/effect.mjs": "a6d8d81cf69b4afed9f16dc4c079456f0816650673578bf5bb0bb88b408aeb6d",
+      "1/sfx.mjs": "50a526ddcfd494fd9d2530349226f256ad857576c9f116f75dc060ceec784ef9",
+      "1/mesh.mjs": "d39352e647963e1dbdcbe50b20dd7f42b28fbdc3747de5202543945798fa10fb",
+      "1/plan.mjs": "a5798f40f9e4272d2651222e5a17a8becacb34cca577b21a21b78ecb9fade1d7",
+      "3/index.html": "c981d607cfc82aa96e87c8bb3b1f5444182630a3182dcc4b48c1f557fd9fa778",
+      "3/host.mjs": "475f3f17d685e46667343f480882a2cfc877d38d8d84f890311800c64b625fc1",
+      "3/gpu.mjs": "102ada9a69708f385a882536e164432c35c2b945e1ce124003aead5d259f9f2d",
+      "3/effect.mjs": "5586730ea539c5a9ab1db193ec0b5f3b4cb1f54de6c4e3c5e9bb72c37a5310e9",
+      "3/sfx.mjs": "a1436d55cb0d68cf61783a0973f2386e9170a2bd695b8c1f3c3e595566ba6b06",
+      "3/mesh.mjs": "715b3cc328a258739a02e1a5283ec6800b5cc92e11936d493efe1e8c163ac7bd",
+      "3/plan.mjs": "3550490021ce1b676193af5ab173fd2a4bea1afce978e9be2eaceef9a789951a",
+      "4/index.html": "4dbf2524f3f0b22e43a709d860fca65ce78c0d64df750a267b1f1c46f0e4d62a",
+      "4/host.mjs": "475f3f17d685e46667343f480882a2cfc877d38d8d84f890311800c64b625fc1",
+      "4/gpu.mjs": "102ada9a69708f385a882536e164432c35c2b945e1ce124003aead5d259f9f2d",
+      "4/effect.mjs": "7f1618e0c4b976d06b29e8943f594e7a78ac6ffec24a7da3d2362253537f0d17",
+      "4/sfx.mjs": "a1436d55cb0d68cf61783a0973f2386e9170a2bd695b8c1f3c3e595566ba6b06",
+      "4/mesh.mjs": "73792b3d0b5d1852bc8e8a63f60dedd297980497f725a0bcdeedb28b44cf9b95",
+      "4/plan.mjs": "9d2356ca88e8b4944aa3b06f0e609b407a19641efd9e2952c61cd968f405a8cc"
+    }
+  },
+  "gpu": {
+    "adapter": {
+      "vendor": "google",
+      "architecture": "swiftshader",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": true
+    },
+    "shaders": [
+      {
+        "name": "geometry",
+        "bytes": 1828,
+        "sha256": "0c64495200b8982ffbcb9b2437f9f41710faf7d3a6054f3d2139a4488332f253",
+        "messages": []
+      },
+      {
+        "name": "optics",
+        "bytes": 2068,
+        "sha256": "6dc0ee316fe3b2057b6aa878354caa1a1da4c96e40bde84ef5ca0d0aede3f412",
+        "messages": []
+      }
+    ],
+    "capturesPerEdition": 52,
+    "projection": {
+      "H": 64,
+      "offscreen": [
+        128,
+        128
+      ],
+      "DPR": 1
+    },
+    "frameEndpointsEqualInactiveBothBackgroundsBothMotionOptions": true,
+    "actorAndGroundRegionsByteMatchInactiveAtAllMatchedTimes": true,
+    "increasingLeftAndRightLightRelativeToSameTimeReduced": {
+      "0": {
+        "160": [
+          62,
+          115
+        ],
+        "220": [
+          854,
+          576
+        ],
+        "280": [
+          1996,
+          1595
+        ],
+        "350": [
+          2955,
+          2942
+        ],
+        "410": [
+          3000,
+          3394
+        ],
+        "500": [
+          2908,
+          3238
+        ],
+        "850": [
+          0,
+          0
+        ]
+      },
+      "1": {
+        "160": [
+          22,
+          56
+        ],
+        "220": [
+          395,
+          248
+        ],
+        "280": [
+          941,
+          717
+        ],
+        "350": [
+          1393,
+          1340
+        ],
+        "410": [
+          1435,
+          1547
+        ],
+        "500": [
+          1413,
+          1493
+        ],
+        "850": [
+          0,
+          0
+        ]
+      }
+    },
+    "afterGoldUpperVsLowerLightRemainingRelativeToReduced500ms": {
+      "0": {
+        "500": [
+          2561,
+          2381
+        ],
+        "620": [
+          2456,
+          380
+        ],
+        "720": [
+          0,
+          0
+        ]
+      },
+      "1": {
+        "500": [
+          1215,
+          1076
+        ],
+        "620": [
+          1183,
+          196
+        ],
+        "720": [
+          0,
+          0
+        ]
+      }
+    },
+    "differenceOver8Channels": {
+      "0": {
+        "120": {
+          "vsR1": 141,
+          "vsR3": 54
+        },
+        "160": {
+          "vsR1": 142,
+          "vsR3": 71
+        },
+        "220": {
+          "vsR1": 154,
+          "vsR3": 113
+        },
+        "280": {
+          "vsR1": 177,
+          "vsR3": 139
+        },
+        "350": {
+          "vsR1": 203,
+          "vsR3": 166
+        },
+        "410": {
+          "vsR1": 235,
+          "vsR3": 200
+        },
+        "500": {
+          "vsR1": 230,
+          "vsR3": 222
+        },
+        "620": {
+          "vsR1": 192,
+          "vsR3": 153
+        },
+        "720": {
+          "vsR1": 110,
+          "vsR3": 94
+        },
+        "850": {
+          "vsR1": 94,
+          "vsR3": 58
+        }
+      },
+      "1": {
+        "120": {
+          "vsR1": 109,
+          "vsR3": 6
+        },
+        "160": {
+          "vsR1": 117,
+          "vsR3": 14
+        },
+        "220": {
+          "vsR1": 101,
+          "vsR3": 34
+        },
+        "280": {
+          "vsR1": 87,
+          "vsR3": 54
+        },
+        "350": {
+          "vsR1": 85,
+          "vsR3": 72
+        },
+        "410": {
+          "vsR1": 101,
+          "vsR3": 79
+        },
+        "500": {
+          "vsR1": 96,
+          "vsR3": 82
+        },
+        "620": {
+          "vsR1": 109,
+          "vsR3": 55
+        },
+        "720": {
+          "vsR1": 103,
+          "vsR3": 23
+        },
+        "850": {
+          "vsR1": 81,
+          "vsR3": 3
+        }
+      }
+    },
+    "goldCentroidAt500ms": [
+      63.44,
+      35.89
+    ]
+  },
+  "native": {
+    "sameOriginParentOriginalHost": true,
+    "viewport": [
+      320,
+      240
+    ],
+    "states": [
+      {
+        "edition": 1,
+        "ready": {
+          "type": "dva-gallery-startup",
+          "schema": "dva-gallery-startup/v1",
+          "token": "0123456789abcdef0123456789abcdef",
+          "startupToken": "0123456789abcdef0123456789abcdef",
+          "versionId": "dot-enhance-activation-r1",
+          "attemptEpoch": 1,
+          "sequence": 7,
+          "stage": "playing",
+          "status": "ready",
+          "firstFrame": {
+            "recorded": true,
+            "submitted": true,
+            "completed": true,
+            "canvasConnected": true,
+            "passes": 4,
+            "viewportWidth": 320,
+            "viewportHeight": 240,
+            "causeId": "magic_enhance_fixture_1",
+            "frame": 3,
+            "age": 13.599999988079077,
+            "sameDevice": true
+          },
+          "at": 162.80000001192093
+        },
+        "frames": 3
+      },
+      {
+        "edition": 3,
+        "ready": {
+          "type": "dva-gallery-startup",
+          "schema": "dva-gallery-startup/v1",
+          "token": "0123456789abcdef0123456789abcdef",
+          "startupToken": "0123456789abcdef0123456789abcdef",
+          "versionId": "dot-enhance-activation-r3-rework",
+          "attemptEpoch": 1,
+          "sequence": 7,
+          "stage": "playing",
+          "status": "ready",
+          "firstFrame": {
+            "recorded": true,
+            "submitted": true,
+            "completed": true,
+            "canvasConnected": true,
+            "passes": 4,
+            "viewportWidth": 320,
+            "viewportHeight": 240,
+            "causeId": "magic_enhance_fixture_1",
+            "frame": 3,
+            "age": 102.50000000298024,
+            "sameDevice": true
+          },
+          "at": 162.5
+        },
+        "frames": 3
+      },
+      {
+        "edition": 4,
+        "ready": {
+          "type": "dva-gallery-startup",
+          "schema": "dva-gallery-startup/v1",
+          "token": "0123456789abcdef0123456789abcdef",
+          "startupToken": "0123456789abcdef0123456789abcdef",
+          "versionId": "dot-enhance-activation-r4-rework",
+          "attemptEpoch": 1,
+          "sequence": 7,
+          "stage": "playing",
+          "status": "ready",
+          "firstFrame": {
+            "recorded": true,
+            "submitted": true,
+            "completed": true,
+            "canvasConnected": true,
+            "passes": 4,
+            "viewportWidth": 320,
+            "viewportHeight": 240,
+            "causeId": "magic_enhance_fixture_1",
+            "frame": 3,
+            "age": 5.299999999999997,
+            "sameDevice": true
+          },
+          "at": 139.20000000298023
+        },
+        "frames": 3
+      }
+    ],
+    "standaloneNormalAndReduced": [
+      {
+        "reduced": false,
+        "completedFrames": 38,
+        "audioStarts": 1,
+        "liveAfterExpiry": 0,
+        "leftoverVisible": false
+      },
+      {
+        "reduced": true,
+        "completedFrames": 37,
+        "audioStarts": 0,
+        "liveAfterExpiry": 0,
+        "leftoverVisible": false
+      }
+    ],
+    "errors": []
+  },
+  "cpu": {
+    "rejected": 17,
+    "stationaryFrameMeshes": 94,
+    "triangles": 528,
+    "growth": [
+      15,
+      28,
+      51,
+      77,
+      94,
+      101
+    ],
+    "drain": [
+      101,
+      86,
+      37,
+      8,
+      0
+    ],
+    "audioRates": 6,
+    "oneContact": true,
+    "noBodyOrGameChanges": true
+  },
+  "visualObservation": "Two fixed teal tracks fill at the same time from below rather than chasing in separate stages. Light remains along the track length long enough to see the joined solid turn, then the fixed gold receiver responds once and the remaining teal light retreats from the lower end.",
+  "soundListening": "SFX bytes inherited from R3; now one triggered/zero after expiry. Listening not independently accepted.",
+  "adoption": "unknown",
+  "mainGameIntegration": "not-connected",
+  "qualityAcceptance": "pending user review"
+}
