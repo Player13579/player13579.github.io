@@ -1,0 +1,66 @@
+{
+  "schema": "dva-astra-effect-package/v1",
+  "title": "投擲氷の着弾 · GPT-6.2-Sol R4",
+  "groupId": "quantum-ice-impact",
+  "versionId": "quantum-ice-impact-astra62-r4",
+  "creator": "GPT-6.2-Sol",
+  "creatorModelId": "gpt-6.2-sol",
+  "creatorDisplayName": "GPT-6.2-Sol",
+  "creativeEdition": 4,
+  "creativeEditionLimit": 5,
+  "adoption": "unknown",
+  "userAdopted": false,
+  "qualityStatus": "not-reviewed",
+  "qualityReviewStatus": "not-reviewed",
+  "qualityAccepted": false,
+  "wholeEffectQualityAccepted": false,
+  "technicalReplayStatus": "pending-public-verification",
+  "normalAudioListening": "not_run",
+  "safariReplayStatus": "unverified",
+  "gameIntegrationStatus": "not-connected",
+  "publicationEligible": true,
+  "publicationStatus": "published",
+  "entry": "index.html",
+  "adapterRevision": "ice-r4-startup-contract-r1",
+  "durationSeconds": 1.32,
+  "uniformBytes": 16,
+  "preservesPriorVersions": [
+    "quantum-ice-impact-astra62-r1",
+    "quantum-ice-impact-astra62-r2",
+    "quantum-ice-impact-astra62-r3"
+  ],
+  "source": {
+    "creativeExecution": "Codex direct after authorized OpenAI Responses API credit exhaustion",
+    "createdAtUTC": "2026-12-02T12:40:16+00:00",
+    "shaderSha256": "63206649ac38b4625257125fe3dda6df8030dfdad06590c3543480c2ccb0852e",
+    "preservedR1EffectSha256": "fb2b36e2d05f4928a5ee017e2a9cade4a1328a376dfc6804cbccc4568c17b383",
+    "preservedR2EffectSha256": "2ad008c4c8d0a150c0e8bf647b43373732c0b88cf9d9e65a41804bbc75a3bdbb",
+    "preservedR3EffectSha256": "6172a3dedb018b66e7987aee7262161399fceb8decbbf7b7878a9dada6853285",
+    "technicalHost": "R3 startup and retirement adapter, version-retarget; standalone verify cycle indicator shows only after an actual submitted and size-matching frame fence."
+  },
+  "design": {
+    "visual_ja": "三つの青緑の破片の面の向きに合わせ、近くの床に届く照りも向きを変える。跳ねた片の照りは柔らかく外側へ広がり、接地すると下辺近くへ狭まる。暗い接地影も各片の下に続く。",
+    "phases_ja": "48 msに分裂、338/388/498 msに個別に着地。既存の各片の位置・動き、1320 msの収束と効果音を維持し、床の照りだけを面の回転と床までの高さへ連動させる。",
+    "comparison_ja": "R3の三片・青い照り・暗い影の観察を基準に、R4では着地までにそれぞれの照りが追従し、影に沿って収まるかを同じ実寸で比較する。優劣と連続物理は未審査。"
+  },
+  "files": [
+    {
+      "route": "/public/astra-duo/ice-r4/index.html",
+      "bytes": 941,
+      "sha256": "626ce68a5bdbcf454c02097702c41f40cf07843dd6ea055d554b9bcbe35b8511",
+      "gitBlob": "f6e3ba9244a1f938026f9394a0c488c941c7d19d"
+    },
+    {
+      "route": "/public/astra-duo/ice-r4/gallery-adapter.mjs",
+      "bytes": 11451,
+      "sha256": "2425cc3aa7944cd06fc4050f264ee7d32258d26e55229bd921e9bf0426ebf91f",
+      "gitBlob": "dc9f2c4c44c02d42d3502da77478aabf205d1e2a"
+    },
+    {
+      "route": "/public/astra-duo/ice-r4/effect.mjs",
+      "bytes": 6492,
+      "sha256": "f072086dac5517577506afbd138f745531db15e67766a1e39c5d1e255718d90a",
+      "gitBlob": "cf7e864387ea2adc078ace1ac8a4f1b03012bc0c"
+    }
+  ]
+}
