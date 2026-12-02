@@ -1,0 +1,47 @@
+{
+  "schema": "dva-gallery-package/v1",
+  "groupId": "assassin-substitution-sol61",
+  "versionId": "substitution-sol61-r3",
+  "creativeEdition": 3,
+  "creativeEditionLimit": 5,
+  "entry": "index.html",
+  "route": "/public/sol61-substitution/r3/index.html",
+  "creativeAuthor": "GPT-6.2-Sol",
+  "creativeModelId": "gpt-6.2-sol",
+  "technicalAuthor": "GPT-6.2-Sol",
+  "adoption": "unknown",
+  "qualityStatus": "not-reviewed",
+  "technicalReplayStatus": "cpu-validated",
+  "files": {
+    "audio-host.mjs": "9cd7bdc99baa7dd67d2789847adebf92b321b59ae08f2672829a669a903b71e8",
+    "creative/DESIGN.json": "b465a8245960da059db9badf2be20aeacdb271f4bd52097a586031d93e31de8d",
+    "creative/contract.mjs": "1c1c63bc7348b89c2b303d6e7c64746880586c5723fbd78d5eb80a94d78344ab",
+    "creative/effect.wgsl": "fa0161e79c3c29fec02454b13e699617faf425041106e6d81d3e3c6ec4b1e9a1",
+    "creative/sfx.mjs": "c946bd55cb8f7a6c8c873b3cc5c348f6463358fa7fc701b5cfaa57aa57695c34",
+    "fixture-baseline.wgsl": "85de53a3fd85963fb158ec0b73a1ddf2bfa96cb51c05415643323948eb48affe",
+    "gallery-adapter.mjs": "40ff54d3851803f5d853164bce44422d93e513d5a86bbe1012c0b3aef5dbd654",
+    "gallery-protocol.mjs": "62a956d0cc5433fa6b1b9107ad90ef77bca60f75c99d5a954195340f196e9ee2",
+    "gpu-renderer.mjs": "1bf0d755958787f582c0f6bd18c66a38cad8f01a5b390a8bbbd60587ea87fc54",
+    "index.html": "378d2c6ae5d93879d8c49bfbd05fc0c30299d059a84204d203c2b899f4b8b774",
+    "runtime.mjs": "5f51ae443a63a3886276ed0f2e4039e87f11154d209fdee260a16e30d52d29a9",
+    "source-manifest.json": "77466e687e671be57c5c159cbdf2c77a461a171e61ea7336ef9ba3bdf58c6c0a",
+    "substitution-parent-adapter.mjs": "9fdc97e7e4cc35364a5e253151fa5d69cf8125cde8f9595cb7836bf2e0359b00",
+    "viewer-fixture.mjs": "0067a9d7384aeaa9051c4d5510105418292007b3d4cb91eeb3191efa1f3e6592"
+  },
+  "sourceManifest": {
+    "path": "source-manifest.json",
+    "sha256": "77466e687e671be57c5c159cbdf2c77a461a171e61ea7336ef9ba3bdf58c6c0a"
+  },
+  "protocol": {
+    "schema": "dva-gallery-startup/v1",
+    "versionId": "substitution-sol61-r3",
+    "parentAdapter": "substitution-parent-adapter.mjs",
+    "parentAdapterSha256": "9fdc97e7e4cc35364a5e253151fa5d69cf8125cde8f9595cb7836bf2e0359b00"
+  },
+  "verification": {
+    "nativeGpu": "not-run",
+    "parentGallery": "not-run",
+    "normalAudioListening": "not-run",
+    "gameIntegration": "not-connected"
+  }
+}
