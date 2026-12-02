@@ -1,0 +1,76 @@
+{
+  "schema": "dva-effect-gallery-publication-v1",
+  "id": "pair-route-violation-astra62-r4",
+  "groupId": "pair-route-violation-astra62",
+  "versionId": "pair-route-violation-astra62-r4",
+  "title": "ペア行動禁止違反の成立通知 R4",
+  "creativeEdition": 4,
+  "creativeEditionLimit": 5,
+  "creatorModelId": "gpt-6.2-sol",
+  "creator": "GPT-6.2-Sol",
+  "creativeExecution": "Codex chat direct. Existing Responses credit exhaustion recorded before assignment.",
+  "packagedAt": "2026-12-02T09:40:25Z",
+  "entry": "/public/astra62-pair-route-violation/r4/gallery.html?embed=1&galleryAutoLoop=1&galleryVersionId=pair-route-violation-astra62-r4&gitBlob=40a20b396db3727611e93db8620c8bda03540947",
+  "standalone": "/public/astra62-pair-route-violation/r4/index.html",
+  "manualReview": false,
+  "automaticIframe": true,
+  "adoption": "unknown",
+  "userAdopted": false,
+  "qualityReviewStatus": "not-reviewed",
+  "gameIntegrationStatus": "not_connected",
+  "uniformBytes": 48,
+  "lifetimeMs": 940,
+  "fixture": "confirmed, visible, current self receipt with monotonically increasing serial; position [0,14]",
+  "design": {
+    "subject": "灰色の本人胸像の頭上で真鍮色の二帯が進み、245msで朱色の斜線に止められる。帯が先に消え、本人像が残る。",
+    "change": "停止する二つの先端を起点に、真鍮面に沿って戻る照り返しと短い近傍光を追加。離れた場所と帯の間では光を抑え、朱色の斜線と二帯を判読できるようにする。",
+    "retained": "位置、二帯と斜線の寸法、移動と退場順、940msの有限寿命、軽減動作、本人の確定済み通知ゲート。R1のガイド音と245msの接触音のPCMを保持。",
+    "scope": "表示座標内の本人向け通知。位置関係・他人・被害・本編の照明を描くものではない。"
+  },
+  "source": {
+    "creativeRoot": "pair-route-violation-astra62-r1",
+    "previousEdition": "pair-route-violation-astra62-r3",
+    "r1ShaderSha256": "2ab844e375bcbd460617502a9e5f994b2f97f644c94f4281242087aa216eedf4",
+    "r3ShaderSha256": "a4c8845316185dcc8b3b0bd247df439c096665cc9a11d7479faae9cc66716e47",
+    "basisRepository": "Player13579/B",
+    "basisCommit": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+    "basisBaseBlob": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "basisExtensionBlob": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606",
+    "galleryAdapter": {
+      "path": "/public/astra62-pair-route-violation/r2/gallery-adapter.mjs",
+      "gitBlob": "8cbc7faa43279e6efedc00c529be0dee88188aa7"
+    }
+  },
+  "files": [
+    {
+      "path": "effect.wgsl",
+      "bytes": 4964,
+      "sha256": "77c86a8c2be023b6f178840618db63ab0052bb55460f9dff09fa4a078704fe99",
+      "gitBlob": "b36e5ea707c538935227b88207d0b40b3520d444"
+    },
+    {
+      "path": "violation.mjs",
+      "bytes": 1934,
+      "sha256": "2de6f2b0fcc9bbb2d23e5bc0b7cb6f58dae6c737473d564433e2fee8ff7455b1",
+      "gitBlob": "04faa29ca490a4fde151c3e885694f8da38a1cd3"
+    },
+    {
+      "path": "preview.mjs",
+      "bytes": 8015,
+      "sha256": "a8ee62cfe1ee47d9bdec9adf161bc774fd66fd2b041e4b4bdaa35b25f666e5da",
+      "gitBlob": "bf87954f3de888555c6c86a7565e3676d1438e4c"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 2015,
+      "sha256": "8547fafff21028a0249c52a7a21c4e0814417ba93e5890670de83a0fd6a8db42",
+      "gitBlob": "40a20b396db3727611e93db8620c8bda03540947"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1864,
+      "sha256": "a3937e9ae4cac2d37473a5845611946c262c39e3a68687e26d296a5f9e7057ce",
+      "gitBlob": "f961d32e718b3de7b858d39dcc3bc0481d1f361c"
+    }
+  ]
+}
