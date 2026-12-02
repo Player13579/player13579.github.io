@@ -1,0 +1,89 @@
+{
+  "schema": "dva-dot-e-source/v1",
+  "id": "dot-emp-resonance-r3",
+  "group": "dot-emp-resonance",
+  "title": "同位相EMP共振",
+  "authorDisplayName": "dot",
+  "edition": 3,
+  "editionCap": 5,
+  "entry": "index.html",
+  "mainGameIntegration": "not-connected",
+  "adoption": "unknown",
+  "renderer": "WebGPU-only",
+  "designReferences": [
+    {
+      "path": "基底.md",
+      "bytes": 160990,
+      "sha256": "8ad9fdf72b5a92421a58338f387650b769aabdfc834a0514a6e18e5be09ce6a7",
+      "gitBlob": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "repository": "Player13579/B",
+      "branch": "Codex-honoo"
+    },
+    {
+      "path": "拡張.md",
+      "bytes": 74558,
+      "sha256": "bda3db11e4d516daa1fed7d4b21bd19fa6e220ff546745e50e6d95e983f5355f",
+      "gitBlob": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606",
+      "repository": "Player13579/B",
+      "branch": "Codex-honoo"
+    }
+  ],
+  "eventAuthority": {
+    "type": "visible-same-phase-settlement",
+    "requires": "emp-resonance / positive or negative with two distinct pulse receipts and a shared axis",
+    "eventType": "emp-resonance",
+    "previewDurationMs": 1000,
+    "previewDisplayPolicy": "settlement-only",
+    "mainBlob": "8e156eb0107265628491d621ae25d03de415e7fb",
+    "workerBlob": "ada6d9021d9814e01bfb4b5fdb548b70f82d5639",
+    "provenance": "Inherited published R2 visible settlement contract; no write to gameplay or current authority."
+  },
+  "sources": [
+    {
+      "path": "DESIGN.md",
+      "bytes": 1807,
+      "sha256": "e6eab72abc97dfa36dc1219b01541d06f1bdf69d8bc07fcee6ab2f6405ebdb48"
+    },
+    {
+      "path": "effect.mjs",
+      "bytes": 2389,
+      "sha256": "9ea910533933a7c6964ce96333cf617fc230bac8f86f944d88b99f337ad265ba"
+    },
+    {
+      "path": "gpu.mjs",
+      "bytes": 11123,
+      "sha256": "0d878f7f513cb4330254ea9c5d12e0e41d83903b2bad3580fe60b21fdeb802ee"
+    },
+    {
+      "path": "host.mjs",
+      "bytes": 16474,
+      "sha256": "d86692fcb811796cc61cbe213fb24343bf4e15311553944dfff397e8fd690611"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2318,
+      "sha256": "1eaabefa0b121fe0101a7101bd0e8b0f32dfbdecb1e525b691762e20d53f825a"
+    },
+    {
+      "path": "mesh.mjs",
+      "bytes": 2569,
+      "sha256": "a1107b57a6a4e514e16b52b69f96624a858be8b80c78c261ee544f01c43bdb3e"
+    },
+    {
+      "path": "plan.mjs",
+      "bytes": 1352,
+      "sha256": "aa95a9b80cf577b6c8581c531e9c360ae9bd5904d1dd7fa7dc6a14b6928a8c9f"
+    },
+    {
+      "path": "plan.test.mjs",
+      "bytes": 2711,
+      "sha256": "8da38a5f809abc80601511c814246049b6198ef21b5fa4b068712aff973ccba8"
+    },
+    {
+      "path": "sfx.mjs",
+      "bytes": 855,
+      "sha256": "c67d83c05acf56e738dc92f64ff3fae6f252f8d73eb6b9f0665eb7704dbd13aa"
+    }
+  ],
+  "label": "光弦の結び目"
+}

@@ -1,0 +1,342 @@
+{
+  "schema": "dva-dot-gallery-evidence/v1",
+  "id": "dot-emp-resonance-r3",
+  "author": "dot",
+  "galleryOnly": true,
+  "gameIntegration": "not-connected",
+  "adoption": "unknown",
+  "visualSubjectiveAcceptance": "not-user-accepted",
+  "designChange": "two folded planes and upright seam → two distinct fibres, three standing-wave bays and fixed nodes, then folded short chord",
+  "sourceClosure": [
+    {
+      "path": "DESIGN.md",
+      "bytes": 1807,
+      "sha256": "e6eab72abc97dfa36dc1219b01541d06f1bdf69d8bc07fcee6ab2f6405ebdb48"
+    },
+    {
+      "path": "effect.mjs",
+      "bytes": 2389,
+      "sha256": "9ea910533933a7c6964ce96333cf617fc230bac8f86f944d88b99f337ad265ba"
+    },
+    {
+      "path": "gpu.mjs",
+      "bytes": 11123,
+      "sha256": "0d878f7f513cb4330254ea9c5d12e0e41d83903b2bad3580fe60b21fdeb802ee"
+    },
+    {
+      "path": "host.mjs",
+      "bytes": 16474,
+      "sha256": "d86692fcb811796cc61cbe213fb24343bf4e15311553944dfff397e8fd690611"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2318,
+      "sha256": "1eaabefa0b121fe0101a7101bd0e8b0f32dfbdecb1e525b691762e20d53f825a"
+    },
+    {
+      "path": "mesh.mjs",
+      "bytes": 2569,
+      "sha256": "a1107b57a6a4e514e16b52b69f96624a858be8b80c78c261ee544f01c43bdb3e"
+    },
+    {
+      "path": "plan.mjs",
+      "bytes": 1352,
+      "sha256": "aa95a9b80cf577b6c8581c531e9c360ae9bd5904d1dd7fa7dc6a14b6928a8c9f"
+    },
+    {
+      "path": "plan.test.mjs",
+      "bytes": 2711,
+      "sha256": "8da38a5f809abc80601511c814246049b6198ef21b5fa4b068712aff973ccba8"
+    },
+    {
+      "path": "sfx.mjs",
+      "bytes": 855,
+      "sha256": "c67d83c05acf56e738dc92f64ff3fae6f252f8d73eb6b9f0665eb7704dbd13aa"
+    }
+  ],
+  "designAuthorities": [
+    {
+      "path": "基底.md",
+      "bytes": 160990,
+      "sha256": "8ad9fdf72b5a92421a58338f387650b769aabdfc834a0514a6e18e5be09ce6a7",
+      "gitBlob": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "repository": "Player13579/B",
+      "branch": "Codex-honoo"
+    },
+    {
+      "path": "拡張.md",
+      "bytes": 74558,
+      "sha256": "bda3db11e4d516daa1fed7d4b21bd19fa6e220ff546745e50e6d95e983f5355f",
+      "gitBlob": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606",
+      "repository": "Player13579/B",
+      "branch": "Codex-honoo"
+    }
+  ],
+  "cpu": {
+    "acceptedPayload": "matching same-phase settlement: distinct pulse IDs; axis mod pi; no player, damage or target IDs",
+    "rejectedOriginsTested": 8,
+    "meshSamples": 350,
+    "envelopeSamples": 2006,
+    "audioSampleRates": [
+      8000,
+      22050,
+      24000,
+      44100,
+      48000,
+      96000
+    ],
+    "floorResponse": "2 stationary node receipts, independent of bloom; zero source-coupling in all receiver vertices",
+    "hearing": "not-listened"
+  },
+  "webgpu": {
+    "browser": "158.0.8127.88",
+    "backend": {
+      "vendor": "google",
+      "architecture": "swiftshader",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": true
+    },
+    "mode": "Chromium headless, sandbox enabled, Vulkan SwiftShader; real WebGPU canvas screenshot in synthetic same-origin iframe at natural CSS scale; not the public parent gallery nor hardware Safari. No fallback renderer.",
+    "args": [
+      "--enable-unsafe-webgpu",
+      "--enable-unsafe-swiftshader",
+      "--use-webgpu-adapter=swiftshader",
+      "--enable-features=Vulkan",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--use-vulkan=swiftshader"
+    ],
+    "attempt": "b41f1a5b-e8f3-438b-9482-fe14991a5800",
+    "firstAttempt": "Chromium SwiftShader default presentation failed (Device was destroyed). Original diagnostic retained separately.",
+    "nativeCycles": [
+      {
+        "version": "r2",
+        "cause": "magic_emp_resonance_fixture_2",
+        "completed": "expired",
+        "renderedFrames": 36
+      },
+      {
+        "version": "r3",
+        "cause": "magic_emp_resonance_fixture_2",
+        "completed": "expired",
+        "renderedFrames": 39
+      }
+    ],
+    "offscreenFramesPerEdition": 32,
+    "canvasSnapshotsPerEdition": 8,
+    "bodyHeightCSSPixels": 64,
+    "shaders": [
+      {
+        "name": "geometry",
+        "bytes": 1828,
+        "sha256": "0c64495200b8982ffbcb9b2437f9f41710faf7d3a6054f3d2139a4488332f253",
+        "messages": []
+      },
+      {
+        "name": "optics",
+        "bytes": 2068,
+        "sha256": "6dc0ee316fe3b2057b6aa878354caa1a1da4c96e40bde84ef5ca0d0aede3f412",
+        "messages": []
+      }
+    ],
+    "runtimeErrors": [],
+    "observed": {
+      "r2": {
+        "night": {
+          "nativeBoundsXYWH": [
+            80,
+            38,
+            34,
+            53
+          ],
+          "peakVisiblePixelsAt410": 1376,
+          "zeroAtExpiry": true
+        },
+        "day": {
+          "nativeBoundsXYWH": [
+            83,
+            42,
+            28,
+            44
+          ],
+          "peakVisiblePixelsAt410": 738,
+          "zeroAtExpiry": true
+        },
+        "reduced": {
+          "nativeBoundsXYWH": [
+            80,
+            38,
+            34,
+            53
+          ],
+          "peakVisiblePixelsAt410": 1376,
+          "zeroAtExpiry": true
+        },
+        "bare": {
+          "nativeBoundsXYWH": [
+            80,
+            38,
+            34,
+            53
+          ],
+          "peakVisiblePixelsAt410": 1373,
+          "zeroAtExpiry": true
+        },
+        "canvas": {
+          "nativeBoundsXYWH": [
+            284,
+            174,
+            34,
+            53
+          ],
+          "peakVisiblePixelsAt410": 1374,
+          "zeroAtExpiry": true
+        }
+      },
+      "r3": {
+        "night": {
+          "nativeBoundsXYWH": [
+            44,
+            39,
+            104,
+            50
+          ],
+          "peakVisiblePixelsAt410": 1441,
+          "zeroAtExpiry": true
+        },
+        "day": {
+          "nativeBoundsXYWH": [
+            45,
+            39,
+            100,
+            50
+          ],
+          "peakVisiblePixelsAt410": 804,
+          "zeroAtExpiry": true
+        },
+        "reduced": {
+          "nativeBoundsXYWH": [
+            45,
+            43,
+            102,
+            42
+          ],
+          "peakVisiblePixelsAt410": 1350,
+          "zeroAtExpiry": true
+        },
+        "bare": {
+          "nativeBoundsXYWH": [
+            44,
+            39,
+            104,
+            50
+          ],
+          "peakVisiblePixelsAt410": 1296,
+          "zeroAtExpiry": true
+        },
+        "canvas": {
+          "nativeBoundsXYWH": [
+            248,
+            175,
+            104,
+            50
+          ],
+          "peakVisiblePixelsAt410": 1436,
+          "zeroAtExpiry": true
+        }
+      }
+    },
+    "activeSilhouetteIntersectionOverUnionAt410": 0.2855,
+    "measurement": "mask = sum(abs(frame_RGB - clear_RGB)) > 48; same event, axis, CSS scale, and background per edition. Frame at 1000 milliseconds is identical to age zero.",
+    "visualRead": "R2: pink upright seam; R3: two cyan fibres, three negative-space bays joined by warm knots, late shortened afterimage. Bright-floor R3 silhouette legible but subtler.",
+    "nativeCanvasImageHashes": [
+      {
+        "version": "r2",
+        "atMs": 0,
+        "sha256": "35f0dc38e92fc1bffc0eaf19bd4a43528a81c70e2a5d741c0545a925eeb614b5"
+      },
+      {
+        "version": "r2",
+        "atMs": 100,
+        "sha256": "09c913150dc8383bc4179e0b1b326245d3357abe0d89d993d368d1ae03803410"
+      },
+      {
+        "version": "r2",
+        "atMs": 210,
+        "sha256": "dc4edbf486b9cc13292bb55e2e6a29eac85d1adb005ddb4a2029da360529ddde"
+      },
+      {
+        "version": "r2",
+        "atMs": 410,
+        "sha256": "4926dcde833dcb4fec26b505dd258135f9020806a2785e1744cc41ff8f7d9d09"
+      },
+      {
+        "version": "r2",
+        "atMs": 575,
+        "sha256": "88185620dd1b32c561c5dc43e2913ff03c9cfb65d624d3ded2e4484fa3e1191c"
+      },
+      {
+        "version": "r2",
+        "atMs": 810,
+        "sha256": "870b398ac83085a2d14410ad9c673f21bbcb922d6dd252f768d398a8c915be2a"
+      },
+      {
+        "version": "r2",
+        "atMs": 960,
+        "sha256": "01d43ddba6c3a346c5e50c92dfd5255eac15a20025d4d73761c2c21998587e45"
+      },
+      {
+        "version": "r2",
+        "atMs": 1000,
+        "sha256": "35f0dc38e92fc1bffc0eaf19bd4a43528a81c70e2a5d741c0545a925eeb614b5"
+      },
+      {
+        "version": "r3",
+        "atMs": 0,
+        "sha256": "35f0dc38e92fc1bffc0eaf19bd4a43528a81c70e2a5d741c0545a925eeb614b5"
+      },
+      {
+        "version": "r3",
+        "atMs": 100,
+        "sha256": "2190a156f51be18cc76d3e505d67d8cd4ac43ca9bc6193c442110d6f787ae0af"
+      },
+      {
+        "version": "r3",
+        "atMs": 210,
+        "sha256": "9ae22cbf6edc6034dac3d4be3b21fde852ec7a39840ffec787c18fd72557aacf"
+      },
+      {
+        "version": "r3",
+        "atMs": 410,
+        "sha256": "ba147ef16fe0964fa70c45c51b32e2f638e6d747e149a940ec94d620c4fcfb41"
+      },
+      {
+        "version": "r3",
+        "atMs": 575,
+        "sha256": "b10fa19940fa86961426f87ccd860281fb1d12dcb40c192518dd48561ca0427e"
+      },
+      {
+        "version": "r3",
+        "atMs": 810,
+        "sha256": "f3e50267da7edcbf86439e680d2e4b92c799db785702dbcd8ee5529b36357b75"
+      },
+      {
+        "version": "r3",
+        "atMs": 960,
+        "sha256": "16df1865ee412bd7c68239c139039ca5784311dcf10a6363df2b71e709d8b2a9"
+      },
+      {
+        "version": "r3",
+        "atMs": 1000,
+        "sha256": "35f0dc38e92fc1bffc0eaf19bd4a43528a81c70e2a5d741c0545a925eeb614b5"
+      }
+    ]
+  },
+  "notVerified": [
+    "actual hosted gallery parent replay",
+    "gameplay/hardware iPad/Safari",
+    "speaker/listener perception",
+    "user adoption"
+  ]
+}
