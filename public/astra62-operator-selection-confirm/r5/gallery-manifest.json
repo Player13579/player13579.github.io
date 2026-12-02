@@ -1,0 +1,90 @@
+{
+  "schema": "dva-operator-selection-inline/v1",
+  "id": "operator-selection-confirm-astra62-r5",
+  "versionId": "operator-selection-confirm-astra62-r5",
+  "groupId": "operator-selection-confirm-astra62",
+  "title": "本人のオペレーター手動選択確定 R5",
+  "creativeEdition": 5,
+  "creativeEditionLimit": 5,
+  "creatorModelId": "gpt-6.2-sol",
+  "creativeAuthor": "GPT-6.2-Sol",
+  "creativeExecution": "Codex chat direct under existing Responses credit-exhaustion authorization.",
+  "entry": "gallery.html",
+  "originalStandalone": "index.html",
+  "lifetimeMs": 1070,
+  "uniformBytes": 32,
+  "fixture": "left",
+  "standaloneFixtures": [
+    "left",
+    "right",
+    "pending",
+    "auto",
+    "stale",
+    "mismatch"
+  ],
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "design": {
+    "retained": "静止した山と輪の二札。選んだ札だけを青い留め具で挟み、412msの着座と着座音、412～529msの琥珀のチェックを経て、1070msまでに二札へ戻る。",
+    "change": "412msに着座した横棒から光が伝わる順序を保持し、金属の縁には細い反射、札のつや消し面には広く柔らかい受光を与える。刻印の反射を抑え、同じ琥珀のチェックと着座音・消失時刻を保持する。",
+    "qualityScope": "R4の左右の留め具・チェックと終了は実画面で確認済み。R5は札面と金属縁の素材応答を比較する最終通常版。受光の見え方と連続比較は未確認。"
+  },
+  "source": {
+    "creativeRoot": "operator-selection-confirm-astra62-r1",
+    "previousEdition": "operator-selection-confirm-astra62-r4",
+    "r1ShaderSha256": "b868ee6fc1e032aa395698afc1050cac278a83e57bf947aa41db7b237aecd0fd",
+    "r2ShaderSha256": "812eac6c1d4f61fc4bf26ae2d6d0b1e43f68db3bd656550a67c9b9ec74ee55bf",
+    "basisRepository": "Player13579/B",
+    "basisCommit": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+    "basisBaseBlob": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "basisExtensionBlob": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606",
+    "r3ShaderSha256": "0f69c6de4297b8086f409724fa8472db02ac4e7a1a491d6104aa21bfb0da29d7",
+    "r4ShaderSha256": "971e89672bd2027d767787cd07abe02b27730837cfd2f5c7b0020422c2529cd8"
+  },
+  "files": [
+    {
+      "path": "effect.wgsl",
+      "sha256": "490e86b196201737a99d0c3ed18c6b5dc520a887176a84dab3161bf3be00d23b",
+      "bytes": 5566,
+      "gitBlob": "bf0db700a2cc6c7cb1b83e8ceac068d66930cf7a"
+    },
+    {
+      "path": "selection.mjs",
+      "sha256": "af0442d3e359fbaa6296634913d132a01ec7f60eb46fa96a4e1b89c041309094",
+      "bytes": 1910,
+      "gitBlob": "4f7c059658dccaeb4787039ab4d0d9b16fcce832"
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "sha256": "e864ee08b67e4f114b33ad42b1a0d744ea45cd6d0710b33a8386eeee10c9d625",
+      "bytes": 17790,
+      "gitBlob": "71e36bd306c11320064c54d112eae4024af6a0e0"
+    },
+    {
+      "path": "gallery-effect.mjs",
+      "sha256": "de85378dd3bc89cc434fbc04734235e5261bcc8a3a8bdccdf7484a5c701bbe38",
+      "bytes": 478,
+      "gitBlob": "665d194f0391ce9d41e7108c837db97f72927503"
+    },
+    {
+      "path": "preview.mjs",
+      "sha256": "9424123036654fcf475c1f3548169f0916baf0ce135e03efdde0a65a83a3ecc3",
+      "bytes": 7891,
+      "gitBlob": "9ef457b826fe38467b3be1e1ae09c95d4ec9922f"
+    },
+    {
+      "path": "index.html",
+      "sha256": "cd9761c3c72e78d3f1c905c17500db72bc5465f7363221625a696777f50b92a5",
+      "bytes": 1970,
+      "gitBlob": "77a29423eddc0b365cb8619ae89b0d2c3c3e0855"
+    },
+    {
+      "path": "gallery.html",
+      "sha256": "f9e50c072d2313c5951b8f3bbf3b75f20e525c96fe0236c876392a91cc45993e",
+      "bytes": 1468,
+      "gitBlob": "ea4afb24e027731b8edf5f72ed1c7d0cd8f5d505"
+    }
+  ]
+}
