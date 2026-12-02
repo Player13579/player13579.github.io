@@ -1032,10 +1032,12 @@
               throw new Error(`Magic Gunner aim ${event.effectId} was not drawn`);
             const visibleAtMs = event.input.visibleAtMs;
             const startedAt = event.input.effect.startedAt;
-            if (!Number.isFinite(visibleAtMs) ||
-                visibleAtMs < startedAt || visibleAtMs >= startedAt + 900 ||
-                Math.abs(event.input.planned.progress -
-                  (visibleAtMs - startedAt) / 900) > 1e-6)
+            // Use the same elapsed-time interval as planAcquisition. The
+            // equivalent absolute deadline can round down at fractional times.
+            const elapsed = visibleAtMs - startedAt;
+            if (!Number.isFinite(visibleAtMs) || !Number.isFinite(startedAt) ||
+                elapsed < 0 || elapsed >= 900 ||
+                Math.abs(event.input.planned.progress - elapsed / 900) > 1e-6)
               throw new Error(`Magic Gunner aim ${event.effectId} visual time differs from its plan`);
             gunnerAimSoundReceipts.push(Object.freeze({
               effectId: event.effectId, playerId: event.input.effect.playerId,
