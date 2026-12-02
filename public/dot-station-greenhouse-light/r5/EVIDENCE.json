@@ -1,0 +1,176 @@
+{
+  "schema": "dva-dot-gallery-evidence/v1",
+  "id": "dot-station-greenhouse-light-r5",
+  "author": "dot",
+  "previewOnly": true,
+  "adoption": "not-adopted",
+  "gameIntegration": "not-integrated",
+  "stage": "visual-review-pending",
+  "normalSpeedVisualRead": "West glazing shows thin cyan creases, short split highlights run inset of the apparently lit stone; detailed warm foliage patterns instead of broad floor rectangles or high haze. The floor receiver is more observable than air.",
+  "audible": "none by design",
+  "directWebGPU": {
+    "msgs": [],
+    "errors": null,
+    "active": 28496,
+    "nonZeroOff": 0,
+    "settledDiff": 0,
+    "activeDiff": 43514,
+    "badAlpha": 0,
+    "outline": 5082,
+    "floors": 20876,
+    "props": 0,
+    "outside": 0,
+    "windowMask": [
+      1668,
+      1739,
+      1668
+    ],
+    "maxAlpha": 173
+  },
+  "nativeCanvas": {
+    "browserVersion": "158.0.8127.88",
+    "backend": "sandboxed Chromium with ANGLE/Vulkan SwiftShader",
+    "args": [
+      "--enable-unsafe-webgpu",
+      "--enable-unsafe-swiftshader",
+      "--use-webgpu-adapter=swiftshader",
+      "--enable-features=Vulkan",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--use-vulkan=swiftshader"
+    ],
+    "attempt": "fe4e473d-12aa-4c65-96c0-8e6a612b22b1",
+    "scope": "Physical screenshots of real WebGPU canvas in synthetic same-origin gallery-contract iframe, not hosted gallery/Safari/game",
+    "normalViewport": [
+      538,
+      498
+    ],
+    "mobileViewport": [
+      367,
+      341
+    ],
+    "firstFrameReceipt": {
+      "recorded": true,
+      "submitted": true,
+      "completed": true,
+      "validationCompleted": true,
+      "canvasConnected": true,
+      "passes": 1,
+      "viewportWidth": 970,
+      "viewportHeight": 900,
+      "submissionId": 1,
+      "ageMsAtSubmission": 3250
+    },
+    "renderPackages": {
+      "r2": {
+        "effect": "83673b1e1402e85b1b6d7da49dc84e79d786b44b87fbc2c76ead8de62d57055c",
+        "index": "7c3cff8061ad8adf45018d64a574117cfe55864a2ccffc59d74d38d7c2f14dcc"
+      },
+      "r5": {
+        "effect": "dd86eec8a1dfcc5fca780d2926f06760aca0b015bdf11e1ed6c88f5dcb3ff5dc",
+        "index": "8d3ef65a37bf316d542aa49dae7cb91e4f979c5f4791a11c55c296c1c269840e"
+      },
+      "r4": {
+        "effect": "e654448c8f2f89f84931dd137e16dee2b7d133f57cb42941666d5a8f86d3fa24",
+        "index": "a6ab749373246bb429f2cfa36bdc052b7be7e61e28d74bf7cd0dc7725430c092"
+      }
+    },
+    "comparisons": {
+      "r2-off__r5-off": {
+        "changed": 0,
+        "atLeast8": 0,
+        "atLeast25": 0,
+        "maxRGBDelta": 0
+      },
+      "r5-off__r5-off-still": {
+        "changed": 0,
+        "atLeast8": 0,
+        "atLeast25": 0,
+        "maxRGBDelta": 0
+      },
+      "r5-normal__r5-resume": {
+        "changed": 0,
+        "atLeast8": 0,
+        "atLeast25": 0,
+        "maxRGBDelta": 0
+      },
+      "r5-reduced__r5-reduced-still": {
+        "changed": 0,
+        "atLeast8": 0,
+        "atLeast25": 0,
+        "maxRGBDelta": 0
+      },
+      "r5-normal__r5-off": {
+        "changed": 15630,
+        "atLeast8": 3906,
+        "atLeast25": 1043,
+        "maxRGBDelta": 127
+      },
+      "r5-mobile-on__r5-mobile-off": {
+        "changed": 7324,
+        "atLeast8": 1830,
+        "atLeast25": 487,
+        "maxRGBDelta": 128
+      },
+      "r5-running-first__r5-running-later": {
+        "changed": 9260,
+        "atLeast8": 697,
+        "atLeast25": 109,
+        "maxRGBDelta": 108
+      },
+      "r2-normal__r5-normal": {
+        "changed": 22791,
+        "atLeast8": 8454,
+        "atLeast25": 1138,
+        "maxRGBDelta": 115
+      },
+      "r2-off__r2-normal": {
+        "changed": 22354,
+        "atLeast8": 9578,
+        "atLeast25": 1151,
+        "maxRGBDelta": 85
+      },
+      "r4-normal__r5-normal": {
+        "changed": 18763,
+        "atLeast8": 7328,
+        "atLeast25": 2445,
+        "maxRGBDelta": 148
+      },
+      "r4-normal__r4-off": {
+        "changed": 9717,
+        "atLeast8": 5484,
+        "atLeast25": 1998,
+        "maxRGBDelta": 153
+      },
+      "r4-off__r5-off": {
+        "changed": 0,
+        "atLeast8": 0,
+        "atLeast25": 0,
+        "maxRGBDelta": 0
+      }
+    },
+    "r2PairAttempt": "dbe91d4d-6c28-400e-87c9-29cb07c84b1e",
+    "crossContextComparison": "Compositor sometimes varies the background texture interpolation between separately mounted frames; report R2 and R4 deltas from captures paired with a byte-identical OFF base within the respective attempts.",
+    "captures": {
+      "r5-fresh-off.png": "41676c7123601f69bcd2f2b4c51507f590b1f0d547fcfcb42c8b64621814ae72",
+      "r5-late.png": "3b673b5743a195988456699d5a9ad78e250e977799aed6e747f58d13debfc1d6",
+      "r5-mobile-off.png": "3d280e823afe72d89d720930af43e79b0c65c0ff0f22354544fa65095cb594ee",
+      "r5-mobile-on.png": "1bda8c5c423b6a30ca14358b12899788977e17a248e4a1980025d389e6a0ba76",
+      "r5-normal.png": "1c8e77c809b5518b26b92c2dab1d2c62eee92d2f832ceb2f7d5f1be89e5ccc93",
+      "r5-off-still.png": "41676c7123601f69bcd2f2b4c51507f590b1f0d547fcfcb42c8b64621814ae72",
+      "r5-off.png": "41676c7123601f69bcd2f2b4c51507f590b1f0d547fcfcb42c8b64621814ae72",
+      "r5-reduced-still.png": "d28c39064856f04eb4aa9214e9cd3c4ccb9e3572c090e372d41e82ab19c36fe4",
+      "r5-reduced.png": "d28c39064856f04eb4aa9214e9cd3c4ccb9e3572c090e372d41e82ab19c36fe4",
+      "r5-resume.png": "1c8e77c809b5518b26b92c2dab1d2c62eee92d2f832ceb2f7d5f1be89e5ccc93",
+      "r5-running-first.png": "d5701824537276867e270f7b12ac308dd241551c134982e4c07e3042391865f7",
+      "r5-running-later.png": "5b89647820c5611735ed19511865a28375c45aaa06652b93a7d88b4bfc89d247"
+    },
+    "pageOrConsoleErrors": []
+  },
+  "notVerified": [
+    "actual hosted parent gallery release",
+    "iPad or Safari",
+    "game integration",
+    "user visual acceptance"
+  ]
+}

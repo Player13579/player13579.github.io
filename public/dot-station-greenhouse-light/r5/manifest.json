@@ -1,0 +1,39 @@
+{
+  "id": "dot-station-greenhouse-light-r5",
+  "author": "dot",
+  "edition": 5,
+  "editionLimit": 5,
+  "scene": {
+    "map": "station",
+    "room": "greenhouse",
+    "worldXYWH": [
+      80,
+      2400,
+      970,
+      900
+    ]
+  },
+  "authority": {
+    "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "files": {
+    "index.html": "8d3ef65a37bf316d542aa49dae7cb91e4f979c5f4791a11c55c296c1c269840e",
+    "effect.mjs": "dd86eec8a1dfcc5fca780d2926f06760aca0b015bdf11e1ed6c88f5dcb3ff5dc",
+    "DESIGN.md": "2c9fa43479910801db04d463f0c583ccccbbdb4f2493b461af902f58f25f54d1",
+    "EVIDENCE.json": "9153e3348223b62dd34248a65f527a2cc6acbab34be3db5346fbb5980e599771"
+  },
+  "fixtureFiles": {
+    "/assets/generated/field-aurelia-corridor-objects-v318.webp": "1d1618121e269801abe037f32ab873eb18394c7b6f4fbcffdb169dec55fec34f",
+    "/assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp": "4020d7d553c1df03eb30a8a344e6b9d598c77b1135be09a0169c1c5daae13ae5"
+  },
+  "design": {
+    "source": "西ガラス三開口。屈折紋、既存石床に沿う枝状の集光と二つの葉スケール、狭い薄い局所散乱。",
+    "time": "小葉の連続的な揺れ。低減では静止、OFFは完全透過し継続アニメーションを停止。",
+    "boundary": "温室プレビューの座標・既存静的素材・設備遮蔽を維持。",
+    "brightness": "光がガラスで絞られ石へ広がる。同じ光の返りに局所性を保ち、全画面補正なし。",
+    "audio": "マップ環境Eのため無音。"
+  },
+  "gameIntegration": "not-integrated",
+  "label": "葉透けの光紋"
+}
