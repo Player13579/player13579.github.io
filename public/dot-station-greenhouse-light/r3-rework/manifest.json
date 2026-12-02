@@ -1,0 +1,49 @@
+{
+  "id": "dot-station-greenhouse-light-r3-rework",
+  "author": "dot",
+  "label": "葉風の木漏れ日",
+  "edition": 3,
+  "editionLimit": null,
+  "baseline": "dot-station-greenhouse-light-r1",
+  "comparators": [
+    "dot-station-greenhouse-light-r1",
+    "dot-station-greenhouse-light-r2-rework"
+  ],
+  "scene": {
+    "map": "station",
+    "room": "greenhouse",
+    "worldXYWH": [
+      80,
+      2400,
+      970,
+      900
+    ]
+  },
+  "authority": {
+    "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "fixtureFiles": {
+    "/assets/generated/field-aurelia-corridor-objects-v318.webp": "1d1618121e269801abe037f32ab873eb18394c7b6f4fbcffdb169dec55fec34f",
+    "/assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp": "4020d7d553c1df03eb30a8a344e6b9d598c77b1135be09a0169c1c5daae13ae5"
+  },
+  "baseShellSha256": {
+    "index.html": "623456b244743ba02007e39b1ab338c426630c1eed7994c20cee950ef7563455",
+    "effect.mjs": "625b14a3a1d510d4280392e0e80304268b0f33bce1d389360fb5d95f1bbc6b20"
+  },
+  "files": {
+    "index.html": "bca989193885a5872c283bbf9d6c007758568fde0b47e3e9ed95e70d5e9d588e",
+    "effect.mjs": "6e4a5fb580eeeac104bad0776a6c8f3327909adc115384fe8a6206df925b379c",
+    "DESIGN.md": "7943b2ae136849465a464faee7717d62d69f671390516ad36faf2ad54f4918ed",
+    "EVIDENCE.json": "29984816721645822482071ac68b848c22bc0efc14350b5a603f71cb0584bfce"
+  },
+  "design": {
+    "source": "R1と同じ西窓から入る、面をもった暖かな斜光。",
+    "transport": "ゆっくり動く重なり合った葉が光を遮る。光の中だけで浮遊微粒子が見え、葉影に入ると弱まる。",
+    "receiver": "既存の石床には補助的な弱い光が落ちる。",
+    "boundary": "実マップ二素材を背景とするギャラリー限定例外。素材・形状・当たり判定は変更なし。",
+    "audio": "R1の既存の任意環境音のみ、初期OFF。"
+  },
+  "gameIntegration": "not-integrated",
+  "adoption": "not-adopted"
+}
