@@ -1,0 +1,66 @@
+{
+  "schema": "universal-combat-impact-gallery-package/v1",
+  "versionId": "universal-combat-impact-sol61-r3",
+  "creativeEdition": 3,
+  "creativeEditionLimit": 5,
+  "creativeAuthor": "GPT-6.2-Sol",
+  "creatorModelId": "gpt-6.2-sol",
+  "production": "Codex direct production under the existing credit-exhaustion fallback.",
+  "derivedFrom": {
+    "versionId": "universal-combat-impact-sol61-r2",
+    "creativeAuthor": "GPT-6.2-Sol",
+    "manifestSha256": "272f614fc4f62c1ad107a8213aa98a49a7d991d98b67f1b56b26662255e43773",
+    "planBlob": "47095b08afb2b255825c003c7d67ad8dca01c1d1"
+  },
+  "originalDesign": {
+    "versionId": "universal-combat-impact-sol61-r1",
+    "creativeAuthor": "GPT-6.1-Sol"
+  },
+  "design": {
+    "retained": "固定の戦闘通知地点、青緑の発光体と核、外へ走る曲面クレスト、周囲の加算スピル、投影、結果を扱わない抽象表現、R1プレビューの850msと音の扱い。既存本編の音は対象外。",
+    "basis": "R2の公開親と単独の静止でシアンの楕円核と細い弧を観察。曲面の厚みの推移、核から弧への連続変化、品質差は未判定。",
+    "hypothesis": "単一の弧を作る八つの形の接線幅を隣との距離に合わせ、中盤だけ中央寄りを少し厚くして両端を薄くする。中心・外縁・両端の読み取りやすさをR2と同じ実寸で比較する。"
+  },
+  "quality": "not-reviewed",
+  "adoption": "not-adopted",
+  "integration": "not-connected",
+  "files": {
+    "gallery-adapter.js": {
+      "gitBlob": "6d6fe5c8dc562cd029c1408d913c5a4a9c368836",
+      "sha256": "385e2f5bc61eb31cd9192c28558a8621d9049cf5a35f3d6c16e61171c8126acf"
+    },
+    "gallery.html": {
+      "gitBlob": "084faa3d5e443744106b2c5745b016a85334e472",
+      "sha256": "97d4c063ef94a7107ea99ca364edaf720988d88501fa82168b8c76240e0662a8"
+    },
+    "index.html": {
+      "gitBlob": "1405446e583bca8e84d44ad4ef0e30e30e022583",
+      "sha256": "0c2339d764c28f125a9cd87e8eac3b7b0116a4103d5d58e5c66b7fe518158a85"
+    },
+    "plan-function.js": {
+      "gitBlob": "19e56359fd8658bc71957e5a2b9853611a2d0c88",
+      "sha256": "97ecc03579decaaac498936a6e86f1fa7f986f7801c52263fb5db20e7f009400"
+    },
+    "plan-helpers.js": {
+      "gitBlob": "53bfacb60cdf37383edd8cbfad050c4664449d58",
+      "sha256": "97e18ef64109c4e906a89c5633f0536dddb81032b219e66bad021efa139955d9"
+    },
+    "replay.js": {
+      "gitBlob": "40cf0556dc18960ebbe99f3c52589bfc1131d4f9",
+      "sha256": "2bc86762e181df36fb8f4cfa854086d640cfbd76e6c34baaf367a03b917dd4aa"
+    },
+    "style.css": {
+      "gitBlob": "1ded58ce636d3d6c65b4be159cee7a57ea1d7bb6",
+      "sha256": "8d79c630e87d346d02182321af6b261d8e1bf7b5c603559c61d5e3ed879308f2"
+    },
+    "webgpu-effect-shapes.js": {
+      "gitBlob": "e25bcb4790b8ba6d36bf971334c22fbfa8e6e3c3",
+      "sha256": "8a0913d0eb272c5050dcc1b57b3f2c3beeca983e602a414d79ec241ed62f77f8"
+    },
+    "webgpu-frame-core.js": {
+      "gitBlob": "4de5363f538b263111c707b48569d43bf5e374dc",
+      "sha256": "be09856428ea84ddfc168987db8448763665cc6616486c00e535164ab56c8d9d"
+    }
+  },
+  "sourcePlanBlob": "19e56359fd8658bc71957e5a2b9853611a2d0c88"
+}
