@@ -1,0 +1,70 @@
+{
+  "schema": "dva-apex-sword-inline/v1",
+  "groupId": "fighter-apex-sword-vanish-astra62",
+  "versionId": "fighter-apex-sword-vanish-astra62-r4",
+  "title": "EC1000到達後の剣斬り・対象消滅 R4",
+  "creativeAuthor": "GPT-6.2-Sol",
+  "creatorModelId": "gpt-6.2-sol",
+  "creativeExecution": "Codex chat, high",
+  "creativeRouting": "Astra Responses reported credit_balance_exhausted and produced no output. Used the existing instruction for direct creation after credit exhaustion.",
+  "creativeEdition": 4,
+  "creativeEditionLimit": 5,
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "entry": "gallery.html",
+  "originalStandalone": "index.html",
+  "lifetimeMs": 980,
+  "uniformBytes": 48,
+  "fixture": "left",
+  "source": {
+    "creativeRoot": "fighter-apex-sword-vanish-astra62-r1",
+    "previousEdition": "fighter-apex-sword-vanish-astra62-r3",
+    "rootWgslSha256": "40b10cca8ad7c544cc41704ef85168e2706dc9e2ae33b93c2570071b9cb24335",
+    "previousWgslSha256": "878c3d63b23b068dca79c6e80afc9ae79b286fffbd38989a3a3d4c3d96066c89",
+    "basis": {
+      "repository": "Player13579/B",
+      "ref": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+      "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+    }
+  },
+  "design": {
+    "retained": "見えていた無名の人型、頭から足へ進む紫の輪郭、横方向の収縮、細い紫光、同じ静かな床へ戻る終端を保持。通常は幅5.5%、動きを抑える場合は40%まで。310msまでに光が足へ到達し、156〜505msに収縮、579msに人型消失、679msに消光、寿命980ms。確定・同一対象・表示許可のある結果、停止後の対象消失と既存音も保持。",
+    "changeHypothesis": "先に進む紫の帯を頭、胸、足で識別できるよう、帯の輝度と通過後の残光を分けた。初期の人型幅を保ち、同じ光源が布と床に届いた後、細光へ収束する順序を実寸で読めるようにする。実表示で効果の改善は未確認。",
+    "comparison": "R1/R3/R4を同じ表示寸法・DPR・左右fixture・通常速度で再生し、前半で頭から足へ進む一回の帯、中盤の収縮、足元への受光、終端の床を比較。軽減設定、否定fixtureと通常聴感は別々に確認。"
+  },
+  "files": [
+    {
+      "path": "effect.wgsl",
+      "sha256": "c0a6647ce99db6addbce4a1caad786e265626242d0394a054a1a31792bd7a6ec",
+      "bytes": 6465
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "sha256": "6227453cd354adfbed5b04326d597433eba511ecd67c542702185a0e1949ec19",
+      "bytes": 17797
+    },
+    {
+      "path": "gallery.html",
+      "sha256": "caae2cdbda9d472f9781dc12e0450dc9d7991430595557a210e455e8aca56b78",
+      "bytes": 1379
+    },
+    {
+      "path": "vanish.mjs",
+      "sha256": "26785f8afef203c90b928d263551594873d04c91773b2fe8055fc8d27c707f01",
+      "bytes": 2005
+    },
+    {
+      "path": "index.html",
+      "sha256": "1a234b10272bc8f9d0bfee022993eff694c78524cfccb2a95c017a64c61f7284",
+      "bytes": 2052
+    },
+    {
+      "path": "preview.mjs",
+      "sha256": "8a858875b1e0d2c5164ae32f6f8921657364321bcdefa3a1cfcf724355a71e3c",
+      "bytes": 8061
+    }
+  ]
+}
