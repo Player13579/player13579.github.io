@@ -1,0 +1,95 @@
+{
+  "schema": "dva-gallery-embedded-package/v1",
+  "groupId": "hacker-mana-gpu-accrual-astra62",
+  "versionId": "hacker-mana-gpu-accrual-astra62-r4",
+  "creativeEdition": 4,
+  "creativeEditionLimit": 5,
+  "creativeAuthor": "GPT-6.2-Sol",
+  "creatorModelId": "gpt-6.2-sol",
+  "creativeExecution": "Codex chat. Direct creation authorized following confirmed Responses API credit exhaustion.",
+  "entry": "gallery.html",
+  "originalStandalone": "index.html",
+  "page": "gallery.html?embed=1&galleryAutoLoop=1&galleryVersionId=hacker-mana-gpu-accrual-astra62-r4",
+  "protocol": "dva-gallery-startup/v1",
+  "standardFixture": "single",
+  "manualReview": false,
+  "automaticIframe": true,
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "lifetimeMs": 1380,
+  "interCauseRestMs": 500,
+  "uniform": {
+    "bytes": 32,
+    "values": [
+      "width",
+      "height",
+      "ageMs",
+      "scale",
+      "reduced",
+      "live",
+      "live ? 1 : 0",
+      0
+    ]
+  },
+  "audio": {
+    "originalFunctionUnchanged": true,
+    "delegation": "makeCue(rate,1)",
+    "singleSecondTap": "silent"
+  },
+  "source": {
+    "creativeRoot": "hacker-mana-gpu-accrual-astra62-r1",
+    "rootDesignSha256": "686f102fe18839f95911be60ab69bab8f96b3babf54945ad5c903bb1613d8cfb",
+    "previousEdition": "hacker-mana-gpu-accrual-astra62-r3",
+    "previousManifestSha256": "999c9a6707abd123f9d1b96d2b643ed434d1fe7a1a5afa363445c451fd46def0",
+    "basis": {
+      "repository": "Player13579/B",
+      "ref": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+      "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+      "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+    }
+  },
+  "design": {
+    "continuity": "左のシアン入力管から中央の演算ダイを経由し、銅の導体で右の蓄積窓1/2個を琥珀色に点灯。1窓200ms、点灯順・1380ms寿命・通常/軽減・PCMを継承。",
+    "changeHypothesis": "蓄積窓自身の発光と同期して、光を受ける内側の面取りと下側の基板を分けて描く。隣の窓へ向かう広がりは狭くし、下側の配線方向へ距離減衰を伸ばす。R3と同じ明暗・時相・サイズで1/2窓を比較し、未使用窓の暗さと作用順序を保つ。",
+    "evidenceScope": "R3の公開親で左入力管、中央ダイ、右の二つの窓枠を観察済み。蓄積窓の点灯、基板受光の十分さ、全寿命は未確認。R4は蓄積窓とその周囲を読みやすくする比較仮説。通常速度、実寸、聴感、本編は別評価。"
+  },
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 2129,
+      "sha256": "77e656ec2e9f94fcd891dd4a661331ace09e98e031eab5cde4d7937336121e0b"
+    },
+    {
+      "path": "preview.mjs",
+      "bytes": 7847,
+      "sha256": "8142ba68f470b550b414a88a5d046ef57c0a6e0cb6bbe4d5188988ef6f3d6c59"
+    },
+    {
+      "path": "accrual.mjs",
+      "bytes": 2638,
+      "sha256": "1819018bac0a6a27fe5fe230a06f8be1952f4b98a691ceb68fe362d4cf261e7c"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 1438,
+      "sha256": "96ccf6813a92ebb598e1521513524adc8acc34ea771f5a329daf10f67b7ca2a5"
+    },
+    {
+      "path": "gallery-effect.mjs",
+      "bytes": 300,
+      "sha256": "f3eff8561b256248654525b6d2185178bffdcc2e706c907fb43f811bae5cdac5"
+    },
+    {
+      "path": "effect.wgsl",
+      "bytes": 8187,
+      "sha256": "438fcec847bee204ad7d9e4216a12736aac673ac20c20258c268b54f461e3ea2"
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "bytes": 17797,
+      "sha256": "6227453cd354adfbed5b04326d597433eba511ecd67c542702185a0e1949ec19"
+    }
+  ]
+}
