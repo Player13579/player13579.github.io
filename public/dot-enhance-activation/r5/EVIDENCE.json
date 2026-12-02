@@ -1,0 +1,177 @@
+{
+  "schema": "dot-gallery-evidence/v2",
+  "version": "dot-enhance-activation-r5",
+  "scope": "Gallery fixture only. Production modules rendered by actual Chromium/SwiftShader, not physical hardware.",
+  "backend": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": true
+  },
+  "modules": [
+    {
+      "path": "index.html",
+      "bytes": 2354,
+      "sha256": "79cc0b7a7f99cd6e1d2c5d1ac84f37a33d8c7be56ed66f7b62a3f88dec849841"
+    },
+    {
+      "path": "host.mjs",
+      "bytes": 16375,
+      "sha256": "e35724ac3b34bb99f1bb230abe34a5f741a628f51c59393e81660d53dfc17407"
+    },
+    {
+      "path": "plan.mjs",
+      "bytes": 1095,
+      "sha256": "61f547fd6019d4ff070fc79833bf20f733d1626b5438454d51e3fba0e7cc1afd"
+    },
+    {
+      "path": "effect.mjs",
+      "bytes": 2910,
+      "sha256": "455c6e96ee1b31a357564b1f927ac05e61c1a0a140d3fe29a772993b658d7985"
+    },
+    {
+      "path": "mesh.mjs",
+      "bytes": 2632,
+      "sha256": "5d426df41a0f0813f7b3f4f49cf4feb1b0448be72bf9b784de8ccd458abd967c"
+    },
+    {
+      "path": "gpu.mjs",
+      "bytes": 11115,
+      "sha256": "9e5bd2a03a21cfa1f23ab232f7aa2c34ea3c96996748aec6df01c232838c99fb"
+    },
+    {
+      "path": "sfx.mjs",
+      "bytes": 723,
+      "sha256": "d314d60f6959c5ba94c3619038c8e56f5bbcfea0d090b1196769f28d72a0b624"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 2647,
+      "sha256": "b459da01c6dd4eba1a4769ff369a09a19a3cb8cc9f8c3610046c3db48a50c532"
+    },
+    {
+      "path": "plan.test.mjs",
+      "bytes": 2665,
+      "sha256": "bce073442cb15ba658001526c32f93a682df9562395b4eb0cd5d8aceb41aa273"
+    }
+  ],
+  "shaderCompilation": [
+    {
+      "name": "geometry",
+      "bytes": 1828,
+      "sha256": "0c64495200b8982ffbcb9b2437f9f41710faf7d3a6054f3d2139a4488332f253",
+      "messages": []
+    },
+    {
+      "name": "optics",
+      "bytes": 2068,
+      "sha256": "6dc0ee316fe3b2057b6aa878354caa1a1da4c96e40bde84ef5ca0d0aede3f412",
+      "messages": []
+    }
+  ],
+  "cpu": {
+    "states": 2406,
+    "geometrySamples": 478,
+    "invalidEventAndActorCases": 20,
+    "audioRatesHz": [
+      8000,
+      22050,
+      24000,
+      44100,
+      48000,
+      96000
+    ],
+    "eventMetadataInvariant": true,
+    "reducedFixedOrientation": true,
+    "settledWidthToEdgeWidth": 4.53
+  },
+  "offscreen": {
+    "cssBodyHeight": 64,
+    "dpr": 1,
+    "size": [
+      128,
+      128
+    ],
+    "editions": [
+      "R4",
+      "R5"
+    ],
+    "capturesPerEdition": 25,
+    "darkAndBright": true,
+    "identicalRepeatedFrameAtMs": 410,
+    "effectOnlyRgbDiffCountAbove18At410": 734,
+    "normalAndReduced": true,
+    "endEqualsInactive": true
+  },
+  "realIframe": {
+    "source": "same-origin isolated parent -> unmodified R5 host/HTMLCanvasElement; not published parent gallery index",
+    "initialModeFailure": "Device was destroyed.",
+    "completedModes": [
+      "noSurface",
+      "vulkanSoftware"
+    ],
+    "failedModes": [
+      "swangle",
+      "vulkan"
+    ],
+    "successfulFlags": [
+      "--enable-features=Vulkan",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--use-vulkan=swiftshader"
+    ],
+    "baseFlags": [
+      "--enable-unsafe-webgpu",
+      "--enable-unsafe-swiftshader",
+      "--use-webgpu-adapter=swiftshader"
+    ],
+    "childSequence": [
+      "child-document",
+      "adapter",
+      "device",
+      "assets",
+      "pipelines",
+      "first-frame",
+      "playing"
+    ],
+    "cssCanvas": [
+      320,
+      240
+    ],
+    "rgbChangedAt410": 1090,
+    "rgbChangedAt1200": 0,
+    "authenticDOMCanvas": true,
+    "directGestureAudioAndNormalSpeed": [
+      {
+        "css": [
+          390,
+          844
+        ],
+        "cycle": "expired",
+        "completedDraws": 20,
+        "audioStarts": 1,
+        "liveAudioAfter": 0,
+        "errors": null
+      },
+      {
+        "css": [
+          844,
+          390
+        ],
+        "cycle": "expired",
+        "completedDraws": 21,
+        "audioStarts": 1,
+        "liveAudioAfter": 0,
+        "errors": null
+      }
+    ]
+  },
+  "visualReview": "Observed H64 native dark/light output across the lifespan: edge opens into a stationary broad amber facet; no character rim, extra glyph or residue. Actual native iframe screenshot inspected; software backend only.",
+  "sfxListening": "not_run",
+  "safari": "not_run",
+  "hardwareGPU": "not_run",
+  "mainGame": "not_connected",
+  "adoption": "unknown",
+  "publishedGalleryParent": "not_tested_in_this_package"
+}

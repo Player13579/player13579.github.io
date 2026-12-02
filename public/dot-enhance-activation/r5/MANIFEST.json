@@ -1,0 +1,89 @@
+{
+  "schema": "dva-dot-e-source/v1",
+  "group": "dot-enhance-activation",
+  "title": "エンハンス成立",
+  "authorDisplayName": "dot",
+  "editionCap": 5,
+  "entry": "index.html",
+  "mainGameIntegration": "not-connected",
+  "adoption": "unknown",
+  "renderer": "WebGPU-only",
+  "eventAuthority": {
+    "type": "visible-enhance-head-marker",
+    "eventType": "enhance-activation",
+    "requires": "gallery replay uses one matching valid visible actor, playing/meeting, not stale",
+    "radius": 0,
+    "markerCount": 1,
+    "eventDurationMs": 1200,
+    "visualDurationMs": 1200,
+    "previewDisplayPolicy": "one overhead preview marker; not a claim about live visibility or transport",
+    "mainBlob": "8e156eb0107265628491d621ae25d03de415e7fb",
+    "workerBlob": "ada6d9021d9814e01bfb4b5fdb548b70f82d5639",
+    "sourceScope": "Visible-replay adapter inherited from the v920-derived gallery contract; not a live game or current transport audit."
+  },
+  "id": "dot-enhance-activation-r5",
+  "edition": 5,
+  "parentEdition": "dot-enhance-activation-r4",
+  "editionTitle": "琥珀の返し印",
+  "designReferences": [
+    {
+      "owner": "Player13579/B",
+      "ref": "Codex-honoo",
+      "path": "基底.md",
+      "gitBlob": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb"
+    },
+    {
+      "owner": "Player13579/B",
+      "ref": "Codex-honoo",
+      "path": "拡張.md",
+      "gitBlob": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+    }
+  ],
+  "sources": [
+    {
+      "path": "index.html",
+      "bytes": 2354,
+      "sha256": "79cc0b7a7f99cd6e1d2c5d1ac84f37a33d8c7be56ed66f7b62a3f88dec849841"
+    },
+    {
+      "path": "host.mjs",
+      "bytes": 16375,
+      "sha256": "e35724ac3b34bb99f1bb230abe34a5f741a628f51c59393e81660d53dfc17407"
+    },
+    {
+      "path": "plan.mjs",
+      "bytes": 1095,
+      "sha256": "61f547fd6019d4ff070fc79833bf20f733d1626b5438454d51e3fba0e7cc1afd"
+    },
+    {
+      "path": "effect.mjs",
+      "bytes": 2910,
+      "sha256": "455c6e96ee1b31a357564b1f927ac05e61c1a0a140d3fe29a772993b658d7985"
+    },
+    {
+      "path": "mesh.mjs",
+      "bytes": 2632,
+      "sha256": "5d426df41a0f0813f7b3f4f49cf4feb1b0448be72bf9b784de8ccd458abd967c"
+    },
+    {
+      "path": "gpu.mjs",
+      "bytes": 11115,
+      "sha256": "9e5bd2a03a21cfa1f23ab232f7aa2c34ea3c96996748aec6df01c232838c99fb"
+    },
+    {
+      "path": "sfx.mjs",
+      "bytes": 723,
+      "sha256": "d314d60f6959c5ba94c3619038c8e56f5bbcfea0d090b1196769f28d72a0b624"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 2647,
+      "sha256": "b459da01c6dd4eba1a4769ff369a09a19a3cb8cc9f8c3610046c3db48a50c532"
+    },
+    {
+      "path": "plan.test.mjs",
+      "bytes": 2665,
+      "sha256": "bce073442cb15ba658001526c32f93a682df9562395b4eb0cd5d8aceb41aa273"
+    }
+  ]
+}
