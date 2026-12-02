@@ -1,0 +1,299 @@
+{
+  "id": "dot-station-greenhouse-light-r2-rework",
+  "creator": "dot",
+  "kind": "software-webgpu-standalone",
+  "scope": "現行R1と同一の場面での通常再生・明示再生・ON/OFF・時間固定の見た目比較。",
+  "method": {
+    "renderer": "Chromium headless shell + SwiftShader, localhost。背景二枚ともデコード・初回合成後のスクリーンショット。バックバッファ620×520、撮影シーン610×510。",
+    "comparison": "同じR1背景・配置・サイズ・ブラウザ、音声オフ。R1/R2の比較は両方固定2.7秒。",
+    "time": "通常再生で最低1.5秒おいた2フレーム。低減静止と明示再開、停止、OFFからの復元も検証。",
+    "delta": "境界3pxを除いた最大RGBチャンネル絶対差。px8は8/255以上の差があるピクセル数でありフレームレートではない。",
+    "qaAblation": "同じ位置・時刻で、確認専用レスポンスが粒子を除去した像、斜光を除去した像をその場で作り、完成版とは別に比較。これらの改変は公開用ファイルへ含めない。"
+  },
+  "checks": {
+    "unchangedEntrance": "公開中のR1と同じ三つの入射中心（43,288／36,375／41,463）、軸（.90,.40）、入射幅（33／38／32）。背景は同じ画像ハッシュと製品版HTMLの同じCSS。エフェクトOFFで同一。",
+    "shafts": "光は空中の幅をもつ二層。各窓から伸びる芯と影の間を目視確認。床に弱い返りを添える。",
+    "motes": "明るい斜光の中で現れて流れる点を、時間違いの実フレームと確認用分離画像で確認。粒子だけを取り除いた固定像と完成像で差が出る。",
+    "unchangedControls": "R1同様、通常はWebGPUで自動再生、低減は静止、ヘッダーボタンから明示再生できる。音声追加なし、R1から継承した初期OFFと既存スイッチを保持。",
+    "resilience": "背景画像取得が失敗しても、手続き描画ステージでWebGPUの時間変化を確認。"
+  },
+  "measurements": {
+    "mode": "standalone textured WebGPU, SwiftShader (not hardware/game/real gallery parent)",
+    "autoReceipt": {
+      "ready": {
+        "versionId": "dot-station-greenhouse-light-r2-rework",
+        "firstFrame": {
+          "recorded": true,
+          "submitted": true,
+          "completed": true,
+          "validationCompleted": true,
+          "canvasConnected": true,
+          "passes": 1,
+          "width": 620,
+          "height": 520,
+          "submissionId": 1,
+          "ageMsAtSubmission": 0
+        },
+        "adapter": null
+      },
+      "metadata": {
+        "schema": "dva-gallery-startup/v1",
+        "token": null,
+        "attemptEpoch": 0,
+        "versionId": "dot-station-greenhouse-light-r2-rework",
+        "sequence": 5,
+        "status": "ready",
+        "stage": "playing",
+        "firstFrame": {
+          "recorded": true,
+          "submitted": true,
+          "completed": true,
+          "validationCompleted": true,
+          "canvasConnected": true,
+          "passes": 1,
+          "width": 620,
+          "height": 520,
+          "submissionId": 1,
+          "ageMsAtSubmission": 0
+        }
+      },
+      "errors": null,
+      "button": true
+    },
+    "autoDelta": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 94567,
+      "px4": 52157,
+      "px8": 28390,
+      "px16": 9348,
+      "px32": 1849,
+      "bounds8": [
+        47,
+        43,
+        400,
+        375
+      ]
+    },
+    "pauseDelta": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 0,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "onOff": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 104971,
+      "px4": 92498,
+      "px8": 85411,
+      "px16": 74273,
+      "px32": 41356,
+      "bounds8": [
+        35,
+        39,
+        419,
+        403
+      ]
+    },
+    "restore": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 0,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "reduced": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 0,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "reducedExplicitPlayback": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 93970,
+      "px4": 38029,
+      "px8": 15256,
+      "px16": 3311,
+      "px32": 370,
+      "bounds8": [
+        43,
+        64,
+        401,
+        390
+      ]
+    },
+    "samePhaseVsR1": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 114589,
+      "px4": 99673,
+      "px8": 79157,
+      "px16": 44956,
+      "px32": 12993,
+      "bounds8": [
+        36,
+        40,
+        463,
+        445
+      ]
+    },
+    "r1offVsR2off": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 0,
+      "px4": 0,
+      "px8": 0,
+      "px16": 0,
+      "px32": 0,
+      "bounds8": null
+    },
+    "qaAblationVisibleMotes": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 2733,
+      "px4": 976,
+      "px8": 609,
+      "px16": 326,
+      "px32": 175,
+      "bounds8": [
+        79,
+        90,
+        401,
+        372
+      ]
+    },
+    "qaAblationShaftsVsOff": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 105104,
+      "px4": 92722,
+      "px8": 85409,
+      "px16": 74934,
+      "px32": 43553,
+      "bounds8": [
+        33,
+        39,
+        404,
+        401
+      ]
+    },
+    "qaAblationMotesVsOff": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 1960,
+      "px4": 943,
+      "px8": 602,
+      "px16": 329,
+      "px32": 175,
+      "bounds8": [
+        79,
+        90,
+        401,
+        372
+      ]
+    },
+    "qaAblationMoteMotion": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 3870,
+      "px4": 1821,
+      "px8": 1164,
+      "px16": 627,
+      "px32": 341,
+      "bounds8": [
+        79,
+        72,
+        401,
+        392
+      ]
+    },
+    "fallbackTemporal": {
+      "size": [
+        610,
+        510
+      ],
+      "px1": 91221,
+      "px4": 51202,
+      "px8": 29827,
+      "px16": 8071,
+      "px32": 1900,
+      "bounds8": [
+        48,
+        43,
+        398,
+        371
+      ]
+    },
+    "pageErrors": [],
+    "ok": true
+  },
+  "sourceSha256": {
+    "index.html": "c8e72cfc4e215153b76b494588889f171ad1eaddf81a2bb48c35072bb708a47c",
+    "effect.mjs": "4349984158f4a1eaf788600540acc2f6a9278bee76200ddec16251b0731cddcf",
+    "DESIGN.md": "97ac69d0e12788db39c39400cdf196d549741369cc796a72916c25e9b96b7e9c"
+  },
+  "baselineSha256": {
+    "index.html": "623456b244743ba02007e39b1ab338c426630c1eed7994c20cee950ef7563455",
+    "effect.mjs": "625b14a3a1d510d4280392e0e80304268b0f33bce1d389360fb5d95f1bbc6b20"
+  },
+  "frameDigests": {
+    "auto-a": "73557a4f4d5259688ba905d7a2281dad4138f3360114e29fa9d0e250ce8a99ec",
+    "auto-b": "2cf5892023e5fb4686fa6e8d22ccee5f3aff3bb14e00fc2f2e2522699442b447",
+    "explicit": "16b242c5b69507a7c47d59cce01d553cee35c39f4b93745ab3b2418dda841a6c",
+    "fallback-a": "0090027e04331632fe96e3cc70a5adc067170aea7aa152d741b3304259d6c16a",
+    "fallback-b": "3e13030495e95f3cae174e736b6ba00697ac67d27f0783ee5395d0c596c6b0af",
+    "off": "6e25833c50b8dbc9d018eb565aae46ccc797ce9c479e6434c339971ed9398cb4",
+    "paused-a": "3df5231d331c9ad463dea72a826060c8d79bdd9cac5ae436c3345e8f7dae1c0c",
+    "paused-b": "3df5231d331c9ad463dea72a826060c8d79bdd9cac5ae436c3345e8f7dae1c0c",
+    "qa-motes-t2.7": "624590f761a8ed27830d361807ec3d1906f628301937ddd3aa0790a1af358c9a",
+    "qa-motes-t4.2": "d68cd0d3fccb69cbfa996ee0b0fe42274db9bf6e7b92d6825685a3084b6a447c",
+    "qa-shafts-only": "7c92fde47bbb5d9455042556fb0d5667c13df5a722a29b570656b16f192e0414",
+    "r1-fixed": "e98b699335317454e3a5b448456e945c4fc16a13450f765f68a6ce5121d6bbba",
+    "r1-off": "6e25833c50b8dbc9d018eb565aae46ccc797ce9c479e6434c339971ed9398cb4",
+    "r2-fixed": "4b57d472b2d8728a67a6cf9e98409a06071a08735d70a1b42159b8d241a8e7f9",
+    "reduced-b": "4b57d472b2d8728a67a6cf9e98409a06071a08735d70a1b42159b8d241a8e7f9",
+    "reduced": "4b57d472b2d8728a67a6cf9e98409a06071a08735d70a1b42159b8d241a8e7f9",
+    "restored": "3df5231d331c9ad463dea72a826060c8d79bdd9cac5ae436c3345e8f7dae1c0c"
+  },
+  "limitations": [
+    "ソフトウェアWebGPUの子ページ試験。親ギャラリーの版切替・公開URL・実ゲーム・利用者端末の検証は含まない。",
+    "採用・組み込み・fpsや物理モデルの厳密性を示すものではない。"
+  ]
+}

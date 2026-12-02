@@ -1,0 +1,45 @@
+{
+  "id": "dot-station-greenhouse-light-r2-rework",
+  "author": "dot",
+  "label": "木漏れ日",
+  "edition": 2,
+  "editionLimit": null,
+  "baseline": "dot-station-greenhouse-light-r1",
+  "scene": {
+    "map": "station",
+    "room": "greenhouse",
+    "worldXYWH": [
+      80,
+      2400,
+      970,
+      900
+    ]
+  },
+  "authority": {
+    "base": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "extension": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "fixtureFiles": {
+    "/assets/generated/field-aurelia-corridor-objects-v318.webp": "1d1618121e269801abe037f32ab873eb18394c7b6f4fbcffdb169dec55fec34f",
+    "/assets/generated/station-greenhouse-fossil-leaf-world-rectangle-4020d7d553c1.webp": "4020d7d553c1df03eb30a8a344e6b9d598c77b1135be09a0169c1c5daae13ae5"
+  },
+  "baseShellSha256": {
+    "index.html": "623456b244743ba02007e39b1ab338c426630c1eed7994c20cee950ef7563455",
+    "effect.mjs": "625b14a3a1d510d4280392e0e80304268b0f33bce1d389360fb5d95f1bbc6b20"
+  },
+  "files": {
+    "index.html": "c8e72cfc4e215153b76b494588889f171ad1eaddf81a2bb48c35072bb708a47c",
+    "effect.mjs": "4349984158f4a1eaf788600540acc2f6a9278bee76200ddec16251b0731cddcf",
+    "DESIGN.md": "97ac69d0e12788db39c39400cdf196d549741369cc796a72916c25e9b96b7e9c",
+    "EVIDENCE.json": "12ca3bf6ddcf203bbb49bbfb8ff107fe061444bc3b726e7483f687ae0a595492"
+  },
+  "design": {
+    "source": "同じ西窓の入口から差す窓桟で二層に分かれた暖かい斜光。",
+    "transport": "光中の透明な気流と、層の中だけを漂う大小の浮遊微粒子。",
+    "receiver": "石の床にだけ補助的に弱い光を返す。",
+    "boundary": "現行R1と同一の静的背景と窓の位置。マップにはエフェクトを焼き込まない。",
+    "audio": "新規音源なし。R1の任意環境音を継承、初期OFF。"
+  },
+  "gameIntegration": "not-integrated",
+  "adoption": "not-adopted"
+}
