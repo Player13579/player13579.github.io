@@ -1,0 +1,87 @@
+{
+  "schema": "dva-emergency-meeting-inline/v1",
+  "groupId": "emergency-meeting-convened-astra62",
+  "versionId": "emergency-meeting-convened-astra62-r5",
+  "title": "緊急会議の開催 R5",
+  "creativeEdition": 5,
+  "creativeEditionLimit": 5,
+  "creativeIterationStopped": true,
+  "additionalCreativeEditionsRemaining": 0,
+  "userReviewStatus": "waiting",
+  "userReviewReason": "creative-edition-limit",
+  "creativeAuthor": "GPT-6.2-Astra",
+  "creatorModelId": "gpt-6.2-astra",
+  "creativeAuthorModelReturned": "gpt-6.2-astra",
+  "creativeAuthorReasoningEffort": "high",
+  "creativeExecution": "OpenAI Responses API",
+  "creativeInputSha256": "519a4549879cf5315cd7809d22b9111ba66f2539a4953744f2dcd2bd4ed7346f",
+  "source": {
+    "publicBase": "39a3f8d57ecc23ed51b0a4ec89b90dfd55a674e1",
+    "creativeRoot": "emergency-meeting-convened-astra62-r1",
+    "previousEdition": "emergency-meeting-convened-astra62-r4",
+    "rootShaderSha256": "a6685561b5ba8375df5fb4ca60886d56d217a9764cea767dfb5ba2ea67a89871",
+    "previousShaderSha256": "1d19f7eb1e4c1ade0b3f21fa3d61693fc126c5993994744832e305f98dc9f439",
+    "basisRepository": "Player13579/B",
+    "basisCommit": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+    "basisBaseBlob": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "basisExtensionBlob": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "design": {
+    "designJa": "「緊急会議の開催」通常創作版5（emergency-meeting-convened-astra62-r5）。一打を読む手掛かりを、左縁の明るさだけでなく、そのすぐ内側に戻る暗い隙間に置く。球は速度を残して左縁に達し、打った直後から離れる。鐘体が左へ振れる間も、鐘に対して見れば球は右へ抜けている。明るさは球を追わない。左の丸縁に短く蜜色が走り、その縁につながった裾から肩まで、真鍮の丸みが広く見える時間をつくる。R4の54 msの打点表示と、場所ごとに遅れて立ち上がる面応答に代えて、一つの短い山の立ち下がりと面の広がりを重ねた。戻りでは球を再び打点へ振らず、光も振れに合わせて明滅させない。",
+    "retainedJa": "R1の、開催が確定した瞬間だけを知らせる匿名の吊り鐘を保つ。固定支持と可動の吊り金、暖かい鋳造真鍮、暗い楕円の口とその向こうの舌は同じ配置。外口幅は68.4ローカル単位で、公称約68 CSS px。原点、倍率、待機時の色は変えない。版識別以外は既存ホスト、プレビュー、音声を変更しない。明示的な emergencyMeetingStarted、phase が meeting、有効で未処理の meetingId という受理条件と重複排除はそのまま。PCMの起点は195 ms、失効は1170 msで、1140 ms以降は待機時と同じ描画になる。\n鐘に固定した揺動断面で、球半径は6.8、内壁は x=±31.5。球中心の横位置を x=−24.7f とする。接近中は u=t/195 として f=u²(1.2−0.2u)。これは0から1へ単調に増え、終端の速度はゼロではない。腕長 L=(24.7²+8.5²)/17、中心の高さは下向き座標で y=64−x²/(L+√(L²−x²))。したがって195 msで中心は (−24.7,55.5)、球の左端だけが左内壁の (−31.5,55.5) に触れる。以後の秒数を s とすると、f=(1−6s)exp(−3s) に、0.500秒から0.945秒で1から0になる滑らかな係数を掛ける。元の式は接触後ただちに1未満となり、最小でも s=0.5 で −2exp(−1.5)。よって接触後は常に |x|+6.8<31.5 で、反対側も打たない。左壁までの水平余裕は20 ms後に約4.2、60 ms後には約11.5単位ある。これは断面の寸法であって、全幅がそのまま暗い画素になるという意味ではない。低減時はこの断面ごと回す鐘体角だけを27%にする。",
+    "causalOpticsJa": "縁の山は、接触後130 msを0から1に正規化した z に対する P=(256/27)z(1−z)³。32.5 ms後に一度だけ頂点を通り、平らな保持区間はない。打点の近傍と手前の丸縁のうち、真鍮が見える部分だけが芯になる。同じ山をそこまで積分した割合 D=1−(1−z)⁴(1+4z) で、暖色の届く縁の長さと、外板を包む範囲を決める。面では左から回り込む角度と口からの高さを使い、裾では横に、肩では少し狭く丸みに沿って広げる。点々と順に灯すのではなく、打点側を残したまま一続きの面が開く。最初の鐘体角の極大は打撃の約75 ms後で、この時点では芯が下り坂に入り、面にはすでに山の積分の約9割が渡っている。その後は面の範囲が定まり、残る色は減衰して打撃後830 msで消える。\n丸い肩には球面の法線、広がった裾には半径の勾配を含む法線を使う。正面の広い反射と横を向いた銅色の暗部を残し、線形色で各成分に残された明るさの範囲だけを暖色に使う。口はこの外板より手前で暗く描き、腕と球は開口越しか外形より下にだけ見せる。手前の縁による部分的な遮蔽は二度目の衝突ではない。今回はR4の輪郭外のにじみを使わず、開いた隙間に光を塗り足さない。これはUI上で打たれた場所を示す表示であり、実物の真鍮が打撃で発光するという表現ではない。背景や支持には作用せず、最後に一度だけsRGBに符号化する。",
+    "comparisonJa": "公開UIで初期選択と各版の表示先を確かめ、R1・R4・R5を同じ公称ビューポート、DPR、scale、口幅で通常速度再生する。リフレッシュ条件と実際の提示フレーム間隔をそろえて比較し、195 msがフレーム間に落ちる再生も含める。まず拡大せず、左へ詰める球、一打、明るい縁から離れる球との間に戻った暗部を順に読めるかを見る。特にR4とR5では、球が左に貼り付いて見えないか、反動を二打目と見誤らないか、最初の大きな振れですでに裾と肩が一つの真鍮面として明るく見えるかを比べる。固定支持を基準に減衰と復帰まで見届け、動きの低減時にも同じ順序で見る。聴感は既存の通常の音声許可経路で、一音の立ち上がりと余韻、停止・置換・非表示での打ち切りを実際に聴く。Verifyは無音のままにする。\n断面式の極値、PCMの開始サンプル、同一IDや不正な通知の拒否はCPUで照合できる。時刻を固定した195 msの接点、1140–1169 ms・失効後と待機像の一致は描画診断に分ける。コンパイル、GPU提出、新しいIDでの再生と停止、親画面の切替もそれぞれ別の確認で、どれも通常速度での見えや音の代用にはしない。既知なのは、R4単体で鐘・口・左へ動く舌、再生後の提出、自然終了、再生し直しと手動停止が見られ、公開親画面でR4の初期選択、四版の選択器、R3からR4への切替と鐘が見られたこと。R1・R3にも鐘と口、舌の移動と再生動作の観察がある。同寸・通常速度での単打の連続性、減衰、面の明るさの改善は未判定で、欠陥が確認されたわけではない。R5のコンパイル、実表示、聴感、改善の成否も未確認である。"
+  },
+  "entry": "gallery.html",
+  "originalStandalone": "index.html",
+  "lifetimeMs": 1170,
+  "uniformBytes": 32,
+  "fixture": "emergencyMeetingStarted",
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "audioDesign": "The existing announcement gate and PCM synthesis remain identical after the version export.",
+  "thresholds": {
+    "contactMs": 195,
+    "expiresMs": 1170,
+    "nominalLipCssPx": 68.4
+  },
+  "files": [
+    {
+      "path": "announcement.mjs",
+      "bytes": 1407,
+      "sha256": "281f7147dfdd043290f52e8fd66d663857ebbfe14a4d848c73226c8e16e9d508"
+    },
+    {
+      "path": "effect.wgsl",
+      "bytes": 6173,
+      "sha256": "265284b17aa9d259c8b0f128e08ee3107885910a45bbc79a11361a680c530e16"
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "bytes": 17797,
+      "sha256": "806af533bd0467b591749260ecb920c73b8c858d396fece0024079732d3edc77"
+    },
+    {
+      "path": "gallery-effect.mjs",
+      "bytes": 637,
+      "sha256": "2cee6961f727ed3aeeb5a25d769589a788212bf947964799c9c1d39d7c17152d"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 1368,
+      "sha256": "d4c38988fe48901d8555bbf61c1f4322ee9cb2d718320d228c2239c6b32f45a0"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1494,
+      "sha256": "4bfb38a24f860d7339315a178755e331f1f6f727eb59b2ca2fd9ded6bdd95e31"
+    },
+    {
+      "path": "preview.mjs",
+      "bytes": 7630,
+      "sha256": "867729200b636e54ee901d14a8a8cf173674a9e55be5384b7d97cae676317d0d"
+    }
+  ]
+}
