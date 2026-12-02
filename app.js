@@ -29223,7 +29223,7 @@ function startUnrequestedVisibleWalkSheet(entry, image, textures = state.texture
   return startGameplayOptionalTexture(textures, image, source);
 }
 function retryBrokenVisibleWalkSheet(entry, image, textures = state.textures) {
-  if (state.screen !== 'game' || document.hidden || webgpuMainApp.visible ||
+  if (state.screen !== 'game' || document.hidden ||
       !entry?.assetPath || !image || image.complete !== true ||
       image.naturalWidth !== 0 || image.naturalHeight !== 0) return false;
   const source = (textures?.pendingSources || []).find(([candidate]) => candidate === image)?.[1];
