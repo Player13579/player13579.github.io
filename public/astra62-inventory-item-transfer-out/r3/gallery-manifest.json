@@ -1,0 +1,84 @@
+{
+  "schema": "dva-item-transfer-inline/v1",
+  "groupId": "inventory-item-transfer-out-astra62",
+  "versionId": "inventory-item-transfer-out-astra62-r3",
+  "title": "所持アイテムの譲渡・送り手 R3",
+  "creativeEdition": 3,
+  "creativeEditionLimit": 5,
+  "creativeAuthor": "GPT-6.2-Astra",
+  "creatorModelId": "gpt-6.2-astra",
+  "creativeAuthorModelReturned": "gpt-6.2-astra",
+  "creativeAuthorReasoningEffort": "high",
+  "creativeExecution": "OpenAI Responses API",
+  "creativeInputSha256": "03781cde15c280739b9544a6852558b7760daa2190bc34afd74fd189637523f1",
+  "source": {
+    "publicBase": "221d9c8e9d17374649065e5762a4d993e070837c",
+    "creativeRoot": "inventory-item-transfer-out-astra62-r1",
+    "previousEdition": "inventory-item-transfer-out-astra62-r2",
+    "rootShaderSha256": "fbe0f08ee41585829460b223f0b746193f8110ddd0fb8d4247ef1b5dd0c70518",
+    "previousShaderSha256": "1b2fd702178ca531c981986dc1a1814125001cdd97b9396ccaadaebb68c4536e",
+    "basisRepository": "Player13579/B",
+    "basisCommit": "3fdbaa6e53fe82273ed75ae1a525f1b2579c49c7",
+    "basisBaseBlob": "4660b1b37013b4cd1c1fc24201a1696a0eee6dbb",
+    "basisExtensionBlob": "e0fe7a0ea4191d0b24b1ab468e00ae0a73280606"
+  },
+  "design": {
+    "designJa": "所持アイテムの譲渡・送り手 R3（inventory-item-transfer-out-astra62-r3）は、包みの後端が出口に隠れる瞬間を接触音の基準にする。各包みは自分の開始時刻（115 ms、以降260 ms間隔）まで元の枠に留まる。最初の包みでは366 msで前端が出口にかかり、残る84 msで幅16.6単位の紙面が順に隠れ、450 msで後端が隠れる。帯と荷札も紙面と同じ境界で切る。包みを消すためのフェードは使わない。",
+    "retainedJa": "変更対象はeffect.wgslのみ。中央基準の投影、ホストのscale、幅112単位の収納部、各枠の位置を維持する。薄紫の包み、紫の縦帯、暖色の紙札を残し、右端の対象からbefore−after個だけを送る。停止時と1310 ms以降はafter個を元の枠に描き、床と出口の応答を切る。reducedMotionでは水平経路を変えず、持ち上げ幅だけを4.5から0.4単位にする。本人が現在所有するアイテムの確定済み送出、新しい単調増加ID、before−amount＝afterの照合は既存ホストの役割とし、selfVisibleが無効なら収納部も描かない。fixtureはサーバーの生フィールドを示すものではない。選択、PCM、verify時の消音は変更しない。",
+    "causalOpticsJa": "移動中は、紙面の右寄りと下側を少し明るくし、まだ見えている輪郭からの距離で、そのすぐ下の床へ柔らかく明るさを広げる。出口では、隠れた幅が増すほどこの床の寄与を弱め、代わりに同じ高さの出口手前の床、壁面、右向き山形を短く明るくする。後端が隠れた後は受け側の描画位置を固定し、184 msで通常色に戻す。床の上に包みを、包みの手前に壁を描くので、残る包みの紙面は反応しない。壁の向こうへ光の筋を通さず、山形は自身の面色だけを変える。これは本人の収納部から一方向に出たことを読むためのUI上の明度変化で、ワールド照明や受取人への到着ではない。",
+    "comparisonJa": "R1のTerra/Sol観察（2026-11-26 22:01 JST）では、送り手側で包みが一個減ったことは読み取れたが、その時刻・寸法では動作域の明るさが不足していた。R2の公開コードには紙面の増光、可視輪郭から5単位までの床の応答、出口壁の応答がある。R2の補間では450 msより前に後端が隠れ得るが、これはコードから分かる位置関係で、観察済みの不具合ではない。梱包記録は起動、改善、失敗、品質合格の証拠にはしない。比較ではR1・R2・R3のビューポート、DPR、scaleを揃え、通常速度でpartial（3→2）、last（1→0）、batch（3→0）を見る。該当する450・710・970 ms付近で後端の遮蔽と出口の応答を照合し、応答が収まるまで床と山形を追う。途中停止と1310 ms経過後の残数・枠位置・残光、reducedMotionでの水平経路、無効fixtureで送り手表示が出ないこと、verify時の消音も確認項目とする。今回のコンパイル、実GPUでの実行、実寸での視認、試聴、品質判定は未実施。"
+  },
+  "entry": "gallery.html",
+  "originalStandalone": "index.html",
+  "lifetimeMs": 1310,
+  "uniformBytes": 48,
+  "fixture": "partial",
+  "adoption": "unknown",
+  "userAdopted": false,
+  "quality": "not-reviewed",
+  "gameIntegration": "not-connected",
+  "audioDesign": "Existing confirmed sender gate and PCM synthesis are identical after the version export; the gallery uses the partial fixture.",
+  "thresholds": {
+    "motionStartMs": 115,
+    "exitContactMs": 450,
+    "parcelStaggerMs": 260,
+    "expiresMs": 1310
+  },
+  "files": [
+    {
+      "path": "effect.wgsl",
+      "bytes": 6603,
+      "sha256": "6247944be8e65e71bc9c860d1e728fb81cab04a5a0844e09da18fbcb950217b0"
+    },
+    {
+      "path": "gallery-adapter.mjs",
+      "bytes": 17797,
+      "sha256": "6227453cd354adfbed5b04326d597433eba511ecd67c542702185a0e1949ec19"
+    },
+    {
+      "path": "gallery-effect.mjs",
+      "bytes": 231,
+      "sha256": "8bd0da96a741db3fa9a7e299557722b835e928ae6ee36f5635ceaeb6f9a45dbf"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 1404,
+      "sha256": "2f2fbd6c085eaaff8b06da27cd59063d1d2861c82d49fa06fb625caadfa110b9"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1999,
+      "sha256": "f2ce8efe5693bed169b9029bdacbcc8f55f61346324ca4532aed31b5e35607a9"
+    },
+    {
+      "path": "preview.mjs",
+      "bytes": 8181,
+      "sha256": "b74852423f3503a3dd82174503035846bc03b2d7669a74ece993bcd3d7734a59"
+    },
+    {
+      "path": "transfer.mjs",
+      "bytes": 2043,
+      "sha256": "a805b7a4bdbc4e92ec138a672623c2c66034c86d1f7d84bd13c02a3e54512e3e"
+    }
+  ]
+}
