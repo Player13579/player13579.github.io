@@ -34924,7 +34924,10 @@ function loadCriticalMapTexture(image, source, activeOwner = null) {
     if (currentGame(activeOwner)) {
       if (existing.status === "failed") {
         if (currentGame(existing.activeOwner)) reportFailure(existing.activeOwner);
-      } else existing.activeOwner = activeOwner;
+      } else {
+        if (!existing.activeOwner) existing.titleHandoffOwner = activeOwner;
+        existing.activeOwner = activeOwner;
+      }
     }
     return existing.cancel;
   }
@@ -34972,9 +34975,9 @@ function loadCriticalMapTexture(image, source, activeOwner = null) {
     if (retryTimer !== null) return;
     if (retries >= 3) {
       load.status = "failed";
-      // A shared request can start on title (null) or in another room.
-      // Attribute its terminal failure to who started the actual request.
-      load.activeOwner = attemptOwner;
+      // Retain request ownership, except that the first live room can
+      // adopt an in-flight title request. Later rooms need their own retry.
+      load.activeOwner = attemptOwner ?? load.titleHandoffOwner ?? null;
       image.removeEventListener("load", onLoad);
       image.removeEventListener("error", onError);
       if (currentGame(load.activeOwner)) reportFailure(load.activeOwner);
