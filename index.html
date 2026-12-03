@@ -861,6 +861,16 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
   let detach = () => {};
   let copy;
   let summary = '';
+  let copiedKind;
+  function syncCopyButton() {
+    if (!copy) return;
+    const failed = body.dataset.webgpuMainPending === 'failed';
+    copy.hidden = !completed && !failed;
+    const kind = completed ? 'final' : 'partial';
+    const label = copiedKind === kind ? 'コピー済み'
+      : completed ? '診断結果をコピー' : '途中経過をコピー';
+    if (copy.textContent !== label) copy.textContent = label;
+  }
   const play = document.getElementById('titlePlayButton');
   const beforePlay = () => {
     if (markedPlay) return;
@@ -900,6 +910,7 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
       orientation: window.screen?.orientation?.type || null,
       dpr: n(window.devicePixelRatio),
       canvasBacking: [n(canvas?.width), n(canvas?.height)], canvasVisibility, canvasReady,
+      renderFailed: body.dataset.webgpuMainPending === 'failed',
       visualPage: [n(vv?.pageTop), n(vv?.offsetTop)],
       scrollingRoot: [n(document.scrollingElement?.scrollTop),
         n(document.scrollingElement?.clientHeight), n(document.scrollingElement?.scrollHeight)],
@@ -933,6 +944,7 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
       stage === 'PLAY' ? title : ''
     ].filter(Boolean).join('\n');
     output.textContent = summary;
+    syncCopyButton();
     return snapshot;
   }
   let lastGeometry = '';
@@ -953,7 +965,7 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
     }
     completed = true;
     if (!queryEnabled) detach();
-    if (copy) copy.hidden = false;
+    syncCopyButton();
   }
   const output = document.createElement('span');
   out.append(output);
@@ -964,11 +976,14 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
     copy.textContent = '診断結果をコピー';
     copy.style.cssText = 'margin:6px auto 0;pointer-events:auto';
     copy.addEventListener('click', async () => {
+      const copyKind = completed ? 'final' : 'partial';
       stages.atCopy = capture();
-      const report = JSON.stringify({ schema: 'dva-viewport-stages-v3', stages }, null, 2);
+      const report = JSON.stringify({ schema: 'dva-viewport-stages-v3',
+        complete: copyKind === 'final', stages }, null, 2);
       try {
         await navigator.clipboard.writeText(report);
-        copy.textContent = 'コピー済み';
+        copiedKind = copyKind;
+        syncCopyButton();
       } catch {
         output.textContent = report;
         out.style.pointerEvents = 'auto';
@@ -998,7 +1013,7 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
   };
   const changes = new MutationObserver(settle);
   let ro;
-  changes.observe(body, { attributes:true, attributeFilter:['class'] });
+  changes.observe(body, { attributes:true, attributeFilter:['class', 'data-webgpu-main-pending'] });
   changes.observe(root, { attributes:true, attributeFilter:['class', 'data-field-renderer'] });
   const canvas = document.getElementById('webgpuMainCanvas');
   if (canvas) changes.observe(canvas, { attributes:true, attributeFilter:['style'] });
