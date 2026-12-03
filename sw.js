@@ -990,8 +990,8 @@ const BOOT_CRITICAL_ASSETS = new Set([
   "/icon.png",
   "/assets/title-hero-v466.png",
   ...REQUIRED_RENDER_BOOT_ADDITIONS,
-  "/offline-server-worker-limit-break-auto-ec-r922-common-dodge-idea-r1-wipe-r1.js",
-  "/offline-server-main-limit-break-auto-ec-r922-common-dodge-idea-r1-wipe-r1.js",
+  "/offline-server-worker-limit-break-auto-ec-r922-common-dodge-idea-r1-wipe-r1-stopforecast-r1.js",
+  "/offline-server-main-limit-break-auto-ec-r922-common-dodge-idea-r1-wipe-r1-stopforecast-r1.js",
 ]);
 const PRECACHE_CONCURRENCY = 4;
 // Reserve the same three noncritical cache positions after the new boot entries.
@@ -1000,6 +1000,12 @@ const RUNTIME_CACHE_MAX_ENTRIES = 128 + REQUIRED_RENDER_BOOT_ADDITIONS.length;
 // Keep the offline execution sources once fetched, without adding cold
 // installation downloads. These keys are immutable per current bundle.
 const SOLO_ENGINE_RETENTION = Object.freeze([
+  {
+    "path": "/offline-server-worker-limit-break-auto-ec-r922-common-dodge-idea-r1-wipe-r1-stopforecast-r1.js",
+    "bytes": 1024110,
+    "sha256": "f8b5a6cbdc8453600adf21f0c2f0f7535e65710bd3fd62df9ac7fc10e000a1f5",
+    "mime": "text/javascript"
+  },
   {
     "path": "/offline-server-worker-limit-break-auto-ec-r922-common-dodge-idea-r1-wipe-r1.js",
     "bytes": 1023840,
@@ -1022,6 +1028,12 @@ const SOLO_ENGINE_RETENTION = Object.freeze([
     "path": "/offline-server-worker-limit-break-auto-ec-r922.js",
     "bytes": 1021587,
     "sha256": "9402c7bc47057104928753dec895b6ee5b94a059c1dd30e87359ef464c44d452",
+    "mime": "text/javascript"
+  },
+  {
+    "path": "/offline-server-main-limit-break-auto-ec-r922-common-dodge-idea-r1-wipe-r1-stopforecast-r1.js",
+    "bytes": 1023927,
+    "sha256": "f2edb96dc0137a29c08067e231f077a7f993e821b3e74325e3f49df90366b4cb",
     "mime": "text/javascript"
   },
   {
