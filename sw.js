@@ -1378,6 +1378,17 @@ function commitRuntimeResponse(request, response) {
   return operation;
 }
 
+let shellCacheMutation = Promise.resolve();
+function commitNavigationShell(response) {
+  // The protected canonical shell must not wait on unrelated asset bodies.
+  const operation = shellCacheMutation.catch(() => {}).then(async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put("/index.html", response);
+  });
+  shellCacheMutation = operation;
+  return operation;
+}
+
 async function matchRuntimeResponse(request) {
   const key = runtimeCacheKey(request);
   if (!key) return null;
@@ -1814,7 +1825,7 @@ self.addEventListener("fetch", (event) => {
     if (gameplayNavigation) {
       if (!validGameShellCacheResponse(response) || latestNavigationSuccess > requestOrder) return;
       latestNavigationSuccess = requestOrder;
-      return commitRuntimeResponse("/index.html", response.clone());
+      return commitNavigationShell(response.clone());
     }
     // Non-navigation requests to the shell aliases cannot replace this slot.
     if (url.pathname === "/" || url.pathname === "/index.html") return;
