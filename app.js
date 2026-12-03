@@ -23,6 +23,18 @@ function createClientStorage(getBackend = () => globalThis.localStorage) {
         pending.delete(key);
       } catch { /* Keep this session usable when persistence is unavailable. */ }
     },
+    tryMergeItem(key, merge) {
+      key = String(key);
+      try {
+        const backend = getBackend();
+        const previous = backend.getItem(key);
+        const next = String(merge(previous));
+        if (next !== previous) backend.setItem(key, next);
+        fallback.set(key, next);
+        pending.delete(key);
+        return true;
+      } catch { return false; }
+    },
     removeItem(key) {
       key = String(key);
       fallback.set(key, null);
@@ -2342,13 +2354,44 @@ function renderHackerAbilityDock(data = state.data, force = false) {
 const soloMissionIds = ["movement", "combat", "defense", "emp", "cpu-gravity", "cpu-stage2"];
 const retiredSoloMissionIds = new Set(["intel"]);
 
+const pendingSoloMissionIds = new Set();
+const soloSaveRetryDelays = [250, 1000, 4000];
+let soloSaveRetry = null;
+let soloSaveAttempt = 0;
+
+function flushSoloMissionCompletions() {
+  if (!pendingSoloMissionIds.size) return;
+  if (clientStorage.tryMergeItem(storage.soloMissions, (current) => {
+    const saved = JSON.parse(current ?? "[]");
+    if (!Array.isArray(saved)) throw new TypeError("Invalid saved drill progress");
+    return JSON.stringify([...new Set([...saved, ...pendingSoloMissionIds])]);
+  })) {
+    pendingSoloMissionIds.clear();
+    if (soloSaveRetry !== null) clearTimeout(soloSaveRetry);
+    soloSaveRetry = null;
+    soloSaveAttempt = 0;
+  } else if (soloSaveRetry === null && soloSaveAttempt < soloSaveRetryDelays.length) {
+    soloSaveRetry = setTimeout(() => {
+      soloSaveRetry = null;
+      flushSoloMissionCompletions();
+    }, soloSaveRetryDelays[soloSaveAttempt++]);
+  }
+}
+
+window.addEventListener("pagehide", flushSoloMissionCompletions);
+window.addEventListener("focus", flushSoloMissionCompletions);
+
 function completedSoloMissions() {
+  const completed = new Set(pendingSoloMissionIds);
   try {
     const value = JSON.parse(clientStorage.getItem(storage.soloMissions) || "[]");
-    return new Set(Array.isArray(value) ? value.filter((id) => soloMissionIds.includes(id) || retiredSoloMissionIds.has(id)) : []);
-  } catch {
-    return new Set();
-  }
+    if (Array.isArray(value)) {
+      for (const id of value) {
+        if (soloMissionIds.includes(id) || retiredSoloMissionIds.has(id)) completed.add(id);
+      }
+    }
+  } catch { /* Keep the current session's new completions visible. */ }
+  return completed;
 }
 
 function updateSoloProgressUi() {
@@ -2372,8 +2415,8 @@ function recordSoloMissionCompletion(missionId) {
   if (!soloMissionIds.includes(missionId)) return false;
   const completed = completedSoloMissions();
   const added = !completed.has(missionId);
-  completed.add(missionId);
-  clientStorage.setItem(storage.soloMissions, JSON.stringify([...completed]));
+  pendingSoloMissionIds.add(missionId);
+  flushSoloMissionCompletions();
   updateSoloProgressUi();
   return added;
 }
