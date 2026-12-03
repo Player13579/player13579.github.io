@@ -1741,6 +1741,26 @@ async function respondToGameNavigation(networkResult) {
   }
 }
 
+const STATION_BASE_FALLBACK_GRACE_MS = 2500;
+const STATION_BASE_FALLBACK_PATH = "/assets/generated/field-aurelia-corridor-objects-v318.webp";
+const STATION_BASE_FALLBACK_ENTRY = STATION_IMMUTABLE_RETENTION.find(
+  entry => entry.path === STATION_BASE_FALLBACK_PATH
+);
+
+async function respondToStationMap(request, network) {
+  let timer;
+  let verified;
+  const warm = () => verified ??= matchRuntimeResponse(request).then(cached =>
+    cached ? verifiedSoloEngineResponse(cached, STATION_BASE_FALLBACK_ENTRY, true) : null
+  ).catch(() => null);
+  const normal = network.then(async response => response.ok ? response :
+    (await warm()) || response).catch(async () => (await warm()) || Response.error());
+  const slow = new Promise(resolve => {
+    timer = setTimeout(resolve, STATION_BASE_FALLBACK_GRACE_MS);
+  }).then(warm).then(response => response || normal);
+  return Promise.race([normal, slow]).finally(() => clearTimeout(timer));
+}
+
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
@@ -1759,6 +1779,18 @@ self.addEventListener("fetch", (event) => {
       if (await validBarrierBootShader(response)) return response;
       return new Response("DVA barrier shader unavailable", { status: 503 });
     })());
+    return;
+  }
+
+  // Restrict delayed cache fallback to the exact immutable Station image.
+  // Keep navigation, partial resources, and all other map URLs unchanged.
+  if (STATION_BASE_FALLBACK_ENTRY && url.pathname === STATION_BASE_FALLBACK_PATH &&
+      event.request.destination === "image") {
+    const network = fetch(event.request);
+    event.waitUntil(network.then(response => {
+      if (response.ok) return commitRuntimeResponse(event.request, response.clone());
+    }).catch(() => {}));
+    event.respondWith(respondToStationMap(event.request, network));
     return;
   }
 
