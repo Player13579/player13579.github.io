@@ -1770,18 +1770,74 @@ const STATION_BASE_FALLBACK_ENTRY = STATION_IMMUTABLE_RETENTION.find(
   entry => entry.path === STATION_BASE_FALLBACK_PATH
 );
 
-async function respondToStationMap(request, network) {
+// Fetch resolves at the headers. Keep the existing fallback window open
+// until this immutable image actually starts arriving; stream the remainder.
+async function stationResponseAfterFirstBytes(response) {
+  if (response.status !== 200 || response.redirected || !response.body) return response;
+  const reader = response.body.getReader();
+  let first;
+  try {
+    do { first = await reader.read(); } while (!first.done && !first.value?.byteLength);
+  } catch (error) {
+    reader.releaseLock();
+    throw error;
+  }
+  if (first.done) {
+    reader.releaseLock();
+    throw new Error("Station response has no image body");
+  }
+  const stream = new ReadableStream({
+    async pull(controller) {
+      if (first) {
+        controller.enqueue(first.value);
+        first = null;
+        return;
+      }
+      try {
+        const next = await reader.read();
+        if (next.done) { reader.releaseLock(); controller.close(); }
+        else controller.enqueue(next.value);
+      } catch (error) {
+        reader.releaseLock();
+        controller.error(error);
+      }
+    },
+    cancel(reason) {
+      return reader.cancel(reason).finally(() => reader.releaseLock());
+    }
+  }, { highWaterMark: 0 });
+  const headers = new Headers(response.headers);
+  if (headers.has("content-encoding")) {
+    headers.delete("content-encoding");
+    headers.delete("content-length");
+  }
+  return new Response(stream, { status: response.status, statusText: response.statusText, headers });
+}
+
+async function respondToStationMap(request, network, abortNetwork) {
   let timer;
   let verified;
   const warm = () => verified ??= matchRuntimeResponse(request).then(cached =>
     cached ? verifiedSoloEngineResponse(cached, STATION_BASE_FALLBACK_ENTRY, true) : null
   ).catch(() => null);
-  const normal = network.then(async response => response.ok ? response :
-    (await warm()) || response).catch(async () => (await warm()) || Response.error());
+  const tryWarm = async fallback => {
+    const response = await warm();
+    return response ? { response, warm: true } : fallback;
+  };
+  const normal = network.then(async response => response.ok
+    ? { response: await stationResponseAfterFirstBytes(response), warm: false }
+    : tryWarm({ response, warm: false })
+  ).catch(() => tryWarm({ response: Response.error(), warm: false }));
   const slow = new Promise(resolve => {
     timer = setTimeout(resolve, STATION_BASE_FALLBACK_GRACE_MS);
-  }).then(warm).then(response => response || normal);
-  return Promise.race([normal, slow]).finally(() => clearTimeout(timer));
+  }).then(() => tryWarm(normal));
+  try {
+    const choice = await Promise.race([normal, slow]);
+    if (choice.warm) abortNetwork();
+    return choice.response;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 self.addEventListener("fetch", (event) => {
@@ -1809,11 +1865,12 @@ self.addEventListener("fetch", (event) => {
   // Keep navigation, partial resources, and all other map URLs unchanged.
   if (STATION_BASE_FALLBACK_ENTRY && url.pathname === STATION_BASE_FALLBACK_PATH &&
       event.request.destination === "image") {
-    const network = fetch(event.request);
+    const controller = new AbortController();
+    const network = fetch(event.request, { signal: controller.signal });
     event.waitUntil(network.then(response => {
       if (response.ok) return commitRuntimeResponse(event.request, response.clone());
     }).catch(() => {}));
-    event.respondWith(respondToStationMap(event.request, network));
+    event.respondWith(respondToStationMap(event.request, network, () => controller.abort()));
     return;
   }
 
