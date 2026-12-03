@@ -29229,7 +29229,7 @@ function authoredEntryReady(entry, image) {
   return entry.cycle.every(frame => authoredFrameGeometryValid(frame, image) && Number.isFinite(frame.duration) && frame.duration > 0);
 }
 // The scene gate and command must use the same identity/direction sheet pair.
-function readyAuthoredLocomotionSheet(base, images, mode, allowDashFallback) {
+function readyAuthoredLocomotionSheet(base, images, mode, allowDashFallback, allowPendingSlow = false) {
   const entry = authoredModeEntry(base, mode);
   const image = authoredModeImage(images, mode);
   if (!(images?.walk && !images?.[mode]) && entry && authoredEntryReady(entry, image))
@@ -29237,11 +29237,15 @@ function readyAuthoredLocomotionSheet(base, images, mode, allowDashFallback) {
   // A speed-mode Image is allocated before it decodes. If dash pixels are
   // unavailable, preserve the gait but borrow only this actor/direction's
   // validated walk image and its own atlas metadata, never an action sheet.
-  if (images?.walk && (!images?.[mode] || (allowDashFallback && mode === 'dash'))) {
+  // Keep a playing frame drawable while the exact slow sheet is in flight.
+  // Unrequested, unrelated or failed sources still follow normal demand/retry.
+  const pendingSlow = allowPendingSlow && mode === 'slow' && image?.complete === false &&
+    !!image.getAttribute?.('src') && retryMatchesAuthoredSlowSource(entry, image);
+  if (images?.walk && (!images?.[mode] || (allowDashFallback && mode === 'dash') || pendingSlow)) {
     const walkEntry = authoredModeEntry(base, 'walk');
     const walkImage = images.walk;
     if (walkEntry && authoredEntryReady(walkEntry, walkImage))
-      return { entry: walkEntry, image: walkImage };
+      return { entry: walkEntry, image: walkImage, pendingSlow };
   }
   return null;
 }
@@ -30076,7 +30080,8 @@ function buildWebGPUAuthoredPlayerSpriteCommand(sourcePlayer, data, view) {
   const baseEntry = AUTHORED_CHARACTER_MOTION_MANIFEST.identities?.[identity]?.[direction];
   let movementMode = walkMotionMode(player);
   const images = state.textures.authoredCharacterMotion?.[identity]?.[direction];
-  const selected = readyAuthoredLocomotionSheet(baseEntry, images, movementMode, !action);
+  const selected = readyAuthoredLocomotionSheet(baseEntry, images, movementMode, !action,
+    !action && data.phase === 'playing');
   if (!selected) return null;
   let { entry, image } = selected;
   let frame, body;
@@ -30096,7 +30101,8 @@ function buildWebGPUAuthoredPlayerSpriteCommand(sourcePlayer, data, view) {
     if (!requestedMoving) resetAuthoredWalkLifecycle(player);
     let gaitFrame = 0, moving = false;
     if (requestedMoving) {
-      gaitFrame = walkAnimationFrame(player, motion, movementMode, authoredStrideDistance(entry, movementMode));
+      const gaitEntry = selected.pendingSlow ? authoredModeEntry(baseEntry, 'slow') : entry;
+      gaitFrame = walkAnimationFrame(player, motion, movementMode, authoredStrideDistance(gaitEntry, movementMode));
       const animation = state.walkAnimations.get(player.id);
       moving = Number.isFinite(animation?.lastDisplacedAt) &&
         (state.frameNow || performance.now()) - animation.lastDisplacedAt <= 100;
@@ -30275,7 +30281,8 @@ function captureWebGPUMainAppPlayerScene(data = state.data, viewport, camera, zo
     const base = AUTHORED_CHARACTER_MOTION_MANIFEST.identities?.[identity]?.[direction];
     const mode = action?.kind === 'damage' ? 'walk' : walkMotionMode(player);
     const images = state.textures?.authoredCharacterMotion?.[identity]?.[direction];
-    const ready = readyAuthoredLocomotionSheet(base, images, mode, !action);
+    const ready = readyAuthoredLocomotionSheet(base, images, mode, !action,
+      !action && data.phase === 'playing');
     if (!ready && visible(player) && (mode === 'walk' || (!action && (mode === 'dash' || mode === 'slow')))) {
       const demandMode = mode === 'slow' ? 'slow' : 'walk';
       const demandEntry = authoredModeEntry(base, demandMode);
