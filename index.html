@@ -890,14 +890,16 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
     const legacyStandalone = typeof navigator.standalone === 'boolean' ? String(navigator.standalone) : '–';
     const fullscreenApi = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
     if (stage === 'TITLE') title = 'title V ' + vp.join('/') + ' root ' + bounds(rr).join('..');
+    const canvasCss = rc ? getComputedStyle(canvas) : null;
+    const canvasVisibility = canvasCss?.visibility ?? null;
     const canvasReady = Boolean(stage === 'PLAY' && rc && root.dataset.fieldRenderer === 'webgpu' &&
-      canvas.style.opacity === '1');
+      canvas.style.opacity === '1' && canvasVisibility === 'visible' && canvasCss.opacity === '1');
     const snapshot = { stage, mode: displayModes, standalone: legacyStandalone, fullscreenApi,
       visual: vp, innerHeight: n(innerHeight), scrollY: n(scrollY), safeInsets: safeInsets().map(n),
       screen: [n(window.screen?.width), n(window.screen?.height)],
       orientation: window.screen?.orientation?.type || null,
       dpr: n(window.devicePixelRatio),
-      canvasBacking: [n(canvas?.width), n(canvas?.height)],
+      canvasBacking: [n(canvas?.width), n(canvas?.height)], canvasVisibility, canvasReady,
       visualPage: [n(vv?.pageTop), n(vv?.offsetTop)],
       scrollingRoot: [n(document.scrollingElement?.scrollTop),
         n(document.scrollingElement?.clientHeight), n(document.scrollingElement?.scrollHeight)],
@@ -940,7 +942,7 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
     const point = capture();
     const key = JSON.stringify(point);
     stableAttempts++;
-    if (point.stage === 'PLAY' && key === lastGeometry) {
+    if (point.canvasReady && key === lastGeometry) {
       stages.settled = point;
     } else if (stableAttempts >= 8) {
       stages.latestAfterFirst = point;
@@ -997,7 +999,7 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
   const changes = new MutationObserver(settle);
   let ro;
   changes.observe(body, { attributes:true, attributeFilter:['class'] });
-  changes.observe(root, { attributes:true, attributeFilter:['data-field-renderer'] });
+  changes.observe(root, { attributes:true, attributeFilter:['class', 'data-field-renderer'] });
   const canvas = document.getElementById('webgpuMainCanvas');
   if (canvas) changes.observe(canvas, { attributes:true, attributeFilter:['style'] });
   if (typeof ResizeObserver !== 'undefined') {
