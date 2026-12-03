@@ -975,19 +975,31 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
     copy.hidden = true;
     copy.textContent = '診断結果をコピー';
     copy.style.cssText = 'margin:6px auto 0;pointer-events:auto';
+    const manual = document.createElement('textarea');
+    manual.id = 'dvaViewportManualCopy';
+    manual.hidden = true;
+    manual.readOnly = true;
+    manual.rows = 4;
+    manual.setAttribute('aria-label', '診断結果（手動でコピー）');
+    manual.style.cssText = 'box-sizing:border-box;width:100%;max-height:min(25vh,9em);margin-top:6px;resize:none;overflow:auto;pointer-events:auto;user-select:text;-webkit-user-select:text;font:inherit';
+    let copyAttempt = 0;
     copy.addEventListener('click', async () => {
+      const attempt = ++copyAttempt;
       const copyKind = completed ? 'final' : 'partial';
       stages.atCopy = capture();
       const report = JSON.stringify({ schema: 'dva-viewport-stages-v3',
         complete: copyKind === 'final', stages }, null, 2);
       try {
         await navigator.clipboard.writeText(report);
+        if (attempt !== copyAttempt) return;
+        manual.hidden = true;
+        manual.value = '';
         copiedKind = copyKind;
         syncCopyButton();
       } catch {
-        output.textContent = report;
-        out.style.pointerEvents = 'auto';
-        output.style.userSelect = 'text';
+        if (attempt !== copyAttempt) return;
+        manual.value = report;
+        manual.hidden = false;
       }
     });
     const close = document.createElement('button');
@@ -995,12 +1007,13 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
     close.textContent = '閉じる';
     close.style.cssText = 'margin:6px 0 0 6px;pointer-events:auto';
     close.addEventListener('click', () => {
+      copyAttempt++;
       completed = true;
       detach();
       if (timer) clearTimeout(timer);
       for (const item of [pageProbe, canvasProbe, out, probe]) item.remove();
     }, { once:true });
-    out.append(copy, close);
+    out.append(copy, close, manual);
   }
   const settle = () => {
     if (completed && !queryEnabled) return;
