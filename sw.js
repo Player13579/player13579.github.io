@@ -1901,7 +1901,20 @@ async function stationResponseAfterFirstBytes(response) {
   return new Response(stream, { status: response.status, statusText: response.statusText, headers });
 }
 
-async function respondToStationMap(request, network, abortNetwork) {
+function commitVerifiedStationBaseMap(request, response) {
+  const key = runtimeCacheKey(request);
+  if (!key || !response || new URL(key, self.location.origin).pathname !== STATION_BASE_FALLBACK_PATH)
+    return Promise.resolve();
+  const operation = runtimeCacheMutation.catch(() => {}).then(async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put(key, response);
+    await trimRuntimeCache(cache);
+  });
+  runtimeCacheMutation = operation;
+  return operation;
+}
+
+async function respondToStationMap(request, network, verifiedNetwork, abortNetwork) {
   let timer;
   let verified;
   const warm = () => verified ??= matchRuntimeResponse(request).then(cached =>
@@ -1911,10 +1924,16 @@ async function respondToStationMap(request, network, abortNetwork) {
     const response = await warm();
     return response ? { response, warm: true } : fallback;
   };
-  const normal = network.then(async response => response.ok
-    ? { response: await stationResponseAfterFirstBytes(response), warm: false }
-    : tryWarm({ response, warm: false })
-  ).catch(() => tryWarm({ response: Response.error(), warm: false }));
+  const normal = network.then(async response => {
+    if (!response.ok || response.status !== 200 || response.redirected || !response.body)
+      return tryWarm({ response, warm: false });
+    const full = await verifiedNetwork;
+    if (full) {
+      void response.body.cancel().catch(() => {});
+      return { response: full, warm: false };
+    }
+    return tryWarm({ response: await stationResponseAfterFirstBytes(response), warm: false });
+  }).catch(() => tryWarm({ response: Response.error(), warm: false }));
   const slow = new Promise(resolve => {
     timer = setTimeout(resolve, STATION_BASE_FALLBACK_GRACE_MS);
   }).then(() => tryWarm(normal));
@@ -1954,10 +1973,15 @@ self.addEventListener("fetch", (event) => {
       event.request.destination === "image") {
     const controller = new AbortController();
     const network = fetch(event.request, { signal: controller.signal });
-    event.waitUntil(network.then(response => {
-      if (response.ok) return commitRuntimeResponse(event.request, response.clone());
-    }).catch(() => {}));
-    event.respondWith(respondToStationMap(event.request, network, () => controller.abort()));
+    const verifiedNetwork = network.then(response => response.status === 200 &&
+      !response.redirected && response.body
+      ? verifiedSoloEngineResponse(response.clone(), STATION_BASE_FALLBACK_ENTRY) : null
+    ).catch(() => null);
+    event.waitUntil(verifiedNetwork.then(response =>
+      response && commitVerifiedStationBaseMap(event.request, response.clone())
+    ).catch(() => {}));
+    event.respondWith(respondToStationMap(event.request, network, verifiedNetwork,
+      () => controller.abort()));
     return;
   }
 
