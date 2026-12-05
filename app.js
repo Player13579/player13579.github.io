@@ -34967,6 +34967,12 @@ function loadCriticalFacilityTexture(image, source, { box = false } = {}) {
 
 function loadCriticalMapTexture(image, source, activeOwner = null) {
   const existing = criticalMapImageLoads.get(image);
+  // The pinned Station map must satisfy the same size contract as WebGPU.
+  const stationSource = /^\/?assets\/generated\/field-aurelia-corridor-objects-v318\.webp(?:[?#]|$)/
+    .test(source);
+  const mapSizeReady = () => stationSource
+    ? image.naturalWidth === 4800 && image.naturalHeight === 3400
+    : image.naturalWidth > 0;
   const currentGame = owner => owner !== null && requiredMapSnapshotOwned(owner);
   const reportFailure = owner => setWebGPUMainFailure(
     new Error("Required map image could not be loaded after retries"),
@@ -35002,7 +35008,7 @@ function loadCriticalMapTexture(image, source, activeOwner = null) {
   };
   const onLoad = () => {
     if (load.status !== "loading") return;
-    if (image.naturalWidth > 0) {
+    if (mapSizeReady()) {
       clearWatchdog();
       load.status = "loaded";
     } else retry();
@@ -35026,7 +35032,7 @@ function loadCriticalMapTexture(image, source, activeOwner = null) {
   const retry = () => {
     if (load.status !== "loading") return;
     clearWatchdog();
-    if (image.complete && image.naturalWidth > 0) return;
+    if (image.complete && mapSizeReady()) return;
     if (retryTimer !== null) return;
     if (retries >= 3) {
       load.status = "failed";
@@ -35041,7 +35047,7 @@ function loadCriticalMapTexture(image, source, activeOwner = null) {
     retries += 1;
     retryTimer = window.setTimeout(() => {
       retryTimer = null;
-      if (load.status === "loading" && image.complete && image.naturalWidth > 0) {
+      if (load.status === "loading" && image.complete && mapSizeReady()) {
         onLoad();
         return;
       }
@@ -35055,7 +35061,7 @@ function loadCriticalMapTexture(image, source, activeOwner = null) {
     image.src = takeover ? `${source}${separator}mapGameRetry=${retries}` :
       retries ? `${source}${separator}mapRetry=${retries}` : source;
     watchdog = window.setTimeout(() => {
-      if (!(image.complete && image.naturalWidth > 0)) retry();
+      if (!(image.complete && mapSizeReady())) retry();
     }, 15000);
   };
   image.addEventListener("load", onLoad);
