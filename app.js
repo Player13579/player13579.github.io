@@ -30125,7 +30125,7 @@ function buildWebGPUAuthoredPlayerSpriteCommand(sourcePlayer, data, view) {
   const motion = motionFor(player, data);
   const direction = authoredDirection(player, motion);
   const baseEntry = AUTHORED_CHARACTER_MOTION_MANIFEST.identities?.[identity]?.[direction];
-  let movementMode = walkMotionMode(player);
+  let movementMode = action?.kind === 'damage' && !ghost ? 'walk' : walkMotionMode(player);
   const images = state.textures.authoredCharacterMotion?.[identity]?.[direction];
   const selected = readyAuthoredLocomotionSheet(baseEntry, images, movementMode, !action,
     !action && data.phase === 'playing');
