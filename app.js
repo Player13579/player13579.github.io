@@ -21741,26 +21741,30 @@ function prepareMagicEffectsForMainFrame(data, now) {
     if (!Array.isArray(state.magicEffects) || state.magicEffects.length) state.magicEffects = [];
     return;
   }
-  // An unchanged empty effect list still owns prepared frames crossing a RAF.
-  // Any first push remains visible to the captured source/order checks.
-  if (!Array.isArray(state.magicEffects) || state.magicEffects.length) state.magicEffects = state.magicEffects.filter((effect) => {
-    if (isWallClockEmpLifetime(effect)) {
-      if (!Number.isFinite(effect.startedAt) || !Number.isFinite(effect.duration) ||
-          effect.duration <= 0) return true;
-      return now < effect.startedAt || now - effect.startedAt < effect.duration;
-    }
-    if (isBodyAccelerationGainEffect(effect)) {
-      const actorElapsed = accelerationBodyActorElapsed(effect, data);
-      return actorElapsed == null ? now - effect.startedAt < effect.duration :
-        Number.isFinite(actorElapsed) && actorElapsed < Math.max(effect.duration, ACCELERATION_BODY_BENEFIT_TE.durationMs);
-    }
-    if (effect.type !== "flora-sunbeam")
-      return eEffectNow(effect, data, now) - effect.startedAt < effect.duration;
-    const actorElapsed = sunbeamActorVisualElapsed(effect, data);
-    return actorElapsed == null
-      ? now - effect.startedAt < effect.duration
-      : Number.isFinite(actorElapsed) && actorElapsed < effect.duration;
-  });
+  // Do not replace the source array when every effect survived this tick.
+  // Real pruning and same-array additions remain visible to the frame guard.
+  const source = state.magicEffects;
+  if (!Array.isArray(source) || source.length) {
+    const retained = source.filter((effect) => {
+      if (isWallClockEmpLifetime(effect)) {
+        if (!Number.isFinite(effect.startedAt) || !Number.isFinite(effect.duration) ||
+            effect.duration <= 0) return true;
+        return now < effect.startedAt || now - effect.startedAt < effect.duration;
+      }
+      if (isBodyAccelerationGainEffect(effect)) {
+        const actorElapsed = accelerationBodyActorElapsed(effect, data);
+        return actorElapsed == null ? now - effect.startedAt < effect.duration :
+          Number.isFinite(actorElapsed) && actorElapsed < Math.max(effect.duration, ACCELERATION_BODY_BENEFIT_TE.durationMs);
+      }
+      if (effect.type !== "flora-sunbeam")
+        return eEffectNow(effect, data, now) - effect.startedAt < effect.duration;
+      const actorElapsed = sunbeamActorVisualElapsed(effect, data);
+      return actorElapsed == null
+        ? now - effect.startedAt < effect.duration
+        : Number.isFinite(actorElapsed) && actorElapsed < effect.duration;
+    });
+    if (!Array.isArray(source) || retained.length !== source.length) state.magicEffects = retained;
+  }
   for (const player of data.players || []) {
     const previousSlot = state.headMarkerSlots.get(player.id) || null;
     const presentation = selectHeadMarkerPresentation(
