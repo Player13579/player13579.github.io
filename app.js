@@ -20628,6 +20628,23 @@ function clearWebGPUMainPendingDiagnostic() {
   if (document.body?.dataset) delete document.body.dataset.webgpuMainIncomplete;
 }
 
+function slashSpriteGapDetail(player, data, camera, zoom, viewport, textures = state.textures) {
+  const identity = authoredCharacterIdentity(player, data);
+  const sheet = WEBGPU_FIGHTER_SLASH_SHEETS[identity];
+  const image = textures?.fighterSlashWebGPUMotions?.[identity];
+  const asset = !sheet || !image ? 'asset-missing'
+    : !image.src && !image.currentSrc && !(image.naturalWidth > 0) ? 'image-not-started'
+    : image.complete !== true ? 'image-pending'
+    : !(image.naturalWidth > 0) || !(image.naturalHeight > 0) ? 'image-failed'
+    : image.naturalWidth !== sheet.width || image.naturalHeight !== sheet.height
+      ? 'image-size-mismatch' : 'image-ready';
+  const x = (player.x - camera.x) * zoom;
+  const y = (player.y - camera.y) * zoom;
+  const area = x >= 0 && x < viewport.width && y >= 0 && y < viewport.height
+    ? 'center-in-view' : 'center-out-of-view';
+  return [player.id === data.selfId ? 'self' : player.isBot ? 'bot' : 'other', area, asset].join(':');
+}
+
 function webgpuMainIncompleteReason(captured, requiredStages) {
   const field = (value, limit = 48) => value == null ? '' : String(value)
     .replace(/[\u0000-\u001f,;:=]/g, '_').slice(0, limit);
@@ -20651,7 +20668,8 @@ function webgpuMainIncompleteReason(captured, requiredStages) {
     ...(captured.early?.worldSoundGaps || []).map(gap => `worldSound:${gap.reason}`),
     ...(captured.early?.throwPreviewGaps || []).map(gap => `throwPreview:${gap.reason}`),
     ...(captured.players?.unsupported || []).map(gap =>
-      `players:${gap.reason}${gap.motionId ? `:${gap.motionId}` : ''}`),
+      `players:${gap.reason}${gap.motionId ? `:${gap.motionId}` : ''}` +
+      (gap.slashDetail ? `:${gap.slashDetail}` : '')),
     ...(captured.headMarkers?.unsupported || []).map(gap => `headMarkers:${gap.reason}`),
     ...(captured.hitEffectsGaps || []).map(gap => `hitEffects:${gap.reason}`),
     ...(captured.magicGaps || []).map(magicGapReason),
@@ -30314,7 +30332,10 @@ function captureWebGPUMainAppPlayerScene(data = state.data, viewport, camera, zo
     const action = playerActions.get(player.id);
     return { playerId: String(player.id), reason: action && action.kind !== 'damage'
       ? 'separate-action-sprite-owner' : 'authored-sprite-unavailable',
-      motionId: action?.motionId || '' };
+      motionId: action?.motionId || '',
+      ...((WEBGPU_MAIN_VERIFY_ROUTE || WEBGPU_FRAME_PANEL_ENABLED) &&
+        action?.kind === 'slash' && action.motionId === 'fighter-slash'
+        ? { slashDetail: slashSpriteGapDetail(player, data, camera, zoom, viewport) } : {}) };
   });
   const buildCommands = arrivalFor => {
     assertSession();
