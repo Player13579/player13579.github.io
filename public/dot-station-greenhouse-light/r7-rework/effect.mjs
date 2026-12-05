@@ -259,8 +259,11 @@ async function start(){
   ui.toggle.disabled=false;syncPlayback();restart();motion.addEventListener('change',()=>{syncPlayback();restart();});
   document.addEventListener('visibilitychange',()=>{restart();syncSound();});
   ui.toggle.addEventListener('click',()=>{effect=!effect;syncPlayback();ui.toggle.textContent=effect?'環境E オン':'環境E オフ';ui.toggle.setAttribute('aria-pressed',String(effect));syncSound();restart();});
-  ui.sound.addEventListener('click',async()=>{
-   if(quiet)return;
+  let soundIntent=0;
+  const setEnvironmentAudio=async(on,fromGallery=false)=>{
+   if(quiet||dead||parked||document.hidden)return {ok:false,reason:'preview audio is unavailable'};
+   if(fromGallery&&on&&!effect)return {ok:false,reason:'environment effect is off'};
+   const intent=++soundIntent;
    try{
     if(!audio){
      audio=new AudioContext();const rate=audio.sampleRate;const n=rate*8;const buf=audio.createBuffer(1,n,rate);const ch=buf.getChannelData(0);
@@ -270,11 +273,16 @@ async function start(){
      const air=audio.createBiquadFilter();air.type='bandpass';air.frequency.value=510;air.Q.value=.37;
      gain=audio.createGain();gain.gain.value=0;source.connect(air).connect(gain).connect(audio.destination);source.start();
     }
-    const on=ui.sound.getAttribute('aria-pressed')!=='true';
-    if(on)await audio.resume();else await audio.suspend();
+    if(on && audio.state!=='running') await audio.resume();
+    if(!on && audio.state!=='suspended') await audio.suspend();
+    if(intent!==soundIntent||dead||parked||document.hidden)return {ok:false,reason:'preview changed before audio confirmation'};
+    if((audio.state==='running')!==on)return {ok:false,reason:'audio context did not reach the requested state'};
     ui.sound.setAttribute('aria-pressed',String(on));syncSound();ui.sound.textContent=on?'環境音 オン':'環境音 オフ';
-   }catch(e){ui.sound.textContent='環境音を開始できません';}
-  });
+    return {ok:on&&effect,reason:on&&effect?'using the preview’s authored SFX':'environment audio is off'};
+   }catch(e){if(intent===soundIntent)ui.sound.textContent='環境音を開始できません';return {ok:false,reason:'preview could not start audio'};}
+  };
+  window.__gallerySfx=Object.freeze({activateFromGesture:()=>setEnvironmentAudio(true,true)});
+  ui.sound.addEventListener('click',()=>{void setEnvironmentAudio(ui.sound.getAttribute('aria-pressed')!=='true');});
   if(quiet)ui.sound.disabled=true;
  }catch(e){if(!dead){message('error','pipelines',{code:'START_FAILED',message:e.message});cleanup();}throw e;}
 }
