@@ -1411,13 +1411,44 @@ async function matchRuntimeResponse(request) {
   }
 }
 
+const GAME_SHELL_CACHE_READ_GRACE_MS = 150;
+async function hasRetainedShellBody(response) {
+  if (!response?.body || !validGameShellCacheResponse(response)) return false;
+  let reader, timer, stopped = false;
+  const cancel = () => {
+    stopped = true;
+    if (reader) void reader.cancel().catch(() => {});
+  };
+  try {
+    reader = response.clone().body.getReader();
+    const inspect = (async () => {
+      while (!stopped) {
+        const { done, value } = await reader.read();
+        if (stopped || done) return false;
+        if (value?.byteLength) return true;
+      }
+      return false;
+    })().catch(() => false);
+    const deadline = new Promise(resolve => {
+      timer = setTimeout(() => { resolve(false); cancel(); }, GAME_SHELL_CACHE_READ_GRACE_MS);
+    });
+    return await Promise.race([inspect, deadline]);
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+    if (!stopped) cancel();
+  }
+}
 async function matchNavigationShell() {
   try {
     const cache = await caches.open(CACHE_NAME);
-    return (await cache.match("/index.html")) || (await cache.match("/")) || null;
-  } catch {
-    return null;
-  }
+    for (const path of ["/index.html", "/"]) {
+      const response = await cache.match(path).catch(() => null);
+      if (await hasRetainedShellBody(response)) return response;
+    }
+  } catch {}
+  return null;
 }
 
 // Only exact, immutable Station resources may pass between these generations.
