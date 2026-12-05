@@ -30989,6 +30989,24 @@ function assertWebGPUAcquisitionCandidateGeometry(candidate, acquisition) {
       { code: 'DVA_WEBGPU_STALE_SCENE' });
 }
 
+function waitForWebGPUFrameText(signal, load) {
+  if (!signal) return load();
+  const retired = () => Object.assign(new Error('Frame text preparation retired'),
+    { code: 'DVA_WEBGPU_STALE_SCENE' });
+  if (signal.aborted) throw retired();
+  let onAbort;
+  const cancelled = new Promise((_, reject) => {
+    onAbort = () => reject(retired());
+    signal.addEventListener('abort', onAbort, { once: true });
+  });
+  const loading = Promise.resolve().then(() => {
+    if (signal.aborted) throw retired();
+    return load();
+  });
+  return Promise.race([loading, cancelled]).finally(() =>
+    signal.removeEventListener('abort', onAbort));
+}
+
 async function prepareWebGPUMainAppWorldCandidate(candidate, passes, textAtlas,
   tailResources = {}) {
   if (!candidate?.assertCurrent || !candidate.early || !candidate.players)
@@ -31480,7 +31498,8 @@ async function prepareWebGPUMainAppWorldCandidate(candidate, passes, textAtlas,
   if (!Array.isArray(taskLabels))
     throw new Error('WebGPU world candidate task indicator plan unavailable');
   if (taskLabels.length) {
-    await textAtlas.ensure(taskLabels.map(label => label.text).join('\n'));
+    await waitForWebGPUFrameText(tailResources.preparationSignal,
+      () => textAtlas.ensure(taskLabels.map(label => label.text).join('\n')));
     assertPassesCurrent();
   }
   const minimapPlan = window.DvaWebGPUMinimap?.plan?.(
@@ -31512,7 +31531,8 @@ async function prepareWebGPUMainAppWorldCandidate(candidate, passes, textAtlas,
   if (modeMessage) {
     if (typeof passes.modeBanner.prepare !== 'function')
       throw new Error('WebGPU world candidate needs modeBanner.prepare');
-    const prepared = await passes.modeBanner.prepare(modeScene, textAtlas);
+    const prepared = await waitForWebGPUFrameText(tailResources.preparationSignal,
+      () => passes.modeBanner.prepare(modeScene, textAtlas));
     assertPassesCurrent();
     if (prepared !== true)
       throw new Error('WebGPU world candidate visible mode banner did not prepare');
@@ -31566,7 +31586,8 @@ async function prepareWebGPUMainAppWorldCandidate(candidate, passes, textAtlas,
     throw new Error('WebGPU world candidate sensory planner unavailable');
   if (sensoryMessage) {
     if (typeof passes.sensory.prepare !== 'function' ||
-        await passes.sensory.prepare(sensoryScene, textAtlas) !== true)
+        await waitForWebGPUFrameText(tailResources.preparationSignal,
+          () => passes.sensory.prepare(sensoryScene, textAtlas)) !== true)
       throw new Error('WebGPU world candidate visible sensory text did not prepare');
     assertPassesCurrent();
   }
