@@ -29633,6 +29633,8 @@ function buildWebGPUGunnerAimActionCommand(player, data, view, action) {
   return Object.freeze({ ...command, sprite, sourceEffectId: id,
     poseKey: `gunner-aim-${frameIndex}`, name: playerIdentityLabel(player).slice(0, 14) });
 }
+const brokenFighterSlashRetrySource = new WeakMap();
+
 function buildWebGPUFighterSlashActionCommand(player, data, view, action) {
   const api = window.DvaWebGPUPlayerSprite;
   const id = String(action?.sourceEffectId ?? '');
@@ -29652,10 +29654,20 @@ function buildWebGPUFighterSlashActionCommand(player, data, view, action) {
     // Match the other visible action sheets: promote the exact same image
     // once from the optional queue, never restart a pending fetch.
     if (data === state.data && state.screen === 'game' && !document.hidden &&
-        textures.gameplayLoaded && !image.src && !image.currentSrc &&
-        !textures.gameplayLoadStarted?.has(image)) {
-      const queued = textures.gameplayLoadQueue?.find(([entry]) => entry === image);
-      if (queued) startGameplayOptionalTexture(textures, image, queued[1]);
+        textures.gameplayLoaded) {
+      if (!image.src && !image.currentSrc && !textures.gameplayLoadStarted?.has(image)) {
+        const queued = textures.gameplayLoadQueue?.find(([entry]) => entry === image);
+        if (queued) startGameplayOptionalTexture(textures, image, queued[1]);
+      } else if (textures.gameplayLoadStarted?.has(image) && image.complete === true &&
+          image.naturalWidth === 0 && image.naturalHeight === 0) {
+        const source = textures.gameplayLoadQueue?.find(([entry]) => entry === image)?.[1];
+        // Retry only the exact terminal failure once, never a live request or a wrong-size image.
+        if (source && fighterEcOptionalImageFailedAtSource(image, source) &&
+            brokenFighterSlashRetrySource.get(image) !== source) {
+          brokenFighterSlashRetrySource.set(image, source);
+          image.src = `${source}${source.includes('?') ? '&' : '?'}fighterSlashRetry=1`;
+        }
+      }
     }
     return null;
   }
