@@ -26,7 +26,8 @@
       if (job.settled) return;
       job.settled = true;
       if (diagnostic) diagnostic({ kind: 'settle', requestId: job.requestId,
-        status: result.status, reason: result.value?.reason || null });
+        status: result.status, reason: result.value?.reason || null,
+        drawn: typeof result.value?.drawn === 'boolean' ? result.value.drawn : null });
       job.resolve(result);
     }
     function run(job) {

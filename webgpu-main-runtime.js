@@ -21,7 +21,7 @@
     const sourceCounts = { pendingReplaced: 0, schedulerSuperseded: 0,
       runtimeSuperseded: 0, suspended: 0, destroyed: 0,
       staleScene: 0, incompleteScene: 0, unstableLayout: 0,
-      completed: 0, error: 0 };
+      completed: 0, submitted: 0, completedWithoutDraw: 0, completedDrawUnknown: 0, error: 0 };
     const active = [];
     const ACTIVE_SUMMARY_CAPACITY = 8;
     return Object.freeze({
@@ -47,6 +47,9 @@
             else if (event.status === 'error') sourceCounts.error++;
             else if (event.status === 'completed') {
               sourceCounts.completed++;
+              if (event.drawn === true) sourceCounts.submitted++;
+              else if (event.drawn === false) sourceCounts.completedWithoutDraw++;
+              else sourceCounts.completedDrawUnknown++;
               if (event.reason === 'superseded') sourceCounts.runtimeSuperseded++;
               else if (event.reason === 'stale-scene') sourceCounts.staleScene++;
               else if (event.reason === 'incomplete-scene') sourceCounts.incompleteScene++;
