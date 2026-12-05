@@ -8,6 +8,21 @@
   const defaultBaseUrl = scriptUrl
     ? new URL('assets/generated/webgpu-text/', scriptUrl).href : null;
 
+
+  const defaultAtlasRevision = scriptUrl
+    ? new URL(scriptUrl).searchParams.get('glyphSet') : null;
+  function fetchForAtlas(baseUrl, fetcher) {
+    if (!defaultAtlasRevision || baseUrl !== defaultBaseUrl) return fetcher;
+    return (input, options) => {
+      const request = new URL(input, baseUrl);
+      const name = request.pathname.slice(request.pathname.lastIndexOf('/') + 1);
+      if (!/^(?:atlas\.json|atlas-0[0-4]\.png)$/.test(name) ||
+          request.href !== new URL(name, baseUrl).href) return fetcher(input, options);
+      request.searchParams.set('glyphSet', defaultAtlasRevision);
+      return fetcher(request.href, options);
+    };
+  }
+
   function normalizeBaseUrl(atlasBaseUrl) {
     if (!atlasBaseUrl) return null;
     return new URL(atlasBaseUrl, root.location?.href || 'https://invalid.local/').href;
@@ -27,6 +42,7 @@
     const baseUrl = normalizeBaseUrl(atlasBaseUrl);
     if (!baseUrl || typeof fetcher !== 'function')
       throw new TypeError('Text atlas manifest URL and fetcher required');
+    fetcher = fetchForAtlas(baseUrl, fetcher);
     const url = new URL('atlas.json', baseUrl).href;
     const promise = (async () => {
       // Retry only the request, not JSON parsing/validation or device work.
@@ -68,7 +84,7 @@
       ? manifestRequest.promise
       : preloadManifest({ atlasBaseUrl: baseUrl, fetcher }).promise));
     const textAtlas = await textApi.upload({ device, manifest, baseUrl,
-      fetcher, decode });
+      fetcher: fetchForAtlas(baseUrl, fetcher), decode });
     if (!textAtlas?.ensure || !textAtlas?.layout ||
         !Array.isArray(textAtlas.textures) ||
         typeof textAtlas.destroy !== 'function') {

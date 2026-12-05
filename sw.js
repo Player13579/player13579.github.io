@@ -1946,6 +1946,45 @@ async function respondToStationMap(request, network, verifiedNetwork, abortNetwo
   }
 }
 
+const RETAINED_GLYPH_SET = "glyph-atlas-d8604324-r1";
+const RETAINED_GLYPH_ENTRIES = new Map([
+  ["/assets/generated/webgpu-text/atlas.json", {"path":"/assets/generated/webgpu-text/atlas.json","bytes":597833,"sha256":"d86043241b31560d818656af2a2753267d546d033d999ebd8874f3f00c8453ed","mime":"application/json"}],
+  ["/assets/generated/webgpu-text/atlas-00.png", {"path":"/assets/generated/webgpu-text/atlas-00.png","bytes":604614,"sha256":"2975afe9c0de6f52a227a82cd2ffa38c6333d52212778fdc6acdf1673f2141ea","mime":"image/png"}],
+  ["/assets/generated/webgpu-text/atlas-01.png", {"path":"/assets/generated/webgpu-text/atlas-01.png","bytes":801154,"sha256":"7b32b7fb44e20f168af47a2b2dbbc62856fb972e86a4478e30879eb6f20dd790","mime":"image/png"}],
+  ["/assets/generated/webgpu-text/atlas-02.png", {"path":"/assets/generated/webgpu-text/atlas-02.png","bytes":915521,"sha256":"b6b7227bf251ece1e3179cb863a514a9c973ef3c1f3e8db7c78d7c01ee637272","mime":"image/png"}],
+  ["/assets/generated/webgpu-text/atlas-03.png", {"path":"/assets/generated/webgpu-text/atlas-03.png","bytes":810453,"sha256":"f3dc0ed6a2101b14cfe8f7a73e7ed06e242ff762dca0cff88b7e8877043a2539","mime":"image/png"}],
+  ["/assets/generated/webgpu-text/atlas-04.png", {"path":"/assets/generated/webgpu-text/atlas-04.png","bytes":428801,"sha256":"cf662e2b5733d871572f727ba14f4127efa9929b49e820c2d9cd6b9c639ab21e","mime":"image/png"}]
+]);
+function retainedGlyphRequest(url, request) {
+  return request.destination === "" && url.search === "?glyphSet=" + RETAINED_GLYPH_SET
+    ? RETAINED_GLYPH_ENTRIES.get(url.pathname) : null;
+}
+function handleRetainedGlyph(event, entry) {
+  if (!self.crypto?.subtle) return false;
+  const abort = new AbortController();
+  const unavailable = () => new Response("DVA text atlas unavailable", { status: 503 });
+  const warm = matchRuntimeResponse(event.request)
+    .then(cached => verifiedSoloEngineResponse(cached, entry, true)).catch(() => null);
+  const network = fetch(event.request, { signal: abort.signal }).then(async response => {
+    if (!response.ok) return { response, verified: null };
+    const bytes = await stationRetainedBody(response, entry, abort.signal);
+    if (!bytes) return { response: unavailable(), verified: null };
+    const verified = new Response(bytes, { headers: { "Content-Type": entry.mime } });
+    return { response: verified, verified };
+  }).catch(() => ({ response: unavailable(), verified: null }));
+  event.waitUntil(network.then(({ verified }) => verified &&
+    commitRuntimeResponse(event.request, verified.clone())).catch(() => {}));
+  event.respondWith(Promise.race([
+    warm.then(response => {
+      if (!response) return network.then(value => value.response);
+      abort.abort();
+      return response;
+    }),
+    network.then(value => value.verified || warm.then(response => response || value.response))
+  ]));
+  return true;
+}
+
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
@@ -1984,6 +2023,9 @@ self.addEventListener("fetch", (event) => {
       () => controller.abort()));
     return;
   }
+
+  const glyphEntry = retainedGlyphRequest(url, event.request);
+  if (glyphEntry && handleRetainedGlyph(event, glyphEntry)) return;
 
   const gameplayNavigation = mayUseGameShellFallback(event.request, url);
   const requestOrder = gameplayNavigation ? ++navigationSequence : 0;
