@@ -1026,6 +1026,7 @@ if (/\biPad\b/i.test(navigator.userAgent || "") ||
   }
   const settle = () => {
     if (completed && !queryEnabled) return;
+    if (!stages.gameOpened && body.classList.contains('game-open')) capture('gameOpened');
     // Capture the first presented frame before waiting for the stabilizer.
     if (!stages.firstPresented && body.classList.contains('game-open') &&
         root.dataset.fieldRenderer === 'webgpu' &&
