@@ -29626,9 +29626,21 @@ function buildWebGPUFighterSlashActionCommand(player, data, view, action) {
       !Number.isFinite(action.progress) || action.progress < 0 || action.progress >= 1) return null;
   const identity = authoredCharacterIdentity(player, data);
   const sheet = WEBGPU_FIGHTER_SLASH_SHEETS[identity];
-  const image = state.textures?.fighterSlashWebGPUMotions?.[identity];
-  if (!sheet || !image?.complete || image.naturalWidth !== sheet.width ||
-      image.naturalHeight !== sheet.height) return null;
+  const textures = state.textures;
+  const image = textures?.fighterSlashWebGPUMotions?.[identity];
+  if (!sheet || !image) return null;
+  if (!image.complete || image.naturalWidth !== sheet.width ||
+      image.naturalHeight !== sheet.height) {
+    // Match the other visible action sheets: promote the exact same image
+    // once from the optional queue, never restart a pending fetch.
+    if (data === state.data && state.screen === 'game' && !document.hidden &&
+        textures.gameplayLoaded && !image.src && !image.currentSrc &&
+        !textures.gameplayLoadStarted?.has(image)) {
+      const queued = textures.gameplayLoadQueue?.find(([entry]) => entry === image);
+      if (queued) startGameplayOptionalTexture(textures, image, queued[1]);
+    }
+    return null;
+  }
   const phase = physicalActionFramePosition('slash', action.progress, action.motionId);
   const frameIndex = Math.min(2, Math.max(0, Math.round(phase)));
   const [x, y, width, height] = sheet.frames[frameIndex];
