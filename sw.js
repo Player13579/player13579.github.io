@@ -1302,6 +1302,11 @@ async function cacheBootCriticalAssets(cache) {
       try {
         const response = await fetch(asset, { cache: "reload" });
         if (response.status === 200 && (!asset.startsWith(BARRIER_BOOT_SHADER + "?") || await validBarrierBootShader(response))) {
+          if ((asset === "/" || asset === "/index.html") &&
+              (!validGameShellCacheResponse(response) || !await stageNavigationShell(response))) {
+            void response.body?.cancel().catch(() => {});
+            throw new Error("DVA offline boot shell incomplete");
+          }
           const engineEntry = SOLO_ENGINE_RETENTION_BY_PATH.get(new URL(asset, self.location.origin).pathname);
           if (engineEntry) {
             const checked = await verifiedSoloEngineResponse(response, engineEntry);
@@ -1316,7 +1321,8 @@ async function cacheBootCriticalAssets(cache) {
       try {
         const cached = await cache.match(asset);
         const engineEntry = SOLO_ENGINE_RETENTION_BY_PATH.get(new URL(asset, self.location.origin).pathname);
-        if (cached?.status === 200 && (!asset.startsWith(BARRIER_BOOT_SHADER + "?") || await validBarrierBootShader(cached)) &&
+        const isTitle = asset === "/" || asset === "/index.html";
+        if (cached?.status === 200 && (!isTitle || (validGameShellCacheResponse(cached) && await stageNavigationShell(cached))) && (!asset.startsWith(BARRIER_BOOT_SHADER + "?") || await validBarrierBootShader(cached)) &&
             (!engineEntry || await verifiedSoloEngineResponse(cached, engineEntry, true))) continue;
       } catch {}
       unavailable.push(asset);
@@ -1379,11 +1385,16 @@ function commitRuntimeResponse(request, response) {
 }
 
 let shellCacheMutation = Promise.resolve();
-function commitNavigationShell(response) {
+function commitNavigationShell(response, requestOrder) {
   // The protected canonical shell must not wait on unrelated asset bodies.
   const operation = shellCacheMutation.catch(() => {}).then(async () => {
     const cache = await caches.open(CACHE_NAME);
+    if (latestNavigationSuccess >= requestOrder) {
+      void response.body?.cancel().catch(() => {});
+      return;
+    }
     await cache.put("/index.html", response);
+    latestNavigationSuccess = requestOrder;
   });
   shellCacheMutation = operation;
   return operation;
@@ -1746,17 +1757,62 @@ function validGameShellCacheResponse(response) {
       (url.pathname === "/" || url.pathname === "/index.html");
   } catch { return false; }
 }
+const GAME_SHELL_CACHE_MAX_BYTES = 512 * 1024;
+const GAME_SHELL_CACHE_STAGE_MS = 10000;
+async function stageNavigationShell(response) {
+  let reader, timer, expired = false;
+  try {
+    if (!response.body) return false;
+    reader = response.clone().body.getReader();
+    timer = setTimeout(() => {
+      expired = true;
+      void reader.cancel().catch(() => {});
+    }, GAME_SHELL_CACHE_STAGE_MS);
+    let size = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (expired) return false;
+      if (done) return size > 0;
+      size += value?.byteLength || 0;
+      if (size > GAME_SHELL_CACHE_MAX_BYTES) return false;
+    }
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+    if (reader && !expired) void reader.cancel().catch(() => {});
+  }
+}
 async function respondToGameNavigation(networkResult) {
-  // On a half-open connection the warm shell remains usable. Fast online
-  // navigation still wins, and the normal waitUntil handler refreshes a
-  // successful late network response for the next navigation.
-  let timer;
+  let timer, reader, stopped = false;
+  const stopProbe = () => {
+    stopped = true;
+    if (reader) void reader.cancel().catch(() => {});
+  };
+  const firstBodyByte = networkResult.then(async response => {
+    if (stopped) return null;
+    if (!validGameShellCacheResponse(response) || !response.body) return response;
+    try {
+      reader = response.clone().body.getReader();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (stopped || done) return null;
+        if (value?.byteLength) return response;
+      }
+    } catch {
+      return null;
+    } finally {
+      if (!stopped) stopProbe();
+      reader = null;
+    }
+  });
   try {
     const deadline = new Promise(resolve => {
       timer = setTimeout(() => resolve(null), GAME_SHELL_NETWORK_GRACE_MS);
     });
-    const first = await Promise.race([networkResult, deadline]);
+    const first = await Promise.race([firstBodyByte, deadline]);
     if (first) return first;
+    if (!stopped) stopProbe();
     const retained = await matchNavigationShell();
     return retained || await networkResult;
   } finally {
@@ -1880,9 +1936,12 @@ self.addEventListener("fetch", (event) => {
   event.waitUntil(networkResponse.then((response) => {
     if (!response.ok) return;
     if (gameplayNavigation) {
-      if (!validGameShellCacheResponse(response) || latestNavigationSuccess > requestOrder) return;
-      latestNavigationSuccess = requestOrder;
-      return commitNavigationShell(response.clone());
+      if (!validGameShellCacheResponse(response)) return;
+      const cacheResponse = response.clone();
+      return stageNavigationShell(cacheResponse).then(ready => {
+        if (ready) return commitNavigationShell(cacheResponse, requestOrder);
+        void cacheResponse.body?.cancel().catch(() => {});
+      });
     }
     // Non-navigation requests to the shell aliases cannot replace this slot.
     if (url.pathname === "/" || url.pathname === "/index.html") return;
