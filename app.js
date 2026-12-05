@@ -8118,9 +8118,10 @@ function bindCommonActionGesture(button, { tapInvoke, holdInvoke, detail, showPo
     const modalChanged = gesture.modalHistory?.();
     gesture.modalHistory = null;
     let shouldTap = !cancelled && !gesture.moved && !gesture.held && !button.disabled && !modalChanged;
-    if (shouldTap && gesture.secondary) {
+    if (shouldTap) {
       const rect = button.getBoundingClientRect();
-      shouldTap = secondaryTapEligible(event) === gesture.secondary && [event.clientX, event.clientY].every(Number.isFinite) &&
+      shouldTap = (!gesture.secondary || secondaryTapEligible(event) === gesture.secondary) &&
+        [event.clientX, event.clientY].every(Number.isFinite) &&
         event.clientX >= rect.left && event.clientX <= rect.right &&
         event.clientY >= rect.top && event.clientY <= rect.bottom;
     }
