@@ -87,6 +87,14 @@
           if (prior) {
             Object.keys(prior).forEach(function (groupId) { remembered[groupId] = Object.assign(Object.create(null), prior[groupId]); });
           }
+          // Another tab may have saved a newer catalog while this visit was rendering.
+          const latest = safeSnapshot(storage.getItem(STORAGE_KEY));
+          if (latest) {
+            Object.keys(latest).forEach(function (groupId) {
+              const versions = remembered[groupId] || (remembered[groupId] = Object.create(null));
+              Object.assign(versions, latest[groupId]);
+            });
+          }
           Object.keys(current).forEach(function (groupId) {
             const versions = remembered[groupId] || (remembered[groupId] = Object.create(null));
             Object.keys(current[groupId]).forEach(function (versionId) { versions[versionId] = 'seen'; });

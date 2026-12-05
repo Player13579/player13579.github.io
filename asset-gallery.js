@@ -7479,9 +7479,16 @@ function preferredVisibleIndex(group, visibleIndices, rememberedVersionId, {isEf
     const hint = document.getElementById('gallery-update-hint');
     if (hint) hint.textContent = total ? '前回の訪問以降に追加された版' : '未読の追加版はありません';
   }
+  let gallerySeenSaveFailed = false;
   function rememberGalleryVersionVisit() {
     if (!galleryUpdateVisit) return;
-    if (!galleryUpdateVisit.commitSeen()) {
+    if (galleryUpdateVisit.commitSeen()) {
+      if (gallerySeenSaveFailed) {
+        gallerySeenSaveFailed = false;
+        showGalleryVersionUpdates();
+      }
+    } else {
+      gallerySeenSaveFailed = true;
       const hint = document.getElementById('gallery-update-hint');
       if (hint) hint.textContent = 'このブラウザでは既読を保存できません';
     }
