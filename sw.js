@@ -1299,6 +1299,18 @@ async function cacheBootCriticalAssets(cache) {
   const worker = async () => {
     while (cursor < assets.length) {
       const asset = assets[cursor++];
+      const pathname = new URL(asset, self.location.origin).pathname;
+      const glyphEntry = self.crypto?.subtle ? RETAINED_GLYPH_ENTRIES.get(pathname) : null;
+      if (glyphEntry) {
+        try {
+          const cached = await cache.match(asset);
+          const checked = await verifiedSoloEngineResponse(cached, glyphEntry, true);
+          if (checked) {
+            void checked.body?.cancel().catch(() => {});
+            continue;
+          }
+        } catch {}
+      }
       try {
         const response = await fetch(asset, { cache: "reload" });
         if (response.status === 200 && (!asset.startsWith(BARRIER_BOOT_SHADER + "?") || await validBarrierBootShader(response))) {
@@ -1307,10 +1319,10 @@ async function cacheBootCriticalAssets(cache) {
             void response.body?.cancel().catch(() => {});
             throw new Error("DVA offline boot shell incomplete");
           }
-          const engineEntry = SOLO_ENGINE_RETENTION_BY_PATH.get(new URL(asset, self.location.origin).pathname);
+          const engineEntry = glyphEntry || SOLO_ENGINE_RETENTION_BY_PATH.get(pathname);
           if (engineEntry) {
             const checked = await verifiedSoloEngineResponse(response, engineEntry);
-            if (!checked) throw new Error("offline boot engine digest mismatch");
+            if (!checked) throw new Error("offline boot asset digest mismatch");
             await cache.put(asset, checked);
           } else await cache.put(asset, response);
           continue;
@@ -1320,7 +1332,7 @@ async function cacheBootCriticalAssets(cache) {
       }
       try {
         const cached = await cache.match(asset);
-        const engineEntry = SOLO_ENGINE_RETENTION_BY_PATH.get(new URL(asset, self.location.origin).pathname);
+        const engineEntry = glyphEntry || SOLO_ENGINE_RETENTION_BY_PATH.get(pathname);
         const isTitle = asset === "/" || asset === "/index.html";
         if (cached?.status === 200 && (!isTitle || (validGameShellCacheResponse(cached) && await stageNavigationShell(cached))) && (!asset.startsWith(BARRIER_BOOT_SHADER + "?") || await validBarrierBootShader(cached)) &&
             (!engineEntry || await verifiedSoloEngineResponse(cached, engineEntry, true))) continue;
